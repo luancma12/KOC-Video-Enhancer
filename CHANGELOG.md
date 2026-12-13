@@ -1,3 +1,16 @@
+## 1.11.0+17
+
+ - **FIX**: read the size of a phone movie that is filmed upright. ([d789ec6c](https://github.com/spydon/open_video_enhancer/commit/d789ec6c2abfb495e063cac160842d67cd53b732))
+ - **FIX**: encode the hardware formats with the encoder that works on the computer. ([fcca60ef](https://github.com/spydon/open_video_enhancer/commit/fcca60ef846bc644c6235cb9b37cdad33ed86a35))
+ - **FIX**: do not remember the custom filter file between launches. ([ad17662d](https://github.com/spydon/open_video_enhancer/commit/ad17662d1d1ddfa9b5d8e7d9b89d3fa1e271c268))
+ - **FEAT**: undo and redo changes of the settings. ([08adc16c](https://github.com/spydon/open_video_enhancer/commit/08adc16cf5e90e15e9622cb6db0f2a9778da6cd5))
+ - **FEAT**: rotate and mirror the picture, correct its shape, play film at the speed it was shot at and pick the sound channels. ([3a96f4ba](https://github.com/spydon/open_video_enhancer/commit/3a96f4bae59751db71f8299d5138bc769c6d4540))
+ - **FEAT**: keep the other audio tracks, the subtitles and the chapters. ([83a09578](https://github.com/spydon/open_video_enhancer/commit/83a09578de55d7cd9516bd0bb49c4f7e2770bab1))
+ - **FEAT**: translate into 13 more languages. ([7e42ffc6](https://github.com/spydon/open_video_enhancer/commit/7e42ffc62db8d5cf527c9eef064f95a4a607da15))
+ - **FEAT**: translate the website into the languages of the application. ([02ccca8f](https://github.com/spydon/open_video_enhancer/commit/02ccca8ff25de036b2d36284bbd7323d9c85484b))
+ - **FEAT**: translate the application into 23 languages. ([7c0d3759](https://github.com/spydon/open_video_enhancer/commit/7c0d37595ac2ca4aa3422606d0edde2912ea1fea))
+ - **FEAT**: add filters that give a video a look. ([8216e8be](https://github.com/spydon/open_video_enhancer/commit/8216e8bed4f56bfcfb94ceaebb89189485888013))
+
 ## 1.10.0+16
 
  - **FIX**: build the Flatpak on the runner, as the Flatpak container cannot update its runtime. ([eeca834c](https://github.com/spydon/open_video_enhancer/commit/eeca834c0050120490ab89a260b22e0a10bb783b))
