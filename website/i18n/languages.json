@@ -6,8 +6,20 @@
   "bn": {
     "name": "বাংলা"
   },
+  "ca": {
+    "name": "Català"
+  },
+  "cs": {
+    "name": "Čeština"
+  },
+  "da": {
+    "name": "Dansk"
+  },
   "de": {
     "name": "Deutsch"
+  },
+  "el": {
+    "name": "Ελληνικά"
   },
   "en": {
     "name": "English"
@@ -15,14 +27,28 @@
   "es": {
     "name": "Español"
   },
+  "fa": {
+    "name": "فارسی",
+    "dir": "rtl"
+  },
+  "fi": {
+    "name": "Suomi"
+  },
   "fr": {
     "name": "Français"
   },
   "ha": {
     "name": "Hausa"
   },
+  "he": {
+    "name": "עברית",
+    "dir": "rtl"
+  },
   "hi": {
     "name": "हिन्दी"
+  },
+  "hu": {
+    "name": "Magyar"
   },
   "id": {
     "name": "Bahasa Indonesia"
@@ -39,6 +65,12 @@
   "mr": {
     "name": "मराठी"
   },
+  "ms": {
+    "name": "Bahasa Melayu"
+  },
+  "nb": {
+    "name": "Norsk bokmål"
+  },
   "nl": {
     "name": "Nederlands"
   },
@@ -48,6 +80,9 @@
   "pt": {
     "name": "Português"
   },
+  "ro": {
+    "name": "Română"
+  },
   "ru": {
     "name": "Русский"
   },
@@ -56,6 +91,9 @@
   },
   "te": {
     "name": "తెలుగు"
+  },
+  "th": {
+    "name": "ไทย"
   },
   "tr": {
     "name": "Türkçe"
@@ -71,6 +109,9 @@
     "name": "Tiếng Việt"
   },
   "zh": {
-    "name": "中文"
+    "name": "简体中文"
+  },
+  "zh-Hant": {
+    "name": "繁體中文"
   }
 }

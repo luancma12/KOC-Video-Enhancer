@@ -136,7 +136,7 @@ class LanguageMenu extends StatelessWidget {
             value: code,
             checked: language == code,
             // Each name is in its own language and direction.
-            child: Text(name, locale: Locale(code)),
+            child: Text(name, locale: appLocale(code)),
           ),
       ],
     );

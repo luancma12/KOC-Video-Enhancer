@@ -74,9 +74,9 @@ done
 # of its own, such as /sv/.
 for code in $(jq -r 'keys[]' "$website/i18n/languages.json"); do
   texts="$website/i18n/$code.json"
-  app="$root/lib/l10n/app_$code.arb"
+  app="$root/lib/l10n/app_${code//-/_}.arb"
   [[ -f "$texts" ]] || { echo "website/i18n/$code.json is missing" >&2; exit 1; }
-  [[ -f "$app" ]] || { echo "lib/l10n/app_$code.arb is missing" >&2; exit 1; }
+  [[ -f "$app" ]] || { echo "lib/l10n/$(basename "$app") is missing" >&2; exit 1; }
   html="$(jq -rn -f "$website/render.jq" --arg lang "$code" \
     --rawfile html "$website/index.html" \
     --argjson texts "$(<"$texts")" --argjson english "$(<"$website/i18n/en.json")" \
@@ -87,7 +87,7 @@ for code in $(jq -r 'keys[]' "$website/i18n/languages.json"); do
     html="${html//=\"\/$asset\"/=\"\/$asset?v=${checksums[index + 1]}\"}"
   done
   page="$out/index.html"
-  [[ "$code" == "en" ]] || page="$out/$code/index.html"
+  [[ "$code" == "en" ]] || page="$out/${code,,}/index.html"
   mkdir -p "$(dirname "$page")"
   printf '%s\n' "$html" >"$page"
 done

@@ -17,33 +17,75 @@ extension AppLocalizationsContext on BuildContext {
 }
 
 /// The languages the window is translated into, each named in itself, in
-/// the order the language setting lists them.
+/// the order the language setting lists them. A key is a language code with
+/// the script after an underscore where the script matters, as in
+/// `zh_Hant`.
 const appLanguages = {
   'ar': 'العربية',
   'bn': 'বাংলা',
+  'ca': 'Català',
+  'cs': 'Čeština',
+  'da': 'Dansk',
   'de': 'Deutsch',
+  'el': 'Ελληνικά',
   'en': 'English',
   'es': 'Español',
+  'fa': 'فارسی',
+  'fi': 'Suomi',
   'fr': 'Français',
   'ha': 'Hausa',
+  'he': 'עברית',
   'hi': 'हिन्दी',
+  'hu': 'Magyar',
   'id': 'Bahasa Indonesia',
   'it': 'Italiano',
   'ja': '日本語',
   'ko': '한국어',
   'mr': 'मराठी',
+  'ms': 'Bahasa Melayu',
+  'nb': 'Norsk bokmål',
   'nl': 'Nederlands',
   'pl': 'Polski',
   'pt': 'Português',
+  'ro': 'Română',
   'ru': 'Русский',
   'sv': 'Svenska',
   'te': 'తెలుగు',
+  'th': 'ไทย',
   'tr': 'Türkçe',
   'uk': 'Українська',
   'ur': 'اردو',
   'vi': 'Tiếng Việt',
-  'zh': '中文',
+  'zh': '简体中文',
+  'zh_Hant': '繁體中文',
 };
+
+/// The locale of the language that is called [code] in [appLanguages].
+Locale appLocale(String code) => switch (code.split('_')) {
+  [final language, final script] => Locale.fromSubtags(
+    languageCode: language,
+    scriptCode: script,
+  ),
+  _ => Locale(code),
+};
+
+/// The language of [appLanguages] that fits [locale], null when there is
+/// none. Norwegian Nynorsk is shown in Bokmål, and Chinese in the
+/// traditional script where that is the script or the region writes it.
+String? appLanguageOf(Locale locale) {
+  final language = switch (locale.languageCode) {
+    'no' || 'nn' => 'nb',
+    'iw' => 'he',
+    final code => code,
+  };
+  if (language == 'zh' &&
+      (locale.scriptCode == 'Hant' ||
+          (locale.scriptCode == null &&
+              const {'TW', 'HK', 'MO'}.contains(locale.countryCode)))) {
+    return 'zh_Hant';
+  }
+  return appLanguages.containsKey(language) ? language : null;
+}
 
 /// The localizations of the application and of Flutter itself. Flutter is
 /// not translated into every language of the application, Hausa for one,
@@ -58,8 +100,8 @@ final appLocalizationsDelegates = <LocalizationsDelegate<Object?>>[
 /// one the application is translated into, else English.
 Locale resolveAppLocale(List<Locale>? preferred) {
   for (final locale in preferred ?? const <Locale>[]) {
-    if (appLanguages.containsKey(locale.languageCode)) {
-      return Locale(locale.languageCode);
+    if (appLanguageOf(locale) case final language?) {
+      return appLocale(language);
     }
   }
   return const Locale('en');

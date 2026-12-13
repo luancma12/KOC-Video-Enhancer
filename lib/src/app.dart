@@ -51,7 +51,7 @@ class _OpenVideoEnhancerAppState extends State<OpenVideoEnhancerApp> {
         visualDensity: VisualDensity.compact,
       ),
       locale: switch (_language) {
-        final String code => Locale(code),
+        final String code => appLocale(code),
         null => null,
       },
       localizationsDelegates: appLocalizationsDelegates,

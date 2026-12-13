@@ -67,6 +67,26 @@ void main() {
       );
     });
 
+    test('picks traditional Chinese by script or region', () {
+      final traditional = appLocale('zh_Hant');
+      expect(
+        resolveAppLocale([
+          const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+        ]),
+        traditional,
+      );
+      expect(resolveAppLocale(const [Locale('zh', 'TW')]), traditional);
+      expect(resolveAppLocale(const [Locale('zh', 'HK')]), traditional);
+      expect(resolveAppLocale(const [Locale('zh', 'CN')]), const Locale('zh'));
+      expect(resolveAppLocale(const [Locale('zh')]), const Locale('zh'));
+    });
+
+    test('knows the other codes of Norwegian and Hebrew', () {
+      expect(resolveAppLocale(const [Locale('no')]), const Locale('nb'));
+      expect(resolveAppLocale(const [Locale('nn')]), const Locale('nb'));
+      expect(resolveAppLocale(const [Locale('iw')]), const Locale('he'));
+    });
+
     test('falls back to English', () {
       expect(resolveAppLocale(const [Locale('xx')]), const Locale('en'));
       expect(resolveAppLocale(null), const Locale('en'));
@@ -124,7 +144,7 @@ void main() {
 
     test('names every option in every language', () {
       for (final code in appLanguages.keys) {
-        final l10n = lookupAppLocalizations(Locale(code));
+        final l10n = lookupAppLocalizations(appLocale(code));
         for (final medium in Medium.values) {
           expect(medium.localized(l10n), isNotEmpty);
         }
@@ -139,7 +159,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale(code),
+          locale: appLocale(code),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
@@ -148,11 +168,13 @@ void main() {
           ),
         ),
       );
-      final l10n = lookupAppLocalizations(Locale(code));
+      final l10n = lookupAppLocalizations(appLocale(code));
       expect(find.text(l10n.welcomeTitle), findsOneWidget);
       expect(
         Directionality.of(tester.element(find.text(l10n.welcomeTitle))),
-        code == 'ar' || code == 'ur' ? TextDirection.rtl : TextDirection.ltr,
+        const {'ar', 'fa', 'he', 'ur'}.contains(code)
+            ? TextDirection.rtl
+            : TextDirection.ltr,
       );
     });
   }
@@ -174,10 +196,10 @@ void main() {
     ]..sort();
 
     test('is in the languages of the application', () {
-      expect(languages.keys, appLanguages.keys);
+      // The site writes language tags with a hyphen, as in zh-Hant.
       expect({
         for (final MapEntry(:key, :value) in languages.entries)
-          key: (value! as Map<String, Object?>)['name'],
+          key.replaceAll('-', '_'): (value! as Map<String, Object?>)['name'],
       }, appLanguages);
     });
 

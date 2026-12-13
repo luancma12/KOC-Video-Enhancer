@@ -808,7 +808,7 @@ void main() {
       // The narrowest window the application supports.
       tester.view.physicalSize = const Size(1100, 700);
       await tester.pump();
-      final l10n = lookupAppLocalizations(Locale(language));
+      final l10n = lookupAppLocalizations(appLocale(language));
       dialogs.movie = '/movies/tape.mov';
       await tester.tap(find.text(l10n.openMovie).first);
       await tester.pump();

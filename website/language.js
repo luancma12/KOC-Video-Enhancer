@@ -15,10 +15,21 @@
     }
   };
 
+  // The language of the site for a browser language tag such as sv-SE,
+  // zh-TW or nn, null when the site is not translated into it.
+  const siteLanguage = (tag) => {
+    const [language, ...rest] = tag.toLowerCase().split('-');
+    let code = { no: 'nb', nn: 'nb', iw: 'he' }[language] ?? language;
+    if (code === 'zh' && (rest.includes('hant') || (!rest.includes('hans') && rest.some((part) => ['tw', 'hk', 'mo'].includes(part))))) {
+      code = 'zh-hant';
+    }
+    return code === 'en' || languages.includes(code) ? code : null;
+  };
+
   const preferred = () => {
     for (const tag of navigator.languages ?? [navigator.language]) {
-      const code = tag.toLowerCase().split('-')[0];
-      if (code === 'en' || languages.includes(code)) return code;
+      const code = siteLanguage(tag);
+      if (code) return code;
     }
     return 'en';
   };

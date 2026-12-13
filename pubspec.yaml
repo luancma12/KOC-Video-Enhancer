@@ -38,7 +38,7 @@ msix_config:
   display_name: Open Video Enhancer
   logo_path: media/icon.png
   # The languages the window is translated into, see lib/l10n.
-  languages: en-us, ar, bn, de, es, fr, ha-latn, hi, id, it, ja, ko, mr, nl, pl, pt-br, ru, sv, te, tr, uk, ur, vi, zh-hans
+  languages: en-us, ar, bn, ca, cs, da, de, el, es, fa, fi, fr, ha-latn, he, hi, hu, id, it, ja, ko, mr, ms, nb, nl, pl, pt-br, ro, ru, sv, te, th, tr, uk, ur, vi, zh-hans, zh-hant
   store: true
   # Lets Store users run the command line as open-video-enhancer.
   execution_alias: open-video-enhancer

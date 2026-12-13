@@ -100,6 +100,147 @@ Open Video Enhancer, MIT লাইসেন্সের অধীনে বি�
 
 একটি 8 mm ফিল্মের মূল ও উন্নত ছবির তুলনা
 
+## Catalan (ca)
+
+### Short description
+
+Els vostres vídeos casolans, restaurats amb cura. Netegeu pel·lícules antigues, VHS i DV: estabilitzeu els tremolors, calmeu el gra i el parpelleig, recupereu els colors esvaïts i aclariu el so, sense perdre l'aspecte amb què es van enregistrar. Gratuït, sense connexió i de codi obert.
+
+### Description
+
+Open Video Enhancer neteja la imatge i el so de qualsevol vídeo sense treure-li l'aspecte del suport en què es va enregistrar.
+
+Estabilitza els tremolors, elimina el soroll, el parpelleig, la pols i les dominants de color, restaura els colors esvaïts pla per pla, treu el brunzit i el soroll de cinta del so i n'iguala el volum. L'escalat amb IA pot fer que les imatges antigues siguin més grans i més nítides en ordinadors amb un processador gràfic prou potent.
+
+Obriu o deixeu anar un vídeo, trieu un predefinit i amb quina intensitat voleu millorar-lo, i ajusteu qualsevol paràmetre mentre compareu la imatge original i la millorada amb un divisor que es pot arrossegar. Després exporteu el vídeo millorat. El fitxer original no es modifica mai.
+
+Inclou predefinits per a pel·lícula de 8 mm i 16 mm, VHS, Video8 i Hi8, DV, DVD, càmeres digitals antigues i telèfons i càmeres recents. L'aplicació suggereix el predefinit que s'adiu amb cada vídeo, i podeu desar els vostres propis ajustos com a predefinits.
+
+Tot passa al vostre ordinador. Els vostres vídeos i ajustos no en surten mai, i l'aplicació no fa cap connexió de xarxa.
+
+Open Video Enhancer és gratuït i de codi obert amb la llicència MIT. Està fet amb FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW i Python. Codi font: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Estabilitza les imatges tremoloses
+2. Elimina el soroll, el parpelleig, la pols i les ratlles
+3. Restaura els colors esvaïts i la gamma tonal pla per pla
+4. Elimina el brunzit, el soroll de cinta i el retruny i iguala el volum
+5. Escalat amb IA al processador gràfic
+6. Predefinits per a pel·lícula de 8 mm i 16 mm, VHS, Hi8, DV, DVD i telèfons
+7. Compareu la imatge original i la millorada una al costat de l'altra
+8. Deseu els vostres propis predefinits
+9. Funciona sense connexió: els vostres vídeos no surten mai de l'ordinador
+10. Gratuït i de codi obert
+
+### Search terms
+
+1. restaurar vídeo
+2. vídeos casolans
+3. VHS
+4. pel·lícula 8mm
+5. reduir soroll vídeo
+6. estabilitzador de vídeo
+7. escalar vídeo
+
+### Screenshot caption
+
+Comparació de la imatge original i la millorada d'una pel·lícula de 8 mm
+
+## Czech (cs)
+
+### Short description
+
+Vaše domácí videa, šetrně obnovená. Vyčistěte staré filmy, VHS a DV: stabilizujte roztřesený obraz, zkroťte zrno a blikání, vraťte vybledlé barvy a vyčistěte zvuk, aniž by ztratily vzhled, se kterým byly natočeny. Zdarma, offline a s otevřeným zdrojovým kódem.
+
+### Description
+
+Open Video Enhancer vyčistí obraz i zvuk jakéhokoli videa, aniž by setřel vzhled média, na které bylo natočeno.
+
+Stabilizuje roztřesený obraz, odstraní šum, blikání, prach a barevné nádechy, záběr po záběru obnoví vybledlé barvy, zbaví zvuk brumu a syčení a vyrovná jeho hlasitost. Zvětšení pomocí AI dokáže staré záběry zvětšit a zaostřit na počítačích s dostatečně výkonným grafickým procesorem.
+
+Otevřete nebo přetáhněte video, vyberte předvolbu a sílu vylepšení a upravte libovolné nastavení, zatímco porovnáváte původní a vylepšený obraz pomocí posuvného předělu. Pak vylepšené video exportujte. Původní soubor se nikdy nemění.
+
+Součástí jsou předvolby pro 8 mm a 16 mm film, VHS, Video8 a Hi8, DV, DVD, staré digitální fotoaparáty i nové telefony a fotoaparáty. Aplikace ke každému videu doporučí vhodnou předvolbu a vlastní upravená nastavení si můžete uložit jako předvolby.
+
+Vše probíhá ve vašem počítači. Vaše videa a nastavení ho nikdy neopustí a aplikace se nepřipojuje k síti.
+
+Open Video Enhancer je zdarma a s otevřeným zdrojovým kódem pod licencí MIT. Je postaven na FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW a Pythonu. Zdrojový kód: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Stabilizuje roztřesené záběry
+2. Odstraňuje šum, blikání, prach a škrábance
+3. Obnovuje vybledlé barvy a tónový rozsah záběr po záběru
+4. Odstraňuje brum, syčení a dunění a vyrovnává hlasitost
+5. Zvětšení pomocí AI na grafickém procesoru
+6. Předvolby pro 8 mm a 16 mm film, VHS, Hi8, DV, DVD a telefony
+7. Porovnání původního a vylepšeného obrazu vedle sebe
+8. Ukládání vlastních předvoleb
+9. Funguje offline, vaše videa nikdy neopustí počítač
+10. Zdarma a s otevřeným zdrojovým kódem
+
+### Search terms
+
+1. obnova videa
+2. domácí videa
+3. VHS
+4. 8mm film
+5. odšumění videa
+6. stabilizace videa
+7. zvětšení videa
+
+### Screenshot caption
+
+Porovnání původního a vylepšeného obrazu 8 mm filmu
+
+## Danish (da)
+
+### Short description
+
+Dine hjemmevideoer, nænsomt gendannet. Rens gammel film, VHS og DV op: stabilisér rystelserne, dæmp korn og flimmer, få falmede farver tilbage og gør lyden klarere, uden at miste det udtryk, de blev optaget med. Gratis, offline og open source.
+
+### Description
+
+Open Video Enhancer renser billedet og lyden i alle videoer op uden at fjerne særpræget fra det medie, de blev optaget på.
+
+Den stabiliserer rystelser, fjerner støj, flimmer, støv og farvestik, gendanner falmede farver optagelse for optagelse, fjerner brum og sus fra lyden og udjævner lydstyrken. AI-opskalering kan gøre gamle optagelser større og skarpere på computere med en kraftig grafikprocessor.
+
+Åbn eller slip en video, vælg et preset og hvor kraftigt den skal forbedres, og justér en hvilken som helst indstilling, mens du sammenligner originalen og det forbedrede billede med en skillelinje, du kan trække i. Eksportér derefter den forbedrede video. Den originale fil ændres aldrig.
+
+Der følger presets med til 8 mm- og 16 mm-film, VHS, Video8 og Hi8, DV, DVD, tidlige digitalkameraer og nye mobiler og kameraer. Appen foreslår det preset, der passer til hver video, og du kan gemme dine egne justerede indstillinger som presets.
+
+Alt foregår på din computer. Dine videoer og indstillinger forlader den aldrig, og appen opretter ingen netværksforbindelser.
+
+Open Video Enhancer er gratis og open source under MIT-licensen. Den er bygget på FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW og Python. Kildekode: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Stabiliserer rystede optagelser
+2. Fjerner støj, flimmer, støv og ridser
+3. Gendanner falmede farver og toneomfang optagelse for optagelse
+4. Fjerner brum, sus og rumlen og udjævner lydstyrken
+5. AI-opskalering på grafikprocessoren
+6. Presets til 8 mm- og 16 mm-film, VHS, Hi8, DV, DVD og mobiler
+7. Sammenlign originalen og det forbedrede billede side om side
+8. Gem dine egne presets
+9. Virker offline, dine videoer forlader aldrig din computer
+10. Gratis og open source
+
+### Search terms
+
+1. videorestaurering
+2. hjemmevideo
+3. VHS
+4. 8 mm-film
+5. støjfjernelse video
+6. videostabilisering
+7. opskalering video
+
+### Screenshot caption
+
+Sammenligning af originalen og det forbedrede billede af en 8 mm-film
+
 ## German (de)
 
 ### Short description
@@ -147,6 +288,53 @@ Open Video Enhancer ist frei und quelloffen unter der MIT-Lizenz. Es basiert auf
 
 Vergleich von Original und verbessertem Bild eines 8-mm-Films
 
+## Greek (el)
+
+### Short description
+
+Τα οικογενειακά σας βίντεο, αποκατεστημένα με φροντίδα. Καθαρίστε παλιά φιλμ, VHS και DV: σταθεροποιήστε το κούνημα, ηρεμήστε τον κόκκο και το τρεμόπαιγμα, επαναφέρετε τα ξεθωριασμένα χρώματα και καθαρίστε τον ήχο, χωρίς να χαθεί η όψη με την οποία γυρίστηκαν. Δωρεάν, χωρίς σύνδεση και ανοιχτού κώδικα.
+
+### Description
+
+Το Open Video Enhancer καθαρίζει την εικόνα και τον ήχο κάθε βίντεο χωρίς να αφαιρεί την όψη του μέσου στο οποίο γράφτηκε.
+
+Σταθεροποιεί το κούνημα, αφαιρεί θόρυβο, τρεμόπαιγμα, σκόνη και χρωματικές αποκλίσεις, επαναφέρει τα ξεθωριασμένα χρώματα πλάνο προς πλάνο, βγάζει τον βόμβο και τον συριγμό από τον ήχο και εξισώνει την έντασή του. Η μεγέθυνση με AI μπορεί να κάνει τα παλιά πλάνα μεγαλύτερα και πιο ευκρινή σε υπολογιστές με ικανό επεξεργαστή γραφικών.
+
+Ανοίξτε ή σύρετε ένα βίντεο, διαλέξτε μια προεπιλογή και πόσο έντονα θα βελτιωθεί, και ρυθμίστε ό,τι θέλετε συγκρίνοντας την αρχική με τη βελτιωμένη εικόνα με ένα συρόμενο διαχωριστικό. Έπειτα εξαγάγετε το βελτιωμένο βίντεο. Το αρχικό αρχείο δεν αλλάζει ποτέ.
+
+Περιλαμβάνονται προεπιλογές για φιλμ 8 mm και 16 mm, VHS, Video8 και Hi8, DV, DVD, πρώιμες ψηφιακές κάμερες και σύγχρονα κινητά και κάμερες. Η εφαρμογή προτείνει την προεπιλογή που ταιριάζει σε κάθε βίντεο και μπορείτε να αποθηκεύσετε τις δικές σας ρυθμίσεις ως προεπιλογές.
+
+Όλα γίνονται στον υπολογιστή σας. Τα βίντεο και οι ρυθμίσεις σας δεν φεύγουν ποτέ από αυτόν και η εφαρμογή δεν κάνει καμία σύνδεση στο δίκτυο.
+
+Το Open Video Enhancer είναι δωρεάν και ανοιχτού κώδικα με την άδεια MIT. Βασίζεται στα FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW και Python. Πηγαίος κώδικας: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Σταθεροποιεί πλάνα που κουνιούνται
+2. Αφαιρεί θόρυβο, τρεμόπαιγμα, σκόνη και γρατζουνιές
+3. Επαναφέρει ξεθωριασμένα χρώματα και τόνους πλάνο προς πλάνο
+4. Αφαιρεί βόμβο, συριγμό και βουητό και εξισώνει την ένταση
+5. Μεγέθυνση με AI στον επεξεργαστή γραφικών
+6. Προεπιλογές για φιλμ 8 mm και 16 mm, VHS, Hi8, DV, DVD και κινητά
+7. Σύγκριση της αρχικής και της βελτιωμένης εικόνας δίπλα δίπλα
+8. Αποθήκευση των δικών σας προεπιλογών
+9. Λειτουργεί χωρίς σύνδεση, τα βίντεό σας δεν φεύγουν ποτέ από τον υπολογιστή σας
+10. Δωρεάν και ανοιχτού κώδικα
+
+### Search terms
+
+1. αποκατάσταση βίντεο
+2. οικογενειακά βίντεο
+3. VHS
+4. φιλμ 8mm
+5. αφαίρεση θορύβου
+6. σταθεροποίηση βίντεο
+7. βελτίωση βίντεο
+
+### Screenshot caption
+
+Σύγκριση της αρχικής και της βελτιωμένης εικόνας ενός φιλμ 8 mm
+
 ## Spanish (es)
 
 ### Short description
@@ -193,6 +381,100 @@ Open Video Enhancer es libre y de código abierto con la licencia MIT. Está bas
 ### Screenshot caption
 
 Comparación de la imagen original y la mejorada de una película de 8 mm
+
+## Persian (fa)
+
+### Short description
+
+ویدیوهای خانوادگی شما، با ظرافت بازیابی‌شده. فیلم‌های قدیمی، VHS و DV را پاک‌سازی کنید: لرزش را بگیرید، دانه و سوسو را آرام کنید، رنگ‌های رنگ‌باخته را برگردانید و صدا را شفاف کنید، بدون آنکه حال‌وهوای اصلی‌شان از دست برود. رایگان، آفلاین و متن‌باز.
+
+### Description
+
+Open Video Enhancer تصویر و صدای هر ویدیویی را پاک‌سازی می‌کند، بدون آنکه حال‌وهوای رسانه‌ای را که با آن ضبط شده از بین ببرد.
+
+لرزش را می‌گیرد، نویز، سوسو، گردوغبار و ته‌رنگ را حذف می‌کند، رنگ‌های رنگ‌باخته را نما به نما بازمی‌گرداند، وزوز و خش‌خش را از صدا می‌زداید و بلندی صدا را یکنواخت می‌کند. آپ‌اسکیل هوشمند می‌تواند تصاویر قدیمی را روی رایانه‌هایی با پردازنده‌ی گرافیکی توانمند بزرگ‌تر و واضح‌تر کند.
+
+ویدیویی را باز کنید یا بکشید و رها کنید، یک پیش‌تنظیم و میزان بهبود را انتخاب کنید و هر تنظیمی را تغییر دهید، در حالی که تصویر اصلی و بهبودیافته را با یک جداکننده‌ی کشویی مقایسه می‌کنید. سپس از ویدیوی بهبودیافته خروجی بگیرید. فایل اصلی هرگز تغییر نمی‌کند.
+
+پیش‌تنظیم‌هایی برای فیلم 8 و 16 میلی‌متری، VHS، Video8 و Hi8، DV، DVD، دوربین‌های دیجیتال قدیمی و گوشی‌ها و دوربین‌های جدید همراه برنامه است. برنامه پیش‌تنظیم مناسب هر ویدیو را پیشنهاد می‌کند و می‌توانید تنظیمات دلخواه خودتان را هم به‌صورت پیش‌تنظیم ذخیره کنید.
+
+همه‌چیز روی رایانه‌ی خودتان انجام می‌شود. ویدیوها و تنظیمات شما هرگز از آن خارج نمی‌شوند و برنامه هیچ اتصال شبکه‌ای برقرار نمی‌کند.
+
+Open Video Enhancer رایگان و متن‌باز با مجوز MIT است. این برنامه بر پایه‌ی FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW و Python ساخته شده است. کد منبع: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. لرزش‌گیری تصاویر لرزان
+2. حذف نویز، سوسو، گردوغبار و خراش
+3. بازیابی رنگ‌ها و گستره‌ی تونالیته‌ی رنگ‌باخته، نما به نما
+4. حذف وزوز، خش‌خش و غرش و یکنواخت‌سازی بلندی صدا
+5. آپ‌اسکیل هوشمند روی پردازنده‌ی گرافیکی
+6. پیش‌تنظیم برای فیلم 8 و 16 میلی‌متری، VHS، Hi8، DV، DVD و گوشی
+7. مقایسه‌ی تصویر اصلی و بهبودیافته در کنار هم
+8. ذخیره‌ی پیش‌تنظیم‌های خودتان
+9. کار به‌صورت آفلاین، ویدیوهای شما هرگز از رایانه‌تان خارج نمی‌شوند
+10. رایگان و متن‌باز
+
+### Search terms
+
+1. بازیابی ویدیو
+2. ویدیوی خانوادگی
+3. VHS
+4. فیلم 8 میلی‌متری
+5. نویزگیری ویدیو
+6. لرزش‌گیر ویدیو
+7. افزایش کیفیت ویدیو
+
+### Screenshot caption
+
+مقایسه‌ی تصویر اصلی و بهبودیافته‌ی یک فیلم 8 میلی‌متری
+
+## Finnish (fi)
+
+### Short description
+
+Kotivideosi, hellävaraisesti entisöityinä. Siisti vanhat filmit, VHS- ja DV-nauhat: vakauta tärinä, rauhoita rakeisuus ja välkyntä, palauta haalistuneet värit ja selkeytä ääni menettämättä sitä ilmettä, jolla ne kuvattiin. Ilmainen, toimii ilman verkkoyhteyttä ja on avointa lähdekoodia.
+
+### Description
+
+Open Video Enhancer siistii minkä tahansa videon kuvan ja äänen hävittämättä sen tallennusvälineen omaleimaista ilmettä.
+
+Se vakauttaa tärinän, poistaa kohinan, välkynnän, pölyn ja värivirheet, palauttaa haalistuneet värit otos otokselta, poistaa äänestä hurinan ja suhinan ja tasoittaa äänenvoimakkuuden. Tekoälyskaalaus voi tehdä vanhasta kuvamateriaalista suurempaa ja terävämpää tietokoneissa, joissa on riittävän tehokas näytönohjain.
+
+Avaa tai pudota video, valitse esiasetus ja parannuksen voimakkuus ja säädä mitä tahansa asetusta verraten alkuperäistä ja paranneltua kuvaa vedettävän jakajan avulla. Vie sitten paranneltu video. Alkuperäistä tiedostoa ei koskaan muuteta.
+
+Mukana on esiasetukset 8 mm:n ja 16 mm:n filmille, VHS:lle, Video8:lle ja Hi8:lle, DV:lle, DVD:lle, varhaisille digikameroille sekä uusille puhelimille ja kameroille. Sovellus ehdottaa kullekin videolle sopivaa esiasetusta, ja voit tallentaa omat säätösi esiasetuksiksi.
+
+Kaikki tapahtuu omalla tietokoneellasi. Videosi ja asetuksesi eivät koskaan lähde sieltä, eikä sovellus muodosta verkkoyhteyksiä.
+
+Open Video Enhancer on ilmainen ja avointa lähdekoodia MIT-lisenssillä. Se perustuu työkaluihin FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW ja Python. Lähdekoodi: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Vakauttaa tärisevän kuvan
+2. Poistaa kohinan, välkynnän, pölyn ja naarmut
+3. Palauttaa haalistuneet värit ja sävyalan otos otokselta
+4. Poistaa hurinan, suhinan ja jyrinän ja tasoittaa äänenvoimakkuuden
+5. Tekoälyskaalaus näytönohjaimella
+6. Esiasetukset 8 mm:n ja 16 mm:n filmille, VHS:lle, Hi8:lle, DV:lle, DVD:lle ja puhelimille
+7. Vertaa alkuperäistä ja paranneltua kuvaa rinnakkain
+8. Tallenna omat esiasetuksesi
+9. Toimii ilman verkkoyhteyttä, videosi eivät koskaan lähde tietokoneeltasi
+10. Ilmainen ja avointa lähdekoodia
+
+### Search terms
+
+1. videon entisöinti
+2. kotivideot
+3. VHS
+4. 8 mm filmi
+5. kohinanpoisto
+6. videon vakautus
+7. videon skaalaus
+
+### Screenshot caption
+
+8 mm:n filmin alkuperäinen ja paranneltu kuva rinnakkain
 
 ## French (fr)
 
@@ -288,6 +570,53 @@ Open Video Enhancer kyauta ne kuma buɗaɗɗen tushe ƙarƙashin lasisin MIT. An
 
 Kwatanta hoton asali da ingantacce na fim na 8 mm
 
+## Hebrew (he)
+
+### Short description
+
+סרטוני המשפחה שלכם, משוחזרים בעדינות. ניקוי פילם ישן, VHS ו-DV: ייצוב הרעידות, ריכוך הגרעיניות וההבהוב, החזרת צבעים דהויים ושיפור השמע, בלי לאבד את המראה שבו הם צולמו. חינמי, לא מקוון וקוד פתוח.
+
+### Description
+
+Open Video Enhancer מנקה את התמונה ואת השמע של כל סרטון, בלי לפגוע במראה של המדיה שבה הוא צולם.
+
+הוא מייצב רעידות, מסיר רעש, הבהוב, אבק וגווני צבע, משחזר צבעים דהויים שוט אחר שוט, מסלק זמזום ורחש מהשמע ומאזן את עוצמת הקול. הגדלה חכמה יכולה להפוך צילומים ישנים לגדולים וחדים יותר במחשבים עם מעבד גרפי חזק מספיק.
+
+פותחים או גוררים סרטון, בוחרים הגדרה מוכנה ואת עוצמת השיפור, ומכווננים כל הגדרה תוך השוואה בין התמונה המקורית למשופרת בעזרת מחיצה נגררת. אחר כך מייצאים את הסרטון המשופר. הקובץ המקורי לעולם לא משתנה.
+
+כלולות הגדרות מוכנות לפילם 8 מ״מ ו-16 מ״מ, VHS, Video8 ו-Hi8, DV, DVD, מצלמות דיגיטליות ישנות וטלפונים ומצלמות חדשים. האפליקציה ממליצה על ההגדרה המוכנה שמתאימה לכל סרטון, ואפשר לשמור גם את ההגדרות שכיוונתם בעצמכם כהגדרות מוכנות.
+
+הכול קורה במחשב שלכם. הסרטונים וההגדרות שלכם לעולם לא יוצאים ממנו, והאפליקציה לא מתחברת לרשת.
+
+Open Video Enhancer הוא חינמי וקוד פתוח ברישיון MIT. הוא בנוי על FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW ו-Python. קוד מקור: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. ייצוב צילומים רועדים
+2. הסרת רעש, הבהוב, אבק ושריטות
+3. שחזור צבעים דהויים וטווח טונים, שוט אחר שוט
+4. הסרת זמזום, רחש ורעש נמוך ואיזון עוצמת הקול
+5. הגדלה חכמה על המעבד הגרפי
+6. הגדרות מוכנות לפילם 8 מ״מ ו-16 מ״מ, VHS, Hi8, DV, DVD וטלפונים
+7. השוואה בין התמונה המקורית למשופרת זו לצד זו
+8. שמירת הגדרות מוכנות משלכם
+9. עובד בלי חיבור לאינטרנט, הסרטונים שלכם לא יוצאים מהמחשב
+10. חינמי וקוד פתוח
+
+### Search terms
+
+1. שחזור וידאו
+2. סרטונים ביתיים
+3. VHS
+4. פילם 8 מ״מ
+5. ניקוי רעש וידאו
+6. ייצוב וידאו
+7. הגדלת וידאו
+
+### Screenshot caption
+
+השוואה בין התמונה המקורית למשופרת של פילם 8 מ״מ
+
 ## Hindi (hi)
 
 ### Short description
@@ -334,6 +663,53 @@ Open Video Enhancer, MIT लाइसेंस के तहत मुफ़्�
 ### Screenshot caption
 
 8 mm फ़िल्म की मूल और बेहतर तस्वीर की तुलना
+
+## Hungarian (hu)
+
+### Short description
+
+Családi videói, gondosan helyreállítva. Tisztítsa meg a régi filmeket, VHS- és DV-felvételeket: stabilizálja a remegést, csillapítsa a szemcsézettséget és a villódzást, hozza vissza a fakult színeket és tisztítsa meg a hangot, miközben megmarad az a hangulat, amellyel felvették őket. Ingyenes, offline és nyílt forráskódú.
+
+### Description
+
+Az Open Video Enhancer bármilyen videó képét és hangját megtisztítja, anélkül hogy eltüntetné annak a hordozónak a jellegét, amelyre felvették.
+
+Stabilizálja a remegő képet, eltávolítja a zajt, a villódzást, a port és a színeltolódást, snittről snittre helyreállítja a fakult színeket, kiszűri a hangból a brummot és a sistergést, és kiegyenlíti a hangerőt. Az AI-felskálázás nagyobbá és élesebbé teheti a régi felvételeket az elég erős grafikus processzorral rendelkező számítógépeken.
+
+Nyisson meg vagy húzzon be egy videót, válasszon előbeállítást és javítási erősséget, és módosítson bármely beállítást, miközben egy húzható elválasztóval összehasonlítja az eredeti és a javított képet. Ezután exportálja a javított videót. Az eredeti fájl soha nem változik.
+
+Előbeállítások járnak hozzá 8 mm-es és 16 mm-es filmhez, VHS-hez, Video8-hoz és Hi8-hoz, DV-hez, DVD-hez, korai digitális fényképezőkhöz, valamint újabb telefonokhoz és kamerákhoz. Az alkalmazás minden videóhoz javasolja a megfelelő előbeállítást, a saját módosított beállításait pedig előbeállításként mentheti.
+
+Minden az Ön számítógépén történik. A videói és beállításai soha nem hagyják el, és az alkalmazás nem létesít hálózati kapcsolatot.
+
+Az Open Video Enhancer ingyenes és nyílt forráskódú, MIT licenc alatt. Az alábbiakra épül: FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW és Python. Forráskód: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Stabilizálja a remegő felvételeket
+2. Eltávolítja a zajt, a villódzást, a port és a karcokat
+3. Snittről snittre helyreállítja a fakult színeket és a tónustartományt
+4. Eltávolítja a brummot, a sistergést és a dübörgést, és kiegyenlíti a hangerőt
+5. AI-felskálázás a grafikus processzoron
+6. Előbeállítások 8 mm-es és 16 mm-es filmhez, VHS-hez, Hi8-hoz, DV-hez, DVD-hez és telefonokhoz
+7. Az eredeti és a javított kép egymás melletti összehasonlítása
+8. Saját előbeállítások mentése
+9. Offline működik, a videói soha nem hagyják el a számítógépét
+10. Ingyenes és nyílt forráskódú
+
+### Search terms
+
+1. videó helyreállítás
+2. családi videók
+3. VHS
+4. 8mm film
+5. videó zajszűrés
+6. videó stabilizálás
+7. videó felskálázás
+
+### Screenshot caption
+
+Egy 8 mm-es film eredeti és javított képének összehasonlítása
 
 ## Indonesian (id)
 
@@ -570,6 +946,100 @@ Open Video Enhancer हे MIT परवान्याअंतर्गत म
 
 8 mm फिल्मच्या मूळ आणि सुधारित चित्राची तुलना
 
+## Malay (ms)
+
+### Short description
+
+Video keluarga anda, dipulihkan dengan lembut. Bersihkan filem lama, VHS dan DV: stabilkan goyangan, tenangkan butiran dan kerlipan, kembalikan warna yang pudar dan jernihkan bunyi, tanpa menghilangkan rupa asal rakamannya. Percuma, luar talian dan sumber terbuka.
+
+### Description
+
+Open Video Enhancer membersihkan gambar dan bunyi sebarang video tanpa menghilangkan rupa media tempat ia dirakam.
+
+Ia menstabilkan goyangan, membuang hingar, kerlipan, habuk dan rona warna, memulihkan warna yang pudar syot demi syot, serta membuang dengung dan desis daripada bunyi dan meratakan kelantangannya. Upscaling AI boleh menjadikan rakaman lama lebih besar dan lebih tajam pada komputer yang mempunyai pemproses grafik yang berkemampuan.
+
+Buka atau lepaskan video, pilih pratetap dan sekuat mana untuk mempertingkatnya, dan laraskan sebarang tetapan sambil membandingkan gambar asal dengan gambar yang dipertingkat menggunakan pembahagi yang boleh diseret. Kemudian eksport video yang dipertingkat. Fail asal tidak akan diubah.
+
+Pratetap disertakan untuk filem 8 mm dan 16 mm, VHS, Video8 dan Hi8, DV, DVD, kamera digital awal serta telefon dan kamera baharu. Apl mencadangkan pratetap yang sesuai untuk setiap video, dan anda boleh menyimpan tetapan anda sendiri sebagai pratetap.
+
+Semuanya berlaku pada komputer anda. Video dan tetapan anda tidak pernah meninggalkannya, dan apl tidak membuat sebarang sambungan rangkaian.
+
+Open Video Enhancer percuma dan sumber terbuka di bawah lesen MIT. Ia dibina di atas FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW dan Python. Kod sumber: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Menstabilkan rakaman yang bergoyang
+2. Membuang hingar, kerlipan, habuk dan calar
+3. Memulihkan warna pudar dan julat tona syot demi syot
+4. Membuang dengung, desis dan gemuruh serta meratakan kelantangan
+5. Upscaling AI pada pemproses grafik
+6. Pratetap untuk filem 8 mm dan 16 mm, VHS, Hi8, DV, DVD dan telefon
+7. Bandingkan gambar asal dan yang dipertingkat sebelah-menyebelah
+8. Simpan pratetap anda sendiri
+9. Berfungsi di luar talian, video anda tidak pernah meninggalkan komputer anda
+10. Percuma dan sumber terbuka
+
+### Search terms
+
+1. baik pulih video
+2. video keluarga
+3. VHS
+4. filem 8mm
+5. buang hingar video
+6. penstabil video
+7. video upscaler
+
+### Screenshot caption
+
+Membandingkan gambar asal dan gambar yang dipertingkat bagi filem 8 mm
+
+## Norwegian (Bokmål) (nb)
+
+### Short description
+
+Hjemmevideoene dine, skånsomt gjenopprettet. Rens opp gammel film, VHS og DV: stabiliser ristingen, demp korn og flimring, hent tilbake falmede farger og gjør lyden klarere, uten å miste preget fra da de ble tatt opp. Gratis, offline og med åpen kildekode.
+
+### Description
+
+Open Video Enhancer renser opp bildet og lyden i alle videoer uten å fjerne særpreget fra mediet de ble tatt opp på.
+
+Den stabiliserer risting, fjerner støy, flimring, støv og fargestikk, gjenoppretter falmede farger opptak for opptak, fjerner brum og sus fra lyden og jevner ut lydnivået. AI-oppskalering kan gjøre gamle opptak større og skarpere på datamaskiner med en kraftig grafikkprosessor.
+
+Åpne eller slipp en video, velg en preset og hvor kraftig den skal forbedres, og juster hvilken som helst innstilling mens du sammenligner originalen og det forbedrede bildet med en skillelinje du kan dra. Eksporter deretter den forbedrede videoen. Originalfilen blir aldri endret.
+
+Den har presets for 8 mm- og 16 mm-film, VHS, Video8 og Hi8, DV, DVD, tidlige digitalkameraer og nye mobiler og kameraer. Appen foreslår presetten som passer til hver video, og du kan lagre dine egne justerte innstillinger som presets.
+
+Alt skjer på datamaskinen din. Videoene og innstillingene dine forlater den aldri, og appen oppretter ingen nettverkstilkoblinger.
+
+Open Video Enhancer er gratis og har åpen kildekode under MIT-lisensen. Den bygger på FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW og Python. Kildekode: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Stabiliserer ustødige opptak
+2. Fjerner støy, flimring, støv og riper
+3. Gjenoppretter falmede farger og toneomfang opptak for opptak
+4. Fjerner brum, sus og rumling og jevner ut lydnivået
+5. AI-oppskalering på grafikkprosessoren
+6. Presets for 8 mm- og 16 mm-film, VHS, Hi8, DV, DVD og mobiler
+7. Sammenlign originalen og det forbedrede bildet side om side
+8. Lagre dine egne presets
+9. Fungerer offline, videoene dine forlater aldri datamaskinen
+10. Gratis og med åpen kildekode
+
+### Search terms
+
+1. videorestaurering
+2. hjemmevideo
+3. VHS
+4. 8 mm-film
+5. støyfjerning video
+6. videostabilisering
+7. oppskalering video
+
+### Screenshot caption
+
+Sammenligning av originalen og det forbedrede bildet av en 8 mm-film
+
 ## Dutch (nl)
 
 ### Short description
@@ -711,6 +1181,53 @@ O Open Video Enhancer é livre e de código aberto sob a licença MIT. Ele é co
 
 Comparação da imagem original e da melhorada de um filme de 8 mm
 
+## Romanian (ro)
+
+### Short description
+
+Videoclipurile de familie, restaurate cu grijă. Curățați filmele vechi, casetele VHS și DV: stabilizați imaginea tremurată, domoliți granulația și pâlpâirea, readuceți culorile decolorate și curățați sunetul, fără a pierde aspectul cu care au fost înregistrate. Gratuit, offline și cu sursă deschisă.
+
+### Description
+
+Open Video Enhancer curăță imaginea și sunetul oricărui videoclip fără a șterge aspectul suportului pe care a fost înregistrat.
+
+Stabilizează imaginea tremurată, elimină zgomotul, pâlpâirea, praful și dominantele de culoare, restaurează culorile decolorate plan cu plan, scoate brumul și fâșâitul din sunet și îi uniformizează volumul. Upscaling-ul AI poate face înregistrările vechi mai mari și mai clare pe computerele cu un procesor grafic suficient de puternic.
+
+Deschideți sau trageți un videoclip, alegeți o presetare și cât de puternic să fie îmbunătățit și ajustați orice setare comparând imaginea originală cu cea îmbunătățită cu ajutorul unui separator glisant. Apoi exportați videoclipul îmbunătățit. Fișierul original nu este modificat niciodată.
+
+Sunt incluse presetări pentru film de 8 mm și 16 mm, VHS, Video8 și Hi8, DV, DVD, camere digitale timpurii și telefoane și camere recente. Aplicația sugerează presetarea potrivită pentru fiecare videoclip, iar setările ajustate de dumneavoastră le puteți salva ca presetări proprii.
+
+Totul se întâmplă pe computerul dumneavoastră. Videoclipurile și setările nu îl părăsesc niciodată, iar aplicația nu face nicio conexiune la rețea.
+
+Open Video Enhancer este gratuit și cu sursă deschisă, sub licența MIT. Este construit pe FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW și Python. Cod sursă: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. Stabilizează înregistrările tremurate
+2. Elimină zgomotul, pâlpâirea, praful și zgârieturile
+3. Restaurează culorile decolorate și gama de tonuri plan cu plan
+4. Elimină brumul, fâșâitul și huruitul și uniformizează volumul
+5. Upscaling AI pe procesorul grafic
+6. Presetări pentru film de 8 mm și 16 mm, VHS, Hi8, DV, DVD și telefoane
+7. Comparați imaginea originală și cea îmbunătățită una lângă alta
+8. Salvați propriile presetări
+9. Funcționează offline, videoclipurile nu vă părăsesc niciodată computerul
+10. Gratuit și cu sursă deschisă
+
+### Search terms
+
+1. restaurare video
+2. filme de familie
+3. VHS
+4. film 8mm
+5. reducere zgomot video
+6. stabilizare video
+7. upscaling video
+
+### Screenshot caption
+
+Comparația dintre imaginea originală și cea îmbunătățită a unui film de 8 mm
+
 ## Russian (ru)
 
 ### Short description
@@ -851,6 +1368,53 @@ Open Video Enhancer MIT లైసెన్స్ కింద ఉచితం, �
 ### Screenshot caption
 
 8 mm ఫిల్మ్ యొక్క అసలు, మెరుగుపరచిన చిత్రాల పోలిక
+
+## Thai (th)
+
+### Short description
+
+ฟื้นฟูวิดีโอครอบครัวของคุณอย่างนุ่มนวล ทำความสะอาดฟิล์มเก่า VHS และ DV: ลดอาการภาพสั่น ลดเกรนและภาพกะพริบ คืนสีที่ซีดจาง และทำให้เสียงชัดขึ้น โดยไม่สูญเสียเอกลักษณ์ของยุคที่บันทึก ฟรี ใช้งานออฟไลน์ และเป็นโอเพนซอร์ส
+
+### Description
+
+Open Video Enhancer ทำความสะอาดภาพและเสียงของวิดีโอทุกแบบ โดยไม่ลบเอกลักษณ์ของสื่อที่ใช้บันทึก
+
+โปรแกรมช่วยลดอาการภาพสั่น ลบนอยส์ ภาพกะพริบ ฝุ่น และสีเพี้ยน ฟื้นฟูสีที่ซีดจางทีละช็อต ลบเสียงฮัมและเสียงซ่าออกจากเสียง และปรับความดังให้สม่ำเสมอ บนคอมพิวเตอร์ที่มีการ์ดจอประสิทธิภาพดี การอัปสเกลด้วย AI ยังทำให้ภาพเก่าใหญ่ขึ้นและคมชัดขึ้นได้
+
+เปิดหรือลากวิดีโอมาวาง เลือกพรีเซ็ตและระดับการปรับปรุง แล้วปรับการตั้งค่าใดก็ได้พร้อมเปรียบเทียบภาพต้นฉบับกับภาพที่ปรับปรุงแล้วด้วยเส้นแบ่งที่ลากได้ จากนั้นส่งออกวิดีโอที่ปรับปรุงแล้ว ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยนแปลงเลย
+
+มีพรีเซ็ตสำหรับฟิล์ม 8 มม. และ 16 มม., VHS, Video8 และ Hi8, DV, DVD, กล้องดิจิทัลยุคแรก ไปจนถึงโทรศัพท์และกล้องรุ่นใหม่ แอปจะแนะนำพรีเซ็ตที่เหมาะกับแต่ละวิดีโอ และคุณยังบันทึกการตั้งค่าที่ปรับเองเป็นพรีเซ็ตได้
+
+ทุกอย่างทำงานบนคอมพิวเตอร์ของคุณ วิดีโอและการตั้งค่าของคุณจะไม่ออกจากเครื่อง และแอปไม่มีการเชื่อมต่อเครือข่ายใดๆ
+
+Open Video Enhancer เป็นซอฟต์แวร์ฟรีและโอเพนซอร์สภายใต้สัญญาอนุญาต MIT สร้างขึ้นด้วย FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW and Python ซอร์สโค้ด: https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. ลดอาการภาพสั่น
+2. ลบนอยส์ ภาพกะพริบ ฝุ่น และรอยขีดข่วน
+3. ฟื้นฟูสีที่ซีดจางและช่วงโทนสีทีละช็อต
+4. ลบเสียงฮัม เสียงซ่า และเสียงครางต่ำ พร้อมปรับความดังให้สม่ำเสมอ
+5. อัปสเกลด้วย AI บนการ์ดจอ
+6. พรีเซ็ตสำหรับฟิล์ม 8 มม. และ 16 มม., VHS, Hi8, DV, DVD และโทรศัพท์
+7. เปรียบเทียบภาพต้นฉบับกับภาพที่ปรับปรุงแล้วเคียงข้างกัน
+8. บันทึกพรีเซ็ตของคุณเอง
+9. ใช้งานออฟไลน์ วิดีโอของคุณไม่ออกจากคอมพิวเตอร์
+10. ฟรีและโอเพนซอร์ส
+
+### Search terms
+
+1. ฟื้นฟูวิดีโอ
+2. วิดีโอครอบครัว
+3. VHS
+4. ฟิล์ม 8 มม.
+5. ลดนอยส์วิดีโอ
+6. กันสั่นวิดีโอ
+7. อัปสเกลวิดีโอ
+
+### Screenshot caption
+
+เปรียบเทียบภาพต้นฉบับกับภาพที่ปรับปรุงแล้วของฟิล์ม 8 มม.
 
 ## Turkish (tr)
 
@@ -1086,3 +1650,50 @@ Open Video Enhancer 是基于 MIT 许可证的免费开源软件。它基于 FFm
 ### Screenshot caption
 
 对比一段 8 毫米胶片的原始画面与增强后的画面
+
+## Chinese (Traditional) (zh-Hant)
+
+### Short description
+
+溫柔修復你的家庭影片。清理老底片、VHS 和 DV：穩定晃動，抑制顆粒和閃爍，找回褪去的色彩，讓聲音更清楚，同時保留當年錄製時的質感。免費、離線、開源。
+
+### Description
+
+Open Video Enhancer 能清理任何影片的畫面和聲音，同時保留錄製媒材的質感。
+
+它能穩定晃動的畫面，去除雜訊、閃爍、灰塵和偏色，逐一鏡頭還原褪色的色彩，消除聲音中的嗡嗡聲和嘶嘶聲，並平衡響度。在顯示卡效能足夠的電腦上，AI 放大能讓老影片的畫面更大、更清晰。
+
+開啟或拖入一部影片，選擇預設集和強化程度，一邊拖移分隔線對比原始與強化後的畫面，一邊調整任何設定。接著匯出強化後的影片。原始檔案永遠不會被修改。
+
+內建適用於 8 釐米和 16 釐米底片、VHS、Video8 和 Hi8、DV、DVD、早期數位相機，以及新款手機和相機的預設集。App 會為每部影片建議合適的預設集，你也可以將自己調整的設定儲存為預設集。
+
+所有處理都在你的電腦上完成。你的影片和設定永遠不會離開電腦，App 也不會建立任何網路連線。
+
+Open Video Enhancer 是採用 MIT 授權條款的免費開源軟體。它以 FFmpeg, vid.stab, x264, x265, Real-ESRGAN, ncnn, VapourSynth, MVTools, BestSource, FFTW and Python 為基礎打造。原始碼：https://github.com/spydon/open_video_enhancer
+
+### Product features
+
+1. 穩定晃動的畫面
+2. 去除雜訊、閃爍、灰塵和刮痕
+3. 逐一鏡頭還原褪色的色彩和色調範圍
+4. 去除嗡嗡聲、嘶嘶聲和低頻隆隆聲，並平衡響度
+5. 使用顯示卡進行 AI 放大
+6. 適用於 8 釐米和 16 釐米底片、VHS、Hi8、DV、DVD 和手機的預設集
+7. 並排對比原始畫面與強化後的畫面
+8. 儲存你自己的預設集
+9. 離線運作，影片不會離開你的電腦
+10. 免費開源
+
+### Search terms
+
+1. 影片修復
+2. 家庭影片
+3. VHS
+4. 8釐米底片
+5. 影片降噪
+6. 影片防手震
+7. 影片放大
+
+### Screenshot caption
+
+對比一段 8 釐米底片的原始畫面與強化後的畫面

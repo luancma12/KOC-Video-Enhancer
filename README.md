@@ -312,10 +312,11 @@ The window follows the language of the system and falls back to English. The
 language button in the top bar picks another language, or goes back to the
 system language. The command line stays in English.
 
-It is translated into Arabic, Bengali, Chinese (Simplified), Dutch, German,
-French, Hausa, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Polish,
-Portuguese, Russian, Spanish, Swedish, Telugu, Turkish, Ukrainian, Urdu and
-Vietnamese. The translations were made with AI, so corrections from people
+It is translated into Arabic, Bengali, Catalan, Chinese (Simplified and
+Traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hausa,
+Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay,
+Marathi, Norwegian (Bokmål), Persian, Polish, Portuguese, Romanian, Russian,
+Spanish, Swedish, Telugu, Thai, Turkish, Ukrainian, Urdu and Vietnamese. The translations were made with AI, so corrections from people
 who speak these languages are very welcome.
 
 The texts are in [lib/l10n](lib/l10n), one ARB file per language, with English
@@ -327,7 +328,11 @@ improve a translation, edit `app_<language>.arb`. To add a language:
    are, and keep technical terms in English where that is what people say in
    the language (LUT, codec names, Hz and dB, and the like).
 2. Add the language, named in itself, to `appLanguages` in
-   [lib/src/ui/l10n.dart](lib/src/ui/l10n.dart).
+   [lib/src/ui/l10n.dart](lib/src/ui/l10n.dart), and to
+   [website/i18n/languages.json](website/i18n/languages.json) with a
+   translation of the website in `website/i18n/<language>.json`. A script
+   goes after an underscore in the app (`zh_Hant`) and after a hyphen on the
+   website (`zh-Hant`).
 3. Run `flutter gen-l10n` and `flutter test test/l10n_test.dart test/ui`,
    which check that every file has every text and that the window lays out
    in every language.

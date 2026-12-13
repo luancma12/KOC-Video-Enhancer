@@ -9,7 +9,7 @@
 # $vars     the other placeholders, and the release: version, date, dateText
 def text($key): $texts[$key] // $english[$key] // error("no website text \($key)");
 def apptext($key): ($app[$key] // $appEn[$key] // error("no application text \($key)")) | @html;
-def path($code): if $code == "en" then "/" else "/\($code)/" end;
+def path($code): if $code == "en" then "/" else "/\($code | ascii_downcase)/" end;
 def site: "https://openvideoenhancer.org";
 
 # Replaces {{<start>key}} with the value of f for every key in $keys. jq 1.7
@@ -30,7 +30,7 @@ def fill($start; $keys; f):
   | ([$all | keys_unsorted[] as $code
     | "        <li><a href=\"\(path($code))\" hreflang=\"\($code)\" lang=\"\($code)\""
       + (if $all[$code].dir then " dir=\"\($all[$code].dir)\"" else "" end)
-      + " data-language=\"\($code)\""
+      + " data-language=\"\($code | ascii_downcase)\""
       + (if $code == $lang then " aria-current=\"page\"" else "" end)
       + ">\($all[$code].name | @html)</a></li>"]
    | join("\n")) as $links
@@ -42,7 +42,7 @@ def fill($start; $keys; f):
     lang: $lang,
     dir: $dir,
     path: path($lang),
-    codes: ([$all | keys_unsorted[] | select(. != "en")] | join(" ")),
+    codes: ([$all | keys_unsorted[] | select(. != "en") | ascii_downcase] | join(" ")),
     version: $version,
     details: $details,
     languageName: ($all[$lang].name | @html),
