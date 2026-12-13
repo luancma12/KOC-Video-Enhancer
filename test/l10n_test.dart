@@ -156,4 +156,58 @@ void main() {
       );
     });
   }
+
+  group('website', () {
+    final directory = Directory('website/i18n');
+    Map<String, Object?> read(String name) =>
+        jsonDecode(File(p.join(directory.path, name)).readAsStringSync())
+            as Map<String, Object?>;
+    final english = read('en.json');
+    final languages = read('languages.json');
+
+    /// What a text must keep: its links, its code and its placeholders.
+    List<String> fixed(String text) => [
+      for (final match in RegExp(
+        r'href="[^"]*"|<code>.*?</code>|\{\{\w+\}\}|\{date\}',
+      ).allMatches(text))
+        match[0]!,
+    ]..sort();
+
+    test('is in the languages of the application', () {
+      expect(languages.keys, appLanguages.keys);
+      expect({
+        for (final MapEntry(:key, :value) in languages.entries)
+          key: (value! as Map<String, Object?>)['name'],
+      }, appLanguages);
+    });
+
+    /// The texts that the page puts inside an attribute, where a double
+    /// quote would end the attribute.
+    final html = File('website/index.html').readAsStringSync();
+    final inAttributes = {
+      for (final match in RegExp(r'="[^"]*\{\{t\.(\w+)\}\}').allMatches(html))
+        match[1]!,
+    };
+
+    test('knows which texts are in attributes', () {
+      expect(inAttributes, containsAll(['metaDescription', 'clipAlt']));
+    });
+
+    for (final code in languages.keys) {
+      test('has every text in $code', () {
+        final texts = read('$code.json');
+        for (final key in inAttributes) {
+          expect(texts[key], isNot(contains('"')), reason: key);
+        }
+        expect(texts.keys.toSet(), english.keys.toSet());
+        for (final MapEntry(:key, :value) in english.entries) {
+          expect(
+            fixed(texts[key]! as String),
+            fixed(value! as String),
+            reason: key,
+          );
+        }
+      });
+    }
+  });
 }

@@ -112,6 +112,7 @@ h3 {
 
 .site-header nav {
   display: flex;
+  margin-inline-start: auto;
   gap: 1.5rem;
   font-size: 0.9375rem;
 }
@@ -126,6 +127,65 @@ h3 {
 
 .site-header nav a:hover {
   color: var(--text);
+}
+
+.language {
+  position: relative;
+  font-size: 0.9375rem;
+}
+
+.language summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.language summary::-webkit-details-marker {
+  display: none;
+}
+
+.language summary:hover,
+.language[open] summary {
+  color: var(--text);
+}
+
+.language ul {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(9rem, auto));
+  gap: 0.125rem 0.5rem;
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface-high);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.5);
+  list-style: none;
+}
+
+.language a {
+  display: block;
+  padding: 0.3rem 0.625rem;
+  border-radius: 0.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.language a:hover {
+  background: var(--line);
+}
+
+.language a[aria-current="page"] {
+  color: var(--amber);
 }
 
 .film {
@@ -304,11 +364,11 @@ h3 {
 }
 
 .promise:first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 .promise + .promise {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .promise h2 {
@@ -560,8 +620,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  margin-right: auto;
-  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  margin-inline-end: auto;
+  padding-block: 0.375rem;
+  padding-inline: 0.625rem 0.875rem;
   border: 0;
   border-radius: 999px;
   background: var(--app-selected);
@@ -599,7 +660,7 @@ h3 {
   max-height: 100%;
   overflow: hidden;
   padding: 0.875rem 0.75rem;
-  border-left: 1px solid #120d09;
+  border-inline-start: 1px solid #120d09;
   background: var(--app-surface);
 }
 
@@ -632,7 +693,7 @@ h3 {
 }
 
 .app__segments span + span {
-  border-left: 1px solid var(--app-outline);
+  border-inline-start: 1px solid var(--app-outline);
 }
 
 .app__segments .is-selected {
@@ -673,7 +734,7 @@ h3 {
 }
 
 .app__chevron {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--amber);
 }
 
@@ -726,7 +787,7 @@ h3 {
 .app__value {
   min-width: 1.25rem;
   color: var(--muted);
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
@@ -989,7 +1050,7 @@ h3 {
 }
 
 .platform .button--filled .button__size {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 0.875rem;
 }
 
@@ -1024,7 +1085,7 @@ h3 {
 }
 
 .button__format {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--amber);
   font: 500 0.8125rem/1 var(--mono);
 }
@@ -1034,7 +1095,7 @@ h3 {
   color: var(--muted);
   opacity: 1;
   font-size: 0.8125rem;
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1214,7 +1275,7 @@ h3 {
   }
 
   .promise + .promise {
-    border-left: 0;
+    border-inline-start: 0;
   }
 
   .download__icon {

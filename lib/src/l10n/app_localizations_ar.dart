@@ -21,7 +21,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String movieGeometry(int width, int height, String frameRate) {
-    return '$width x $height، $frameRate إطار في الثانية';
+    return '$width × $height، $frameRate إطار في الثانية';
   }
 
   @override
@@ -326,7 +326,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String blackBordersFound(int width, int height) {
-    return 'الصورة $width x $height';
+    return 'الصورة $width × $height';
   }
 
   @override

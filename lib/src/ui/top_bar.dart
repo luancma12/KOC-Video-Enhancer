@@ -69,7 +69,7 @@ class TopBar extends StatelessWidget {
                     Text(
                       '${l10n.movieGeometry(info.width, info.height, formatFrameRate(l10n, info.frameRate))}, '
                       '${formatDuration(info.duration)}'
-                      '   →   '
+                      '   ${Directionality.of(context) == TextDirection.rtl ? '←' : '→'}   '
                       '${l10n.movieGeometry(geometry.width, geometry.height, formatFrameRate(l10n, geometry.frameRate))}',
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(

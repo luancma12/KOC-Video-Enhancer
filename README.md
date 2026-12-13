@@ -332,7 +332,8 @@ improve a translation, edit `app_<language>.arb`. To add a language:
    which check that every file has every text and that the window lays out
    in every language.
 
-The texts of the store listings are in the desktop entry and the metainfo in
+The website has its own texts, see [Website](#website). The texts of the
+store listings are in the desktop entry and the metainfo in
 [linux/packaging](linux/packaging), and in
 [docs/store/listings.md](docs/store/listings.md) for the Microsoft Store.
 
@@ -438,6 +439,14 @@ Windows and Linux download links of the latest release and writes the site to
 workflow builds it on every change and after every release, and commits the
 result to the `website` branch. Cloudflare Pages serves that branch as it is,
 without a build command.
+
+The site is translated into the same languages as the application. English
+is at the root and every other language in a folder of its own, such as
+`/sv/`. The texts are in [website/i18n](website/i18n), one JSON file per
+language with English in `en.json`, and the picture of the application on the
+page takes its texts from the application's own ARB files. The first visit
+to the English page goes to the visitor's browser language, and the language
+menu remembers the choice.
 
 ## Privacy policy
 

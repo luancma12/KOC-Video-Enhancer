@@ -1,0 +1,76 @@
+{
+  "ar": {
+    "name": "العربية",
+    "dir": "rtl"
+  },
+  "bn": {
+    "name": "বাংলা"
+  },
+  "de": {
+    "name": "Deutsch"
+  },
+  "en": {
+    "name": "English"
+  },
+  "es": {
+    "name": "Español"
+  },
+  "fr": {
+    "name": "Français"
+  },
+  "ha": {
+    "name": "Hausa"
+  },
+  "hi": {
+    "name": "हिन्दी"
+  },
+  "id": {
+    "name": "Bahasa Indonesia"
+  },
+  "it": {
+    "name": "Italiano"
+  },
+  "ja": {
+    "name": "日本語"
+  },
+  "ko": {
+    "name": "한국어"
+  },
+  "mr": {
+    "name": "मराठी"
+  },
+  "nl": {
+    "name": "Nederlands"
+  },
+  "pl": {
+    "name": "Polski"
+  },
+  "pt": {
+    "name": "Português"
+  },
+  "ru": {
+    "name": "Русский"
+  },
+  "sv": {
+    "name": "Svenska"
+  },
+  "te": {
+    "name": "తెలుగు"
+  },
+  "tr": {
+    "name": "Türkçe"
+  },
+  "uk": {
+    "name": "Українська"
+  },
+  "ur": {
+    "name": "اردو",
+    "dir": "rtl"
+  },
+  "vi": {
+    "name": "Tiếng Việt"
+  },
+  "zh": {
+    "name": "中文"
+  }
+}

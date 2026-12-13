@@ -6,6 +6,15 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/:language/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/:language/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /*.css
   Cache-Control: public, max-age=3600
 

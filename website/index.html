@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Video Enhancer, clean up any video on your computer</title>
-  <meta name="description" content="A free, ad free and open source application for macOS, Windows and Linux that cleans up the picture and the sound of any video, from 8 mm film, VHS and DV transfers to recordings from a recent phone, with presets for many old formats, without removing the look of the medium they were recorded on.">
+  <title>{{t.pageTitle}}</title>
+  <meta name="description" content="{{t.metaDescription}}">
   <meta name="theme-color" content="#17110c">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="canonical" href="https://openvideoenhancer.org/">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="canonical" href="https://openvideoenhancer.org{{path}}">
+{{alternates}}
   <meta property="og:type" content="website">
   <meta property="og:title" content="Open Video Enhancer">
-  <meta property="og:description" content="Clean up the picture and sound of any video on macOS, Windows and Linux. Free, ad free and open source.">
-  <meta property="og:url" content="https://openvideoenhancer.org/">
+  <meta property="og:description" content="{{t.ogDescription}}">
+  <meta property="og:url" content="https://openvideoenhancer.org{{path}}">
   <meta property="og:image" content="https://openvideoenhancer.org/screenshot.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
-  <script src="compare.js" defer></script>
+  <meta name="languages" content="{{codes}}">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/language.js"></script>
+  <script src="/compare.js" defer></script>
 </head>
 <body>
   <svg class="filters" aria-hidden="true" focusable="false">
@@ -28,116 +31,110 @@
   </svg>
 
   <header class="site-header">
-    <a class="brand" href="/">
-      <img src="icon.png" width="32" height="32" alt="">
+    <a class="brand" href="{{path}}">
+      <img src="/icon.png" width="32" height="32" alt="">
       <span>Open Video Enhancer</span>
     </a>
-    <nav aria-label="Main">
-      <a href="#application"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h6v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H4V5h16z"/></svg>Application</a>
-      <a href="#download"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>Download</a>
-      <a href="#command-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16zM6.4 16.6 9 14l-2.6-2.6L7.8 10l4 4-4 4zM12 16h6v2h-6z"/></svg>Command line</a>
-      <a href="https://github.com/{{repository}}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source code</a>
+    <nav aria-label="{{t.navLabel}}">
+      <a href="#application"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h6v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H4V5h16z"/></svg>{{t.navApplication}}</a>
+      <a href="#download"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>{{t.navDownload}}</a>
+      <a href="#command-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16zM6.4 16.6 9 14l-2.6-2.6L7.8 10l4 4-4 4zM12 16h6v2h-6z"/></svg>{{t.navCommandLine}}</a>
+      <a href="https://github.com/{{repository}}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>{{t.navSourceCode}}</a>
     </nav>
+    <details class="language">
+      <summary aria-label="{{app.language}}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span>{{languageName}}</span></summary>
+      <ul>
+{{languageLinks}}
+      </ul>
+    </details>
   </header>
 
   <main>
     <section class="film" aria-labelledby="title">
       <div class="film__frame">
-        <p class="kicker">00:00:00 &nbsp;What it is</p>
+        <p class="kicker">00:00:00 &nbsp;{{t.kickerWhat}}</p>
 
-        <div class="compare">
+        <div class="compare" dir="ltr">
           <h1 class="compare__title" id="title">
-            <span class="compare__layer compare__layer--original" aria-hidden="true">Your videos,<br> gently restored.</span>
-            <span class="compare__layer compare__layer--enhanced">Your videos,<br> gently restored.</span>
+            <span class="compare__layer compare__layer--original" aria-hidden="true" dir="{{dir}}">{{t.heroTitle}}</span>
+            <span class="compare__layer compare__layer--enhanced" dir="{{dir}}">{{t.heroTitle}}</span>
           </h1>
           <span class="compare__line" aria-hidden="true">
             <span class="compare__handle">
               <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7 4 12l5 5zM15 7l5 5-5 5z" fill="currentColor"/></svg>
             </span>
           </span>
-          <input class="compare__range" type="range" min="0" max="100" value="44" aria-label="Divider between the original and the enhanced title">
-          <span class="badge badge--left" aria-hidden="true">Original</span>
-          <span class="badge badge--right" aria-hidden="true">Enhanced</span>
+          <input class="compare__range" type="range" min="0" max="100" value="44" aria-label="{{t.dividerTitle}}">
+          <span class="badge badge--left" aria-hidden="true">{{app.original}}</span>
+          <span class="badge badge--right" aria-hidden="true">{{app.enhanced}}</span>
         </div>
 
-        <p class="lead">
-          Open Video Enhancer is an application for macOS, Windows and Linux
-          that cleans up any video, old or new,
-          both picture and sound. It steadies the shaking, calms noise and
-          flicker, brings faded color back and removes hum and hiss from the
-          sound, whether the video came from a phone last week or from a reel
-          of film, and keeps the grain and the texture that make an old home
-          movie look like the year it was filmed in.
-        </p>
+        <p class="lead">{{t.lead}}</p>
 
         <div class="recorded-on">
-          <span class="recorded-on__label">Comes with presets for</span>
+          <span class="recorded-on__label">{{t.presetsFor}}</span>
           <ul class="segments">
-            <li>8 mm film</li>
-            <li>16 mm film</li>
+            <li>{{app.mediumFilm}}</li>
+            <li>{{app.mediumFilm16}}</li>
             <li>VHS</li>
-            <li>Video8 and Hi8</li>
+            <li>{{app.mediumVideo8}}</li>
             <li>DV</li>
             <li>DVD</li>
-            <li>Early digital cameras</li>
-            <li>Phones and recent cameras</li>
+            <li>{{t.mediumDigitalCameras}}</li>
+            <li>{{t.mediumPhones}}</li>
           </ul>
-          <span class="recorded-on__label">and works on any other video too</span>
+          <span class="recorded-on__label">{{t.anyOtherVideo}}</span>
         </div>
       </div>
     </section>
 
-    <section class="promises" aria-label="Free, ad free and open source">
+    <section class="promises" aria-label="{{t.promisesLabel}}">
       <div class="promise">
-        <h2>Free.</h2>
-        <p>No price, no trial, no subscription. Not now and not later.</p>
+        <h2>{{t.freeTitle}}</h2>
+        <p>{{t.freeText}}</p>
       </div>
       <div class="promise">
-        <h2>No ads.</h2>
-        <p>No accounts and no tracking either. Everything runs on your own computer.</p>
+        <h2>{{t.noAdsTitle}}</h2>
+        <p>{{t.noAdsText}}</p>
       </div>
       <div class="promise">
-        <h2>Open source.</h2>
-        <p>Released under the MIT license. Read, change and build every line on <a href="https://github.com/{{repository}}">GitHub</a>.</p>
+        <h2>{{t.openSourceTitle}}</h2>
+        <p>{{t.openSourceText}}</p>
       </div>
     </section>
 
     <section class="section" id="application" aria-labelledby="application-title">
-      <p class="kicker">00:00:42 &nbsp;The application</p>
-      <h2 class="section__title" id="application-title">See the difference before you export</h2>
-      <p class="section__intro">
-        Drag the divider across the picture to compare the original with the
-        enhanced version. The application works the same way, so you can change
-        any setting while you watch. The original file is never changed.
-      </p>
+      <p class="kicker">00:00:42 &nbsp;{{t.kickerApplication}}</p>
+      <h2 class="section__title" id="application-title">{{t.applicationTitle}}</h2>
+      <p class="section__intro">{{t.applicationIntro}}</p>
       <figure class="clip app">
         <div class="app__titlebar" aria-hidden="true">
           <span class="app__lights"><span></span><span></span><span></span></span>
           <span>Open Video Enhancer</span>
         </div>
         <div class="app__topbar" aria-hidden="true">
-          <span class="app__button app__button--outlined"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16z" fill="currentColor"/></svg>Open movie</span>
+          <span class="app__button app__button--outlined"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16z" fill="currentColor"/></svg>{{app.openMovie}}</span>
           <span class="app__file">
-            <span class="app__file-name">Christmas 1973.mp4</span>
-            <span class="app__file-info">1440 x 1080, 20 frames per second, 11:26 &nbsp;→&nbsp; 1440 x 1022, 20 frames per second</span>
+            <span class="app__file-name"><bdi dir="ltr"><bdi>{{t.mockFileName}}</bdi>.mp4</bdi></span>
+            <span class="app__file-info">{{t.mockFileInfo}}</span>
           </span>
-          <span class="app__button app__button--filled"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4zm2 14H4V10h16z" fill="currentColor"/></svg>Export enhanced movie</span>
+          <span class="app__button app__button--filled"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4zm2 14H4V10h16z" fill="currentColor"/></svg>{{app.exportEnhancedMovie}}</span>
         </div>
         <div class="app__body">
           <div class="app__viewer">
-            <div class="compare compare--clip">
-              <img class="clip__poster" src="comparison.jpg" width="1120" height="794"
-                   alt="Gingerbread houses filmed on 8 mm film in 1973, open in Open Video Enhancer. The left half shows the faded, grainy, blue original, the right half the steadier enhanced picture with cleaner and warmer colors.">
+            <div class="compare compare--clip" dir="ltr">
+              <img class="clip__poster" src="/comparison.jpg" width="1120" height="794"
+                   alt="{{t.clipAlt}}">
               <canvas class="clip__canvas" width="1120" height="794" aria-hidden="true"></canvas>
-              <video class="clip__video" src="comparison.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              <video class="clip__video" src="/comparison.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <span class="compare__line" aria-hidden="true">
                 <span class="compare__handle">
                   <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7 4 12l5 5zM15 7l5 5-5 5z" fill="currentColor"/></svg>
                 </span>
               </span>
-              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Divider between the original and the enhanced picture">
-              <span class="badge badge--left" aria-hidden="true">Original</span>
-              <span class="badge badge--right" aria-hidden="true">Enhanced</span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{t.dividerPicture}}">
+              <span class="badge badge--left" aria-hidden="true">{{app.original}}</span>
+              <span class="badge badge--right" aria-hidden="true">{{app.enhanced}}</span>
             </div>
             <div class="app__transport">
               <div class="app__timeline" aria-hidden="true">
@@ -146,132 +143,125 @@
                 <span>11:26</span>
               </div>
               <div class="app__controls">
-                <button class="clip__toggle app__play" type="button" hidden>
+                <button class="clip__toggle app__play" type="button" data-play="{{t.playPreview}}" data-pause="{{t.pausePreview}}" hidden>
                   <svg class="app__icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z" fill="currentColor"/></svg>
                   <svg class="app__icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-                  <span class="clip__toggle-label">Pause preview</span>
+                  <span class="clip__toggle-label">{{t.pausePreview}}</span>
                 </button>
-                <span class="app__range-info" aria-hidden="true">Exporting the whole movie</span>
-                <span class="app__button app__button--outlined app__range-button" aria-hidden="true">Start here</span>
-                <span class="app__button app__button--outlined app__range-button" aria-hidden="true">End here</span>
+                <span class="app__range-info" aria-hidden="true">{{app.exportingWholeMovie}}</span>
+                <span class="app__button app__button--outlined app__range-button" aria-hidden="true">{{app.startHere}}</span>
+                <span class="app__button app__button--outlined app__range-button" aria-hidden="true">{{app.endHere}}</span>
               </div>
             </div>
           </div>
           <div class="app__panel" aria-hidden="true">
-            <span class="app__label">Presets</span>
-            <span class="app__preset">8 mm film<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span>
-            <span class="app__label">Enhancement</span>
-            <span class="app__segments"><span>Gentle</span><span class="is-selected">Balanced</span><span>Strong</span></span>
+            <span class="app__label">{{app.presets}}</span>
+            <span class="app__preset">{{app.mediumFilm}}<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span>
+            <span class="app__label">{{app.enhancement}}</span>
+            <span class="app__segments"><span>{{app.strengthGentle}}</span><span class="is-selected">{{app.strengthBalanced}}</span><span>{{app.strengthStrong}}</span></span>
               <div class="app__card">
-                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a1 1 0 0 0-1.41 0L1.29 18.96a1 1 0 0 0 0 1.41l2.34 2.34a1 1 0 0 0 1.41 0L16.7 11.05a1 1 0 0 0 0-1.41z" fill="currentColor"/></svg>Cleanup<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
-                <div class="app__row"><span>Noise</span><span class="app__slider app__slider--55"></span><span class="app__value">55</span></div>
-                <div class="app__row"><span>Noise method</span><span class="app__select">Motion compensated<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
-                <div class="app__row"><span>Color noise</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
-                <div class="app__row"><span>Flicker</span><span class="app__note">Even out brightness</span><span class="app__switch"></span></div>
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a1 1 0 0 0-1.41 0L1.29 18.96a1 1 0 0 0 0 1.41l2.34 2.34a1 1 0 0 0 1.41 0L16.7 11.05a1 1 0 0 0 0-1.41z" fill="currentColor"/></svg>{{app.sectionCleanup}}<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>{{app.noiseLabel}}</span><span class="app__slider app__slider--55"></span><span class="app__value">55</span></div>
+                <div class="app__row"><span>{{app.noiseMethodLabel}}</span><span class="app__select">{{app.denoiseMotion}}<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
+                <div class="app__row"><span>{{app.colorNoiseLabel}}</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
+                <div class="app__row"><span>{{app.flickerLabel}}</span><span class="app__note">{{app.flickerDetail}}</span><span class="app__switch"></span></div>
               </div>
               <div class="app__card">
-                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z" fill="currentColor"/></svg>Stabilize<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
-                <div class="app__row"><span>Steadiness</span><span class="app__slider app__slider--40"></span><span class="app__value">40</span></div>
-                <div class="app__row"><span>Moving edges</span><span class="app__select">Zoom in<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z" fill="currentColor"/></svg>{{app.sectionStabilize}}<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>{{app.steadinessLabel}}</span><span class="app__slider app__slider--40"></span><span class="app__value">40</span></div>
+                <div class="app__row"><span>{{app.movingEdgesLabel}}</span><span class="app__select">{{app.edgesZoom}}<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
               </div>
               <div class="app__card">
-                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4zm2 14H4V10h16z" fill="currentColor"/></svg>Character<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
-                <div class="app__row"><span>Keep texture</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
-                <div class="app__row"><span>Add grain</span><span class="app__slider app__slider--3"></span><span class="app__value">3</span></div>
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4zm2 14H4V10h16z" fill="currentColor"/></svg>{{app.sectionCharacter}}<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>{{app.keepTextureLabel}}</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
+                <div class="app__row"><span>{{app.addGrainLabel}}</span><span class="app__slider app__slider--3"></span><span class="app__value">3</span></div>
               </div>
               <div class="app__card">
-                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM2 13h2v-2H2zm18 0h2v-2h-2zM11 2v2h2V2zm0 18v2h2v-2z" fill="currentColor"/></svg>Detail<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
-                <div class="app__row"><span>Height</span><span class="app__select">Original<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
-                <div class="app__row"><span>Clarity</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
-                <div class="app__row"><span>Sharpen</span><span class="app__slider app__slider--10"></span><span class="app__value">10</span></div>
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM2 13h2v-2H2zm18 0h2v-2h-2zM11 2v2h2V2zm0 18v2h2v-2z" fill="currentColor"/></svg>{{app.sectionDetail}}<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>{{app.heightLabel}}</span><span class="app__select">{{app.heightOriginal}}<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
+                <div class="app__row"><span>{{app.clarityLabel}}</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
+                <div class="app__row"><span>{{app.sharpenLabel}}</span><span class="app__slider app__slider--10"></span><span class="app__value">10</span></div>
               </div>
           </div>
         </div>
       </figure>
       <ol class="steps">
         <li>
-          <h3>Pick the medium</h3>
-          <p>Start from a preset for film, VHS, DV, DVD, a phone or one of the other media, and choose how strongly to enhance the video.</p>
+          <h3>{{t.step1Title}}</h3>
+          <p>{{t.step1Text}}</p>
         </li>
         <li>
-          <h3>Compare as you go</h3>
-          <p>Borders, interlacing and repeated frames are found for you. Every setting for the picture and the sound can still be adjusted by hand.</p>
+          <h3>{{t.step2Title}}</h3>
+          <p>{{t.step2Text}}</p>
         </li>
         <li>
-          <h3>Export</h3>
-          <p>Export the whole movie, or only the part between a start and an end point.</p>
+          <h3>{{t.step3Title}}</h3>
+          <p>{{t.step3Text}}</p>
         </li>
       </ol>
     </section>
 
     <section class="section" id="download" aria-labelledby="download-title">
-      <p class="kicker">00:01:15 &nbsp;Download</p>
-      <h2 class="section__title" id="download-title">Download for macOS, Windows and Linux</h2>
+      <p class="kicker">00:01:15 &nbsp;{{t.kickerDownload}}</p>
+      <h2 class="section__title" id="download-title">{{t.downloadTitle}}</h2>
       <div class="download">
-        <img class="download__icon" src="icon.png" width="80" height="80" alt="">
+        <img class="download__icon" src="/icon.png" width="80" height="80" alt="">
         <div class="download__text">
           <p class="download__name">Open Video Enhancer <span class="download__version">{{version}}</span></p>
-          <p class="download__meta">{{details}} FFmpeg and every other tool it uses are included.</p>
+          <p class="download__meta">{{details}} {{t.toolsIncluded}}</p>
         </div>
-        <a class="download__all" href="https://github.com/{{repository}}/releases">All releases and changes</a>
+        <a class="download__all" href="https://github.com/{{repository}}/releases">{{t.allReleases}}</a>
       </div>
 
       <div class="platforms">
         <article class="platform" aria-labelledby="platform-macos">
           <h3 class="platform__name" id="platform-macos">macOS</h3>
-          <p class="platform__requirements">12 or later, on Apple silicon or Intel</p>
+          <p class="platform__requirements">{{t.macosRequirements}}</p>
           <div class="platform__actions">
             <a class="button button--filled" href="{{macos_url}}">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
-              <span class="button__label">Disk image</span>
+              <span class="button__label">{{t.diskImage}}</span>
               <span class="button__size">{{macos_size}}</span>
             </a>
           </div>
-          <p class="platform__note">
-            Open the disk image and drag the application to Applications. The
-            application is signed and notarized by Apple.
-          </p>
+          <p class="platform__note">{{t.macosNote}}</p>
           <details class="platform__note platform__details">
-            <summary>Install with Homebrew</summary>
+            <summary>{{t.installHomebrew}}</summary>
             <dl class="platform__commands">
               <dt>Homebrew</dt>
               <dd><code>brew install --cask spydon/tap/open-video-enhancer</code></dd>
-              <dd>This also adds the command <code>open-video-enhancer</code>, and <code>brew upgrade</code> updates it.</dd>
+              <dd>{{t.homebrewNote}}</dd>
             </dl>
           </details>
         </article>
 
         <article class="platform" aria-labelledby="platform-windows">
           <h3 class="platform__name" id="platform-windows">Windows</h3>
-          <p class="platform__requirements">10 or 11, 64 bit</p>
+          <p class="platform__requirements">{{t.windowsRequirements}}</p>
           <div class="platform__actions">
             <a class="button button--filled" href="https://apps.microsoft.com/detail/9n6g5t27pnx4">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 6V5a4 4 0 0 0-8 0v1H4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6zm-6-1a2 2 0 0 1 4 0v1h-4zm8 15H6V8h2v2h2V8h4v2h2V8h2z" fill="currentColor"/></svg>
               <span class="button__label">Microsoft Store</span>
-              <span class="button__size">Updates itself</span>
+              <span class="button__size">{{t.updatesItself}}</span>
             </a>
             <a class="button button--file" href="{{windows_url}}">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
-              <span class="button__label">Installer</span>
+              <span class="button__label">{{t.installer}}</span>
               <span class="button__format">.exe</span>
               <span class="button__size">{{windows_size}}</span>
             </a>
           </div>
-          <p class="platform__note">
-            The installer sets it up for your user without administrator
-            rights. It is not signed, so Windows may warn about it: choose
-            "More info" and then "Run anyway".
-          </p>
+          <p class="platform__note">{{t.windowsNote}}</p>
         </article>
 
         <article class="platform" aria-labelledby="platform-linux">
           <h3 class="platform__name" id="platform-linux">Linux</h3>
-          <p class="platform__requirements">x86_64 with GTK 3 and glibc 2.35 or later</p>
+          <p class="platform__requirements">{{t.linuxRequirements}}</p>
           <div class="platform__actions">
             <a class="button button--filled" href="https://snapcraft.io/open-video-enhancer">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 6V5a4 4 0 0 0-8 0v1H4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6zm-6-1a2 2 0 0 1 4 0v1h-4zm8 15H6V8h2v2h2V8h4v2h2V8h2z" fill="currentColor"/></svg>
               <span class="button__label">Snap Store</span>
-              <span class="button__size">Updates itself</span>
+              <span class="button__size">{{t.updatesItself}}</span>
             </a>
             <a class="button button--file" href="{{deb_url}}">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
@@ -293,17 +283,17 @@
             </a>
             <a class="button button--file" href="{{linux_url}}">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
-              <span class="button__label">Archive</span>
+              <span class="button__label">{{t.archive}}</span>
               <span class="button__format">.tar.gz</span>
               <span class="button__size">{{linux_size}}</span>
             </a>
           </div>
           <details class="platform__note platform__details">
-            <summary>How to install</summary>
+            <summary>{{t.howToInstall}}</summary>
             <dl class="platform__commands">
               <dt>Snap</dt>
               <dd><code>sudo snap install open-video-enhancer</code></dd>
-              <dd>To reach removable drives, also run:<code>sudo snap connect open-video-enhancer:removable-media</code></dd>
+              <dd>{{t.snapRemovable}}<code>sudo snap connect open-video-enhancer:removable-media</code></dd>
               <dt>Arch Linux</dt>
               <dd><code>yay -S open-video-enhancer-bin</code></dd>
               <dt>Debian/Ubuntu</dt>
@@ -311,9 +301,9 @@
               <dt>Flatpak</dt>
               <dd><code>flatpak install --user ./Open-Video-Enhancer-*.flatpak</code></dd>
               <dt>AppImage</dt>
-              <dd>Make it executable, then start it:<code>chmod +x Open_Video_Enhancer-*.AppImage</code></dd>
-              <dt>Archive</dt>
-              <dd>Extract it, then start:<code>open-video-enhancer/open_video_enhancer</code></dd>
+              <dd>{{t.appimageNote}}<code>chmod +x Open_Video_Enhancer-*.AppImage</code></dd>
+              <dt>{{t.archiveTerm}}</dt>
+              <dd>{{t.archiveNote}}<code>open-video-enhancer/open_video_enhancer</code></dd>
             </dl>
           </details>
         </article>
@@ -321,105 +311,72 @@
     </section>
 
     <section class="section" id="command-line" aria-labelledby="command-line-title">
-      <p class="kicker">00:01:58 &nbsp;Are you an AI or a nerd?</p>
-      <h2 class="section__title" id="command-line-title">Use the application as a command-line tool</h2>
-      <p class="section__intro">
-        Give the application a movie when you start it, and it enhances the
-        movie without opening a window. Handy for scripts, for a whole folder
-        of tapes, or for an AI agent that does the work for you.
-      </p>
+      <p class="kicker">00:01:58 &nbsp;{{t.kickerCli}}</p>
+      <h2 class="section__title" id="command-line-title">{{t.cliTitle}}</h2>
+      <p class="section__intro">{{t.cliIntro}}</p>
 
       <div class="cli">
         <div class="cli__examples">
-          <h3 class="cli__heading">Examples</h3>
-<pre class="terminal" aria-label="Example commands"><code><span class="terminal__comment"># Picks the template that fits the movie, like the app does</span>
+          <h3 class="cli__heading">{{t.examples}}</h3>
+<pre class="terminal" aria-label="{{t.exampleCommands}}"><code><span class="terminal__comment"># {{t.cliComment1}}</span>
 <span class="terminal__prompt">$</span> open-video-enhancer tape.mov
 
-<span class="terminal__comment"># A built-in template, or a preset you saved in the app</span>
+<span class="terminal__comment"># {{t.cliComment2}}</span>
 <span class="terminal__prompt">$</span> open-video-enhancer -t vhs tape.mov
 <span class="terminal__prompt">$</span> open-video-enhancer -t film --strength strong reel.mp4
 
-<span class="terminal__comment"># Your own settings, written to a name of your choice</span>
+<span class="terminal__comment"># {{t.cliComment3}}</span>
 <span class="terminal__prompt">$</span> open-video-enhancer -s settings.json -o clean.mp4 tape.mov
 
-<span class="terminal__comment"># Every tape in a folder</span>
+<span class="terminal__comment"># {{t.cliComment4}}</span>
 <span class="terminal__prompt">$</span> for tape in *.avi; do open-video-enhancer -t vhs "$tape"; done</code></pre>
         </div>
 
         <div class="cli__options">
-          <h3 class="cli__heading">Options</h3>
+          <h3 class="cli__heading">{{t.options}}</h3>
           <dl class="cli__list">
             <dt><code>-t</code>, <code>--template &lt;name&gt;</code></dt>
-            <dd>
-              A built-in template: <code>film</code>, <code>film16</code>,
-              <code>vhs</code>, <code>video8</code>, <code>dv</code>,
-              <code>dvd</code>, <code>digitalCamera</code> or
-              <code>recent</code>. Or the name of a preset you saved in the
-              app.
-            </dd>
+            <dd>{{t.optTemplate}}</dd>
             <dt><code>-s</code>, <code>--settings &lt;file&gt;</code></dt>
-            <dd>
-              A JSON file with the settings, for example
-              <code>{"denoise": 40, "sharpen": 20}</code>. Settings you leave
-              out keep their default.
-              <a href="https://github.com/{{repository}}/blob/main/docs/settings.json">An example with every setting</a>
-              and <a href="https://github.com/{{repository}}#from-the-command-line">what each one does</a>. Without <code>-t</code> or
-              <code>-s</code>, the template that fits the movie best is
-              chosen.
-            </dd>
+            <dd>{{t.optSettings}}</dd>
             <dt><code>-o</code>, <code>--output &lt;file&gt;</code></dt>
-            <dd>
-              Where to write the result. By default next to the movie, with
-              <code>_enhanced</code> before its extension:
-              <code>tape.mov</code> becomes <code>tape_enhanced.mov</code>.
-            </dd>
+            <dd>{{t.optOutput}}</dd>
             <dt><code>--strength &lt;gentle|balanced|strong&gt;</code></dt>
-            <dd>How strongly a built-in template is applied. Balanced by default.</dd>
+            <dd>{{t.optStrength}}</dd>
             <dt><code>--set &lt;name=value&gt;</code></dt>
-            <dd>
-              Changes one setting on top of the template or the file, for
-              example <code>--set grain=10</code>. Can be given several times.
-            </dd>
+            <dd>{{t.optSet}}</dd>
             <dt><code>--start</code>, <code>--end &lt;seconds&gt;</code></dt>
-            <dd>Enhance only part of the movie.</dd>
+            <dd>{{t.optStartEnd}}</dd>
             <dt><code>--compare</code></dt>
-            <dd>Writes the original and the enhanced picture side by side.</dd>
+            <dd>{{t.optCompare}}</dd>
             <dt><code>--print-command</code></dt>
-            <dd>Prints the FFmpeg commands instead of running them.</dd>
+            <dd>{{t.optPrintCommand}}</dd>
             <dt><code>-h</code>, <code>--help</code></dt>
-            <dd>Lists every option.</dd>
+            <dd>{{t.optHelp}}</dd>
           </dl>
         </div>
       </div>
 
       <div class="cli__where">
-        <h3 class="cli__heading">Where to find the command</h3>
+        <h3 class="cli__heading">{{t.whereCommand}}</h3>
         <dl class="cli__list cli__list--platforms">
-          <dt>Linux, Snap or Debian/Ubuntu</dt>
+          <dt>{{t.whereSnapDeb}}</dt>
           <dd><code>open-video-enhancer</code></dd>
           <dt>Linux, Flatpak</dt>
           <dd><code>flatpak run org.openvideoenhancer.OpenVideoEnhancer</code></dd>
           <dt>Linux, AppImage</dt>
           <dd><code>./Open_Video_Enhancer-*.AppImage</code></dd>
-          <dt>Linux, archive</dt>
+          <dt>{{t.whereArchive}}</dt>
           <dd><code>open-video-enhancer/open_video_enhancer</code></dd>
           <dt>macOS</dt>
           <dd>
             <code>open-video-enhancer</code>
-            <span class="cli__note">
-              Installed with Homebrew, it is there already. Otherwise choose
-              Install Command Line Tool… in the Open Video Enhancer menu
-              first. Without it, run
-              <code>"/Applications/Open Video Enhancer.app/Contents/MacOS/open_video_enhancer"</code>.
-            </span>
+            <span class="cli__note">{{t.whereMacosNote}}</span>
           </dd>
           <dt>Windows</dt>
           <dd>
             <code>open-video-enhancer</code>
-            <span class="cli__note">
-              Both the Microsoft Store and the installer add the command. Open
-              a new terminal window after installing, so that it finds it.
-            </span>
+            <span class="cli__note">{{t.whereWindowsNote}}</span>
           </dd>
         </dl>
       </div>
@@ -428,22 +385,17 @@
 
   <footer class="site-footer">
     <p class="site-footer__author">
-      Built by <a href="https://github.com/spydon">Lukas Klingsbo (spydon)</a>.
+      {{t.builtBy}}
     </p>
-    <p>
-      Open Video Enhancer only arranges the work. The work itself is done by
-      FFmpeg, vid.stab, Real-ESRGAN, VapourSynth and the other open source
-      projects <a href="https://github.com/{{repository}}#credits">credited in the readme</a>.
-      Thank you to everyone who builds them.
-    </p>
+    <p>{{t.footerCredits}}</p>
     <p class="site-footer__small">
-      <a href="https://github.com/{{repository}}/blob/main/LICENSE">MIT license</a>
+      <a href="https://github.com/{{repository}}/blob/main/LICENSE">{{t.mitLicense}}</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/{{repository}}">Source code</a>
+      <a href="https://github.com/{{repository}}">{{t.footerSourceCode}}</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/{{repository}}/issues">Report a problem</a>
+      <a href="https://github.com/{{repository}}/issues">{{t.reportProblem}}</a>
       <span aria-hidden="true">·</span>
-      <a href="privacy.txt">Privacy policy</a>
+      <a href="/privacy.txt">{{t.privacyPolicy}}</a>
     </p>
   </footer>
 </body>

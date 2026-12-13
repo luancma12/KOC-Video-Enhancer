@@ -51,7 +51,7 @@ function setUpClip(compare, range) {
   };
 
   const update = () => {
-    toggleLabel.textContent = pausedByVisitor ? 'Play preview' : 'Pause preview';
+    toggleLabel.textContent = pausedByVisitor ? toggle.dataset.play : toggle.dataset.pause;
     app.classList.toggle('is-paused', pausedByVisitor);
     if (visible && !pausedByVisitor) {
       video.play().catch(() => {});

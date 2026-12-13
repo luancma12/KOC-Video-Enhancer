@@ -5,12 +5,14 @@ on:
     branches: [main]
     paths:
       - website/**
+      - lib/l10n/*.arb
       - media/icon.png
       - media/screenshot.jpg
       - .github/workflows/website.yaml
   pull_request:
     paths:
       - website/**
+      - lib/l10n/*.arb
       - media/icon.png
       - media/screenshot.jpg
       - .github/workflows/website.yaml
