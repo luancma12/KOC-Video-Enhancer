@@ -89,6 +89,8 @@ class VideoInfo {
     this.colorSpace,
     this.audioCodec,
     this.audioSampleRate,
+    this.extraAudioCodecs = const [],
+    this.subtitleCodecs = const [],
   });
 
   /// Parses the output of
@@ -103,7 +105,11 @@ class VideoInfo {
     if (video == null) {
       throw const FormatException('The file has no video stream.');
     }
-    final audio = streams.where((s) => s['codec_type'] == 'audio').firstOrNull;
+    final audios = [
+      for (final stream in streams)
+        if (stream['codec_type'] == 'audio') stream,
+    ];
+    final audio = audios.firstOrNull;
     final format = json['format'] as Map<String, Object?>? ?? const {};
     final seconds =
         double.tryParse('${format['duration'] ?? video['duration']}') ?? 0;
@@ -126,6 +132,15 @@ class VideoInfo {
       colorSpace: colorSpace == 'unknown' ? null : colorSpace,
       audioCodec: audio?['codec_name'] as String?,
       audioSampleRate: int.tryParse('${audio?['sample_rate']}'),
+      extraAudioCodecs: [
+        for (final stream in audios.skip(1))
+          stream['codec_name'] as String? ?? 'unknown',
+      ],
+      subtitleCodecs: [
+        for (final stream in streams)
+          if (stream['codec_type'] == 'subtitle')
+            stream['codec_name'] as String? ?? 'unknown',
+      ],
     );
   }
 
@@ -141,6 +156,13 @@ class VideoInfo {
   final String? colorSpace;
   final String? audioCodec;
   final int? audioSampleRate;
+
+  /// The codecs of the audio tracks after the first, which are kept in the
+  /// exported movie as they are.
+  final List<String> extraAudioCodecs;
+
+  /// The codecs of the subtitle tracks, in the order of the file.
+  final List<String> subtitleCodecs;
 
   double get frameRate => frameRateNumerator / frameRateDenominator;
 

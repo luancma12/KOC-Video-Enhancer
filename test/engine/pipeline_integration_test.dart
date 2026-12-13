@@ -303,6 +303,96 @@ void main() {
     });
   }
 
+  for (final container in ['mp4', 'mov', 'mkv']) {
+    test(
+      'keeps the other tracks, subtitles and chapters in $container',
+      () async {
+        final source = p.join(directory.path, 'tracks.mkv');
+        final subtitles = p.join(directory.path, 'tracks.srt');
+        final chapters = p.join(directory.path, 'chapters.txt');
+        File(subtitles)
+            .writeAsStringSync('1\n00:00:00,500 --> 00:00:01,500\nHello\n');
+        File(chapters).writeAsStringSync(
+          ';FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=1000\n'
+          'title=One\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=1000\nEND=2000\n'
+          'title=Two\n',
+        );
+        await ffmpeg([
+          '-f',
+          'lavfi',
+          '-i',
+          'testsrc2=size=160x120:rate=25:duration=2',
+          '-f',
+          'lavfi',
+          '-i',
+          'sine=frequency=440:duration=2',
+          '-f',
+          'lavfi',
+          '-i',
+          'sine=frequency=660:duration=2',
+          '-i',
+          subtitles,
+          '-i',
+          chapters,
+          '-map',
+          '0:v',
+          '-map',
+          '1:a',
+          '-map',
+          '2:a',
+          '-map',
+          '3:s',
+          '-map_chapters',
+          '4',
+          '-c:v',
+          'libx264',
+          '-preset',
+          'ultrafast',
+          '-pix_fmt',
+          'yuv420p',
+          '-c:a:0',
+          'aac',
+          '-c:a:1',
+          'flac',
+          '-c:s',
+          'subrip',
+          '-metadata:s:a:1',
+          'language=swe',
+          source,
+        ]);
+        final builder = FfmpegCommandBuilder(
+          analysis: VideoAnalysis(info: await analyzer.probe(source)),
+          settings: const EnhanceSettings(hissReduction: 40),
+        );
+        final output = p.join(directory.path, 'tracks_out.$container');
+        final run = await runner.run(builder.exportPlan(output));
+        await run.done;
+
+        final probe = await Process.run(tools.ffprobe, [
+          '-v',
+          'error',
+          '-show_entries',
+          'stream=codec_type,codec_name:stream_tags=language',
+          '-show_chapters',
+          '-of',
+          'json',
+          output,
+        ]);
+        final json = probe.stdout as String;
+        expect(RegExp('"codec_type": "audio"').allMatches(json), hasLength(2));
+        // The MOV muxer of ffmpeg writes no language, whatever is asked.
+        if (container != 'mov') {
+          expect(json, contains('"language": "swe"'));
+        }
+        expect(
+          RegExp('"codec_type": "subtitle"').allMatches(json),
+          hasLength(1),
+        );
+        expect(json, contains('"title": "Two"'));
+      },
+    );
+  }
+
   test('dust removal repairs a speck on the frame it is on', () async {
     // Ten frames that brighten step by step, with a flash on the sixth.
     final speck = p.join(directory.path, 'speck.mp4');

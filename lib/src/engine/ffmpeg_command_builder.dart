@@ -291,6 +291,7 @@ class FfmpegCommandBuilder {
             alwaysEncode: false,
             input: _originalInput,
           ),
+          ..._keptStreams(_originalInput, outputPath),
           '-map_metadata',
           '$_originalInput',
           '-movflags',
@@ -319,6 +320,7 @@ class FfmpegCommandBuilder {
           '[vout]',
           ..._videoEncoderArguments,
           ..._audioArguments(values, alwaysEncode: false, input: 1),
+          ..._keptStreams(1, outputPath),
           '-map_metadata',
           '1',
           '-movflags',
@@ -347,6 +349,7 @@ class FfmpegCommandBuilder {
       '[vout]',
       ..._videoEncoderArguments,
       ..._audioArguments(values, alwaysEncode: false),
+      ..._keptStreams(0, outputPath),
       '-map_metadata',
       '0',
       '-movflags',
@@ -1220,19 +1223,92 @@ class FfmpegCommandBuilder {
     return [
       '-map',
       '$input:a:0',
-      if (filters != null) ...['-af', filters],
+      if (filters != null) ...['-filter:a:0', filters],
       if (canCopy) ...[
-        '-c:a',
+        '-c:a:0',
         'copy',
       ] else ...[
-        '-c:a',
+        '-c:a:0',
         'aac',
-        '-b:a',
+        '-b:a:0',
         '192k',
-        '-ar',
+        '-ar:a:0',
         '48000',
       ],
     ];
+  }
+
+  static const _textSubtitleCodecs = {
+    'subrip',
+    'ass',
+    'ssa',
+    'mov_text',
+    'webvtt',
+    'text',
+  };
+
+  /// The audio tracks after the first, the subtitles and the chapters of
+  /// [input], kept in an export to [outputPath] as far as its container can
+  /// hold them. The other audio tracks are copied, or encoded as AAC when
+  /// the container can not hold their codec, and text subtitles are
+  /// converted to the text format of the container. Subtitles that are
+  /// pictures only fit into some containers and are left out of the others.
+  List<String> _keptStreams(int input, String outputPath) {
+    final container = p.extension(outputPath).toLowerCase();
+    final copyableAudio = switch (container) {
+      '.mkv' => null,
+      '.mp4' ||
+      '.m4v' => const {'aac', 'alac', 'mp3', 'ac3', 'eac3', 'opus', 'flac'},
+      '.mov' => const {'aac', 'alac', 'mp3', 'ac3', 'eac3'},
+      _ => const <String>{},
+    };
+    String? subtitleCodec(String codec) => switch (container) {
+      '.mkv' => codec == 'mov_text' ? 'subrip' : 'copy',
+      '.mp4' || '.m4v' when codec == 'dvd_subtitle' => 'copy',
+      '.mp4' ||
+      '.m4v' ||
+      '.mov' when _textSubtitleCodecs.contains(codec) => 'mov_text',
+      _ => null,
+    };
+    final keepsAudio = switch (container) {
+      '.mkv' || '.mp4' || '.m4v' || '.mov' => _info.hasAudio,
+      _ => false,
+    };
+    final arguments = <String>[];
+    if (keepsAudio) {
+      for (final (index, codec) in _info.extraAudioCodecs.indexed) {
+        final track = index + 1;
+        final copies =
+            copyableAudio == null ||
+            copyableAudio.contains(codec) ||
+            (container == '.mov' && codec.startsWith('pcm_'));
+        arguments.addAll([
+          '-map',
+          '$input:a:$track',
+          if (copies) ...[
+            '-c:a:$track',
+            'copy',
+          ] else ...[
+            '-c:a:$track',
+            'aac',
+            '-b:a:$track',
+            '192k',
+          ],
+        ]);
+      }
+    }
+    var kept = 0;
+    for (final (index, codec) in _info.subtitleCodecs.indexed) {
+      if (subtitleCodec(codec) case final encoder?) {
+        arguments.addAll(['-map', '$input:s:$index', '-c:s:$kept', encoder]);
+        kept++;
+      }
+    }
+    if (container == '.mkv') {
+      arguments.addAll(['-map', '$input:t?', '-c:t', 'copy']);
+    }
+    arguments.addAll(['-map_chapters', '$input']);
+    return arguments;
   }
 
   OutputGeometry _computeGeometry() {

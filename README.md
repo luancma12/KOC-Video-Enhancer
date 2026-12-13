@@ -265,6 +265,12 @@ Intel and AMF on AMD graphics. They are only offered when one of them works,
 and a preset or settings file that asks for one on a computer without it is
 encoded in software.
 
+The first audio track is the one that is cleaned up. The other audio tracks,
+the subtitles and the chapters are kept as they are, as far as the container
+can hold them: an MP4 or MOV gets text subtitles in its own text format and
+AAC for audio it can not hold, and MOV leaves out subtitles that are pictures.
+Matroska (`.mkv`) keeps everything, including attached fonts.
+
 ## Filters
 
 Filters give the finished movie a look, like the filters of a photo app. They

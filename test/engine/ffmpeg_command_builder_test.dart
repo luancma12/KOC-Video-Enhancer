@@ -251,11 +251,11 @@ void main() {
       expect(_valueAfter(arguments, '-c:v'), 'libx264');
       expect(_valueAfter(arguments, '-crf'), '21');
       expect(
-        _valueAfter(arguments, '-af'),
+        _valueAfter(arguments, '-filter:a:0'),
         'highpass=f=80:poles=2,afftdn=nr=16.0:nf=-37.6:nt=w,'
         'bandreject=f=15625:width_type=q:w=30',
       );
-      expect(_valueAfter(arguments, '-c:a'), 'aac');
+      expect(_valueAfter(arguments, '-c:a:0'), 'aac');
       expect(_valueAfter(arguments, '-map_metadata'), '0');
       expect(arguments.last, 'out.mp4');
       expect(arguments, isNot(contains('-ss')));
@@ -266,8 +266,8 @@ void main() {
         _tape,
         const EnhanceSettings(),
       ).exportPlan('out.mp4').steps.single.arguments;
-      expect(_valueAfter(arguments, '-c:a'), 'copy');
-      expect(arguments, isNot(contains('-af')));
+      expect(_valueAfter(arguments, '-c:a:0'), 'copy');
+      expect(arguments, isNot(contains('-filter:a:0')));
     });
 
     test('leave out sound when the movie is silent', () {
@@ -276,7 +276,7 @@ void main() {
         const EnhanceSettings(hissReduction: 50, loudness: Loudness.match),
       ).exportPlan('out.mp4').steps.single.arguments;
       expect(arguments, contains('-an'));
-      expect(arguments, isNot(contains('-af')));
+      expect(arguments, isNot(contains('-filter:a:0')));
     });
 
     test('limit the input to the selected range', () {
@@ -377,6 +377,80 @@ void main() {
         ).encodedCodec,
         VideoCodec.h264,
       );
+    });
+
+    group('keep the other streams', () {
+      const tracks = VideoAnalysis(
+        info: VideoInfo(
+          path: 'movie.mkv',
+          duration: Duration(minutes: 2),
+          width: 720,
+          height: 576,
+          frameRateNumerator: 25,
+          frameRateDenominator: 1,
+          audioCodec: 'ac3',
+          extraAudioCodecs: ['ac3', 'dts', 'pcm_s16le'],
+          subtitleCodecs: ['subrip', 'hdmv_pgs_subtitle', 'dvd_subtitle'],
+        ),
+      );
+
+      List<String> arguments(String output) => _builder(
+        tracks,
+        const EnhanceSettings(hissReduction: 50),
+      ).exportPlan(output).steps.last.arguments;
+
+      test('in an MP4, as far as it can hold them', () {
+        final mp4 = arguments('out.mp4');
+        expect(_valueAfter(mp4, '-filter:a:0'), isNotEmpty);
+        expect(mp4, containsAllInOrder(['-map', '0:a:1', '-c:a:1', 'copy']));
+        expect(
+          mp4,
+          containsAllInOrder(['-map', '0:a:2', '-c:a:2', 'aac', '-b:a:2']),
+        );
+        expect(mp4, containsAllInOrder(['-map', '0:a:3', '-c:a:3', 'aac']));
+        expect(
+          mp4,
+          containsAllInOrder(['-map', '0:s:0', '-c:s:0', 'mov_text']),
+        );
+        expect(mp4, isNot(contains('0:s:1')));
+        expect(mp4, containsAllInOrder(['-map', '0:s:2', '-c:s:1', 'copy']));
+        expect(_valueAfter(mp4, '-map_chapters'), '0');
+        expect(mp4, isNot(contains('0:t?')));
+      });
+
+      test('in a MOV, without pictures for subtitles', () {
+        final mov = arguments('out.mov');
+        expect(mov, containsAllInOrder(['-map', '0:a:3', '-c:a:3', 'copy']));
+        expect(
+          mov,
+          containsAllInOrder(['-map', '0:s:0', '-c:s:0', 'mov_text']),
+        );
+        expect(mov, isNot(contains('0:s:1')));
+        expect(mov, isNot(contains('0:s:2')));
+      });
+
+      test('in a Matroska file, all of them as they are', () {
+        final mkv = arguments('out.mkv');
+        for (final stream in ['0:a:1', '0:a:2', '0:a:3']) {
+          expect(mkv, contains(stream));
+        }
+        expect(mkv, containsAllInOrder(['-map', '0:s:1', '-c:s:1', 'copy']));
+        expect(mkv, containsAllInOrder(['-map', '0:t?', '-c:t', 'copy']));
+      });
+
+      test('but not in another container or in a preview clip', () {
+        final avi = arguments('out.avi');
+        expect(avi, isNot(contains('0:a:1')));
+        expect(avi, isNot(contains('0:s:0')));
+        final clip = _builder(tracks, const EnhanceSettings()).previewClipPlan(
+          position: Duration.zero,
+          length: const Duration(seconds: 2),
+          outputPath: 'clip.mp4',
+        );
+        for (final step in clip.steps) {
+          expect(step.arguments, isNot(contains('-map_chapters')));
+        }
+      });
     });
 
     test('map quality to the rate factor', () {

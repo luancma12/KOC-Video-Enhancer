@@ -559,10 +559,10 @@ lavfi.astats.Overall.RMS_level=-12.5
         SoundCleanup.profileKey: _profileText,
         ..._loudness,
       });
-      expect(_valueAfter(arguments, '-af'), _approvedChain);
-      expect(_valueAfter(arguments, '-c:a'), 'aac');
-      expect(_valueAfter(arguments, '-b:a'), '192k');
-      expect(_valueAfter(arguments, '-ar'), '48000');
+      expect(_valueAfter(arguments, '-filter:a:0'), _approvedChain);
+      expect(_valueAfter(arguments, '-c:a:0'), 'aac');
+      expect(_valueAfter(arguments, '-b:a:0'), '192k');
+      expect(_valueAfter(arguments, '-ar:a:0'), '48000');
     });
 
     test('measure the loudness of the previewed clip itself', () {
@@ -622,16 +622,16 @@ lavfi.astats.Overall.RMS_level=-12.5
         const EnhanceSettings(mainsHum: .automatic),
         sound: const SoundAnalysis(noiseFloor: -44),
       ).exportPlan('out.mp4').steps.single.arguments;
-      expect(_valueAfter(untouched, '-c:a'), 'copy');
-      expect(untouched, isNot(contains('-af')));
+      expect(_valueAfter(untouched, '-c:a:0'), 'copy');
+      expect(untouched, isNot(contains('-filter:a:0')));
 
       final matched = builder(const EnhanceSettings(loudness: Loudness.match))
           .exportPlan('out.mp4')
           .steps
           .last
           .arguments;
-      expect(_valueAfter(matched, '-c:a'), 'aac');
-      expect(matched, isNot(contains('-af')));
+      expect(_valueAfter(matched, '-c:a:0'), 'aac');
+      expect(matched, isNot(contains('-filter:a:0')));
     });
   });
 }
