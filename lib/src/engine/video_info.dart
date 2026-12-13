@@ -119,14 +119,19 @@ class VideoInfo {
         (25, 1);
     final aspect = _parseRatio(video['sample_aspect_ratio'], separator: ':');
     final colorSpace = video['color_space'] as String?;
+    // ffmpeg turns the frames of a movie that is stored on its side, such as
+    // one filmed upright with a phone, so the size is that of the turned
+    // frame.
+    final sideways = _rotation(video) % 180 == 90;
+    final storedAspect = aspect == null ? 1.0 : aspect.$1 / aspect.$2;
     return VideoInfo(
       path: path,
       duration: Duration(microseconds: (seconds * 1e6).round()),
-      width: video['width']! as int,
-      height: video['height']! as int,
+      width: video[sideways ? 'height' : 'width']! as int,
+      height: video[sideways ? 'width' : 'height']! as int,
       frameRateNumerator: numerator,
       frameRateDenominator: denominator,
-      sampleAspectRatio: aspect == null ? 1 : aspect.$1 / aspect.$2,
+      sampleAspectRatio: sideways ? 1 / storedAspect : storedAspect,
       videoCodec: video['codec_name'] as String? ?? 'unknown',
       fieldOrder: video['field_order'] as String?,
       colorSpace: colorSpace == 'unknown' ? null : colorSpace,
@@ -169,6 +174,18 @@ class VideoInfo {
   bool get hasAudio => audioCodec != null;
 
   CropRect get fullFrame => CropRect(width: width, height: height, x: 0, y: 0);
+
+  /// The degrees by which the display matrix of [video] turns its frames,
+  /// from 0 to 359, or the `rotate` tag of older files.
+  static int _rotation(Map<String, Object?> video) {
+    final sideData = (video['side_data_list'] as List? ?? const [])
+        .whereType<Map<String, Object?>>();
+    final degrees =
+        sideData.map((data) => data['rotation']).whereType<num>().firstOrNull ??
+        num.tryParse('${(video['tags'] as Map?)?['rotate']}') ??
+        0;
+    return degrees.round() % 360;
+  }
 
   static (int, int)? _parseRatio(Object? value, {String separator = '/'}) {
     if (value is! String) {

@@ -62,6 +62,41 @@ void main() {
       expect(info.colorSpace, 'bt470bg');
     });
 
+    test('reads the size of a frame that is stored on its side', () {
+      VideoInfo info(Map<String, Object?> rotation) =>
+          VideoInfo.fromProbeJson('phone.mov', {
+            'streams': [
+              {
+                'codec_type': 'video',
+                'width': 1920,
+                'height': 1080,
+                'avg_frame_rate': '30/1',
+                'sample_aspect_ratio': '4:3',
+                ...rotation,
+              },
+              {'codec_type': 'audio', 'codec_name': 'aac', 'channels': 2},
+            ],
+            'format': {'duration': '10'},
+          });
+      final upright = info({
+        'side_data_list': [
+          {'side_data_type': 'Display Matrix', 'rotation': -90},
+        ],
+      });
+      expect((upright.width, upright.height), (1080, 1920));
+      expect(upright.sampleAspectRatio, closeTo(0.75, 0.001));
+      final tagged = info({
+        'tags': {'rotate': '270'},
+      });
+      expect((tagged.width, tagged.height), (1080, 1920));
+      final upsideDown = info({
+        'side_data_list': [
+          {'rotation': 180},
+        ],
+      });
+      expect((upsideDown.width, upsideDown.height), (1920, 1080));
+    });
+
     test('ignores cover art and unknown values', () {
       final info = VideoInfo.fromProbeJson('film.mp4', {
         'streams': [
