@@ -13,6 +13,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openMovie => 'Video aç';
 
   @override
+  String get undoTooltip => 'Geri al';
+
+  @override
+  String get redoTooltip => 'Yinele';
+
+  @override
   String get openAnotherMovie => 'Başka bir video aç';
 
   @override

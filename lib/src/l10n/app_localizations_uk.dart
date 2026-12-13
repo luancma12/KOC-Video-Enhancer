@@ -13,6 +13,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get openMovie => 'Відкрити відео';
 
   @override
+  String get undoTooltip => 'Скасувати';
+
+  @override
+  String get redoTooltip => 'Повторити';
+
+  @override
   String get openAnotherMovie => 'Відкрити інше відео';
 
   @override

@@ -13,6 +13,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get openMovie => '동영상 열기';
 
   @override
+  String get undoTooltip => '실행 취소';
+
+  @override
+  String get redoTooltip => '다시 실행';
+
+  @override
   String get openAnotherMovie => '다른 동영상 열기';
 
   @override

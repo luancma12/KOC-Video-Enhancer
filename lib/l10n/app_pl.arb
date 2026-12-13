@@ -2,6 +2,8 @@
   "@@locale": "pl",
 
   "openMovie": "Otwórz wideo",
+  "undoTooltip": "Cofnij",
+  "redoTooltip": "Ponów",
   "openAnotherMovie": "Otwórz inne wideo",
   "openAnotherMovieTooltip": "Eksport trwa dalej, gdy otwierasz i konfigurujesz inne wideo",
   "movieGeometry": "{width} x {height}, {frameRate} kl./s",

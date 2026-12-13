@@ -2,6 +2,8 @@
   "@@locale": "ar",
 
   "openMovie": "فتح فيديو",
+  "undoTooltip": "تراجع",
+  "redoTooltip": "إعادة",
   "openAnotherMovie": "فتح فيديو آخر",
   "openAnotherMovieTooltip": "يستمر التصدير بينما تفتح فيديو آخر وتضبط إعداداته",
   "movieGeometry": "{width} × {height}، {frameRate} إطار في الثانية",

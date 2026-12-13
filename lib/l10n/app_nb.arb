@@ -1,6 +1,8 @@
 {
   "@@locale": "nb",
   "openMovie": "Åpne video",
+  "undoTooltip": "Angre",
+  "redoTooltip": "Gjør om",
   "openAnotherMovie": "Åpne en annen video",
   "openAnotherMovieTooltip": "Eksporten fortsetter mens du åpner og stiller inn en annen video",
   "movieGeometry": "{width} x {height}, {frameRate} bilder per sekund",

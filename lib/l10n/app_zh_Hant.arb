@@ -2,6 +2,8 @@
   "@@locale": "zh_Hant",
 
   "openMovie": "開啟影片",
+  "undoTooltip": "復原",
+  "redoTooltip": "重做",
   "openAnotherMovie": "開啟其他影片",
   "openAnotherMovieTooltip": "開啟並設定其他影片時，匯出會繼續在背景進行",
   "movieGeometry": "{width} x {height}，每秒 {frameRate} 格",

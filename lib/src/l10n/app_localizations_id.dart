@@ -13,6 +13,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get openMovie => 'Buka video';
 
   @override
+  String get undoTooltip => 'Urungkan';
+
+  @override
+  String get redoTooltip => 'Ulangi';
+
+  @override
   String get openAnotherMovie => 'Buka video lain';
 
   @override

@@ -13,6 +13,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openMovie => '動画を開く';
 
   @override
+  String get undoTooltip => '元に戻す';
+
+  @override
+  String get redoTooltip => 'やり直す';
+
+  @override
   String get openAnotherMovie => '別の動画を開く';
 
   @override

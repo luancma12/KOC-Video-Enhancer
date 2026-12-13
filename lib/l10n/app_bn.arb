@@ -2,6 +2,8 @@
   "@@locale": "bn",
 
   "openMovie": "ভিডিও খুলুন",
+  "undoTooltip": "পূর্বাবস্থায় ফেরান",
+  "redoTooltip": "আবার করুন",
   "openAnotherMovie": "আরেকটি ভিডিও খুলুন",
   "openAnotherMovieTooltip": "আপনি আরেকটি ভিডিও খুলে সেট আপ করার সময়ও রপ্তানি চলতে থাকে",
   "movieGeometry": "{width} x {height}, প্রতি সেকেন্ডে {frameRate} ফ্রেম",

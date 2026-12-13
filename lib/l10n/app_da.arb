@@ -1,6 +1,8 @@
 {
   "@@locale": "da",
   "openMovie": "Åbn video",
+  "undoTooltip": "Fortryd",
+  "redoTooltip": "Annuller fortryd",
   "openAnotherMovie": "Åbn en anden video",
   "openAnotherMovieTooltip": "Eksporten fortsætter, mens du åbner og indstiller en anden video",
   "movieGeometry": "{width} x {height}, {frameRate} billeder pr. sekund",

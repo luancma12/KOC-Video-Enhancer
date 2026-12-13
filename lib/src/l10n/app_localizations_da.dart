@@ -13,6 +13,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String get openMovie => 'Åbn video';
 
   @override
+  String get undoTooltip => 'Fortryd';
+
+  @override
+  String get redoTooltip => 'Annuller fortryd';
+
+  @override
   String get openAnotherMovie => 'Åbn en anden video';
 
   @override

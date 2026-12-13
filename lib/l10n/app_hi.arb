@@ -2,6 +2,8 @@
   "@@locale": "hi",
 
   "openMovie": "वीडियो खोलें",
+  "undoTooltip": "पूर्ववत करें",
+  "redoTooltip": "फिर से करें",
   "openAnotherMovie": "दूसरा वीडियो खोलें",
   "openAnotherMovieTooltip": "जब आप दूसरा वीडियो खोलकर सेट करते हैं, तब भी निर्यात चलता रहता है",
   "movieGeometry": "{width} x {height}, {frameRate} फ़्रेम प्रति सेकंड",

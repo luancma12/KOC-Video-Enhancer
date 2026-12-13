@@ -13,6 +13,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get openMovie => 'Avaa video';
 
   @override
+  String get undoTooltip => 'Kumoa';
+
+  @override
+  String get redoTooltip => 'Tee uudelleen';
+
+  @override
   String get openAnotherMovie => 'Avaa toinen video';
 
   @override

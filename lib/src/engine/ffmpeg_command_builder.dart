@@ -164,8 +164,9 @@ class FfmpegCommandBuilder {
   /// The frame rate the film was shot at when it plays at another frame
   /// rate than the one it is stored with, null when it does not.
   int? get recordedFrameRate => switch (settings.recordedAt.framesPerSecond) {
-    final rate? when rate * geometry.frameRateDenominator !=
-        geometry.frameRateNumerator =>
+    final rate?
+        when rate * geometry.frameRateDenominator !=
+            geometry.frameRateNumerator =>
       rate,
     _ => null,
   };
@@ -291,7 +292,8 @@ class FfmpegCommandBuilder {
     ...switch (settings.rotation) {
       .none => const <String>[],
       .clockwise => const ['transpose=clock'],
-      .upsideDown => settings.mirror ? const ['vflip'] : const ['hflip', 'vflip'],
+      .upsideDown =>
+        settings.mirror ? const ['vflip'] : const ['hflip', 'vflip'],
       .counterclockwise => const ['transpose=cclock'],
     },
     if (settings.mirror && settings.rotation != .upsideDown) 'hflip',

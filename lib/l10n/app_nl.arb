@@ -2,6 +2,8 @@
   "@@locale": "nl",
 
   "openMovie": "Video openen",
+  "undoTooltip": "Ongedaan maken",
+  "redoTooltip": "Opnieuw",
   "openAnotherMovie": "Andere video openen",
   "openAnotherMovieTooltip": "De export loopt door terwijl je een andere video opent en instelt",
   "movieGeometry": "{width} x {height}, {frameRate} beelden per seconde",

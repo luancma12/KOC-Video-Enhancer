@@ -13,6 +13,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openMovie => '打开视频';
 
   @override
+  String get undoTooltip => '撤销';
+
+  @override
+  String get redoTooltip => '重做';
+
+  @override
   String get openAnotherMovie => '打开另一个视频';
 
   @override
@@ -1034,6 +1040,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get openMovie => '開啟影片';
+
+  @override
+  String get undoTooltip => '復原';
+
+  @override
+  String get redoTooltip => '重做';
 
   @override
   String get openAnotherMovie => '開啟其他影片';

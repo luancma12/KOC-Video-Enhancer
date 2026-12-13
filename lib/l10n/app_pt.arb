@@ -2,6 +2,8 @@
   "@@locale": "pt",
 
   "openMovie": "Abrir vídeo",
+  "undoTooltip": "Desfazer",
+  "redoTooltip": "Refazer",
   "openAnotherMovie": "Abrir outro vídeo",
   "openAnotherMovieTooltip": "A exportação continua enquanto você abre e configura outro vídeo",
   "movieGeometry": "{width} x {height}, {frameRate} quadros por segundo",

@@ -170,6 +170,18 @@ abstract class AppLocalizations {
   /// **'Open movie'**
   String get openMovie;
 
+  /// Undoes the last change of the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoTooltip;
+
+  /// Makes the last undone change of the settings again.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get redoTooltip;
+
   /// No description provided for @openAnotherMovie.
   ///
   /// In en, this message translates to:

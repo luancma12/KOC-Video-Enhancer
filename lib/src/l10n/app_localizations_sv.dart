@@ -13,6 +13,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get openMovie => 'Öppna video';
 
   @override
+  String get undoTooltip => 'Ångra';
+
+  @override
+  String get redoTooltip => 'Gör om';
+
+  @override
   String get openAnotherMovie => 'Öppna en annan video';
 
   @override

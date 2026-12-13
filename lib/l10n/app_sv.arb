@@ -1,6 +1,8 @@
 {
   "@@locale": "sv",
   "openMovie": "Öppna video",
+  "undoTooltip": "Ångra",
+  "redoTooltip": "Gör om",
   "openAnotherMovie": "Öppna en annan video",
   "openAnotherMovieTooltip": "Exporten fortsätter medan du öppnar och ställer in en annan video",
   "movieGeometry": "{width} x {height}, {frameRate} bildrutor per sekund",

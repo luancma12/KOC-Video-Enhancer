@@ -2,6 +2,8 @@
   "@@locale": "tr",
 
   "openMovie": "Video aç",
+  "undoTooltip": "Geri al",
+  "redoTooltip": "Yinele",
   "openAnotherMovie": "Başka bir video aç",
   "openAnotherMovieTooltip": "Siz başka bir video açıp ayarlarken dışa aktarma devam eder",
   "movieGeometry": "{width} x {height}, saniyede {frameRate} kare",

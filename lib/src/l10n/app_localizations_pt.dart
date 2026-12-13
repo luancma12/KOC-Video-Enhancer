@@ -13,6 +13,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get openMovie => 'Abrir vídeo';
 
   @override
+  String get undoTooltip => 'Desfazer';
+
+  @override
+  String get redoTooltip => 'Refazer';
+
+  @override
   String get openAnotherMovie => 'Abrir outro vídeo';
 
   @override

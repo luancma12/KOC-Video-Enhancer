@@ -2,6 +2,8 @@
   "@@locale": "fa",
 
   "openMovie": "باز کردن ویدیو",
+  "undoTooltip": "واگرد",
+  "redoTooltip": "ازنو",
   "openAnotherMovie": "باز کردن ویدیوی دیگر",
   "openAnotherMovieTooltip": "خروجی گرفتن ادامه پیدا می‌کند، در حالی که ویدیوی دیگری را باز و تنظیم می‌کنید",
   "movieGeometry": "{width} × {height}، {frameRate} فریم در ثانیه",

@@ -2,6 +2,8 @@
   "@@locale": "hu",
 
   "openMovie": "Videó megnyitása",
+  "undoTooltip": "Visszavonás",
+  "redoTooltip": "Mégis",
   "openAnotherMovie": "Másik videó megnyitása",
   "openAnotherMovieTooltip": "Az exportálás tovább fut, amíg megnyit és beállít egy másik videót",
   "movieGeometry": "{width} x {height}, {frameRate} képkocka másodpercenként",

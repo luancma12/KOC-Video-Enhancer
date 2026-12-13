@@ -13,6 +13,12 @@ class AppLocalizationsHa extends AppLocalizations {
   String get openMovie => 'Buɗe bidiyo';
 
   @override
+  String get undoTooltip => 'Soke';
+
+  @override
+  String get redoTooltip => 'Maimaita';
+
+  @override
   String get openAnotherMovie => 'Buɗe wani bidiyo';
 
   @override

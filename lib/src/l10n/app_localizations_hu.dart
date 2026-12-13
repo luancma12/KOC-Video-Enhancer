@@ -13,6 +13,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get openMovie => 'Videó megnyitása';
 
   @override
+  String get undoTooltip => 'Visszavonás';
+
+  @override
+  String get redoTooltip => 'Mégis';
+
+  @override
   String get openAnotherMovie => 'Másik videó megnyitása';
 
   @override

@@ -1,6 +1,8 @@
 {
   "@@locale": "mr",
   "openMovie": "व्हिडिओ उघडा",
+  "undoTooltip": "पूर्ववत करा",
+  "redoTooltip": "पुन्हा करा",
   "openAnotherMovie": "दुसरा व्हिडिओ उघडा",
   "openAnotherMovieTooltip": "तुम्ही दुसरा व्हिडिओ उघडून सेट करत असताना निर्यात चालू राहते",
   "movieGeometry": "{width} x {height}, {frameRate} फ्रेम प्रति सेकंद",

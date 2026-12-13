@@ -2,6 +2,8 @@
   "@@locale": "ko",
 
   "openMovie": "동영상 열기",
+  "undoTooltip": "실행 취소",
+  "redoTooltip": "다시 실행",
   "openAnotherMovie": "다른 동영상 열기",
   "openAnotherMovieTooltip": "다른 동영상을 열고 설정하는 동안에도 내보내기는 계속됩니다",
   "movieGeometry": "{width} x {height}, 초당 {frameRate}프레임",

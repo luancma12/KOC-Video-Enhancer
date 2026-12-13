@@ -13,6 +13,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get openMovie => 'Deschide un videoclip';
 
   @override
+  String get undoTooltip => 'Anulează';
+
+  @override
+  String get redoTooltip => 'Refă';
+
+  @override
   String get openAnotherMovie => 'Deschide alt videoclip';
 
   @override

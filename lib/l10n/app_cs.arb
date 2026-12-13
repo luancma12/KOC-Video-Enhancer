@@ -2,6 +2,8 @@
   "@@locale": "cs",
 
   "openMovie": "Otevřít video",
+  "undoTooltip": "Zpět",
+  "redoTooltip": "Znovu",
   "openAnotherMovie": "Otevřít další video",
   "openAnotherMovieTooltip": "Export poběží dál, zatímco otevřete a nastavíte další video",
   "movieGeometry": "{width} x {height}, {frameRate} snímků za sekundu",

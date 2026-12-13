@@ -2,6 +2,8 @@
   "@@locale": "vi",
 
   "openMovie": "Mở video",
+  "undoTooltip": "Hoàn tác",
+  "redoTooltip": "Làm lại",
   "openAnotherMovie": "Mở video khác",
   "openAnotherMovieTooltip": "Việc xuất vẫn tiếp tục trong khi bạn mở và thiết lập một video khác",
   "movieGeometry": "{width} x {height}, {frameRate} khung hình/giây",

@@ -2,6 +2,8 @@
   "@@locale": "id",
 
   "openMovie": "Buka video",
+  "undoTooltip": "Urungkan",
+  "redoTooltip": "Ulangi",
   "openAnotherMovie": "Buka video lain",
   "openAnotherMovieTooltip": "Ekspor tetap berjalan selagi Anda membuka dan mengatur video lain",
   "movieGeometry": "{width} x {height}, {frameRate} frame per detik",

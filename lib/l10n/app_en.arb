@@ -2,6 +2,10 @@
   "@@locale": "en",
 
   "openMovie": "Open movie",
+  "undoTooltip": "Undo",
+  "@undoTooltip": {"description": "Undoes the last change of the settings."},
+  "redoTooltip": "Redo",
+  "@redoTooltip": {"description": "Makes the last undone change of the settings again."},
   "openAnotherMovie": "Open another movie",
   "openAnotherMovieTooltip": "The export keeps running while you open and set up another movie",
   "movieGeometry": "{width} x {height}, {frameRate} frames per second",

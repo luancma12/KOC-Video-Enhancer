@@ -1,6 +1,8 @@
 {
   "@@locale": "te",
   "openMovie": "వీడియో తెరవండి",
+  "undoTooltip": "రద్దు చేయి",
+  "redoTooltip": "మళ్లీ చేయి",
   "openAnotherMovie": "మరో వీడియో తెరవండి",
   "openAnotherMovieTooltip": "మీరు మరో వీడియోను తెరిచి సెట్ చేస్తున్నప్పుడు ఎగుమతి కొనసాగుతుంది",
   "movieGeometry": "{width} x {height}, సెకనుకు {frameRate} ఫ్రేమ్‌లు",

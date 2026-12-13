@@ -13,6 +13,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get openMovie => 'Buka video';
 
   @override
+  String get undoTooltip => 'Buat asal';
+
+  @override
+  String get redoTooltip => 'Buat semula';
+
+  @override
   String get openAnotherMovie => 'Buka video lain';
 
   @override

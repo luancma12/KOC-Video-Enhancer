@@ -13,6 +13,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get openMovie => 'Mở video';
 
   @override
+  String get undoTooltip => 'Hoàn tác';
+
+  @override
+  String get redoTooltip => 'Làm lại';
+
+  @override
   String get openAnotherMovie => 'Mở video khác';
 
   @override

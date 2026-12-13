@@ -13,6 +13,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get openMovie => 'వీడియో తెరవండి';
 
   @override
+  String get undoTooltip => 'రద్దు చేయి';
+
+  @override
+  String get redoTooltip => 'మళ్లీ చేయి';
+
+  @override
   String get openAnotherMovie => 'మరో వీడియో తెరవండి';
 
   @override

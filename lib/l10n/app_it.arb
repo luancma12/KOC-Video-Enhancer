@@ -2,6 +2,8 @@
   "@@locale": "it",
 
   "openMovie": "Apri video",
+  "undoTooltip": "Annulla",
+  "redoTooltip": "Ripeti",
   "openAnotherMovie": "Apri un altro video",
   "openAnotherMovieTooltip": "L'esportazione continua mentre apri e configuri un altro video",
   "movieGeometry": "{width} x {height}, {frameRate} fotogrammi al secondo",

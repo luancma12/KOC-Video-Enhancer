@@ -13,6 +13,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get openMovie => 'Άνοιγμα βίντεο';
 
   @override
+  String get undoTooltip => 'Αναίρεση';
+
+  @override
+  String get redoTooltip => 'Επανάληψη';
+
+  @override
   String get openAnotherMovie => 'Άνοιγμα άλλου βίντεο';
 
   @override

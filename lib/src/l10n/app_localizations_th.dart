@@ -13,6 +13,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get openMovie => 'เปิดวิดีโอ';
 
   @override
+  String get undoTooltip => 'เลิกทำ';
+
+  @override
+  String get redoTooltip => 'ทำซ้ำ';
+
+  @override
   String get openAnotherMovie => 'เปิดวิดีโออื่น';
 
   @override

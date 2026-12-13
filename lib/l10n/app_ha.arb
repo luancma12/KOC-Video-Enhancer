@@ -1,6 +1,8 @@
 {
   "@@locale": "ha",
   "openMovie": "Buɗe bidiyo",
+  "undoTooltip": "Soke",
+  "redoTooltip": "Maimaita",
   "openAnotherMovie": "Buɗe wani bidiyo",
   "openAnotherMovieTooltip": "Fitarwa tana ci gaba yayin da ake buɗe wani bidiyo ana saita shi",
   "movieGeometry": "{width} x {height}, firam {frameRate} a sakan ɗaya",

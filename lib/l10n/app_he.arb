@@ -2,6 +2,8 @@
   "@@locale": "he",
 
   "openMovie": "פתיחת סרטון",
+  "undoTooltip": "ביטול",
+  "redoTooltip": "ביצוע מחדש",
   "openAnotherMovie": "פתיחת סרטון נוסף",
   "openAnotherMovieTooltip": "הייצוא ממשיך לרוץ בזמן שפותחים ומגדירים סרטון נוסף",
   "movieGeometry": "{width} × {height}, {frameRate} פריימים לשנייה",

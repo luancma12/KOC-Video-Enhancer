@@ -13,6 +13,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get openMovie => 'Video öffnen';
 
   @override
+  String get undoTooltip => 'Rückgängig';
+
+  @override
+  String get redoTooltip => 'Wiederholen';
+
+  @override
   String get openAnotherMovie => 'Weiteres Video öffnen';
 
   @override

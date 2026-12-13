@@ -2,6 +2,8 @@
   "@@locale": "ms",
 
   "openMovie": "Buka video",
+  "undoTooltip": "Buat asal",
+  "redoTooltip": "Buat semula",
   "openAnotherMovie": "Buka video lain",
   "openAnotherMovieTooltip": "Eksport terus berjalan semasa anda membuka dan menyediakan video lain",
   "movieGeometry": "{width} x {height}, {frameRate} bingkai sesaat",

@@ -253,6 +253,107 @@ void main() {
     });
   });
 
+  group('undo and redo', () {
+    late DateTime now;
+
+    setUp(() {
+      controller.dispose();
+      now = DateTime(2026, 12, 13);
+      controller = AppController(
+        workDirectory: directory,
+        analyzer: analyzer,
+        runner: runner,
+        previewDelay: const Duration(milliseconds: 10),
+        playsClipsAsFrames: false,
+        clock: () => now,
+      );
+    });
+
+    test('undoes and redoes changes one after the other', () async {
+      await controller.openVideo('/movies/tape.mov');
+      final opened = controller.settings;
+      expect(controller.canUndo, isTrue);
+      controller.undo();
+      expect(controller.settings, const EnhanceSettings());
+      controller.redo();
+      expect(controller.settings, opened);
+
+      controller.updateSettings(opened.copyWith(grain: 30));
+      now = now.add(const Duration(seconds: 5));
+      controller.updateSettings(controller.settings.copyWith(mirror: true));
+      controller.undo();
+      expect(controller.settings, opened.copyWith(grain: 30));
+      expect(controller.canRedo, isTrue);
+      controller.undo();
+      expect(controller.settings, opened);
+      controller.redo();
+      controller.redo();
+      expect(controller.settings, opened.copyWith(grain: 30, mirror: true));
+      expect(controller.canRedo, isFalse);
+    });
+
+    test('undoes the dragging of a slider in one step', () async {
+      await controller.openVideo('/movies/tape.mov');
+      final opened = controller.settings;
+      for (final grain in [10, 20, 30, 40]) {
+        now = now.add(const Duration(milliseconds: 100));
+        controller.updateSettings(controller.settings.copyWith(grain: grain));
+      }
+      // Another setting soon after is a step of its own.
+      now = now.add(const Duration(milliseconds: 100));
+      controller.updateSettings(controller.settings.copyWith(sharpen: 50));
+      controller.undo();
+      expect(controller.settings, opened.copyWith(grain: 40));
+      controller.undo();
+      expect(controller.settings, opened);
+
+      // So is the same setting once a moment has passed.
+      controller.updateSettings(opened.copyWith(grain: 10));
+      now = now.add(AppController.changeMergeTime);
+      controller.updateSettings(opened.copyWith(grain: 20));
+      controller.undo();
+      expect(controller.settings, opened.copyWith(grain: 10));
+    });
+
+    test('undoes the choice of a preset with its settings', () async {
+      await controller.openVideo('/movies/tape.mov');
+      controller.selectPreset(Medium.film, Strength.strong);
+      expect(controller.medium, Medium.film);
+      controller.undo();
+      expect(controller.medium, Medium.vhs);
+      expect(controller.strength, Strength.balanced);
+      expect(controller.settings, EnhanceSettings.preset(.vhs, .balanced));
+      expect(controller.isCustomized, isFalse);
+      controller.redo();
+      expect(controller.medium, Medium.film);
+      expect(controller.strength, Strength.strong);
+    });
+
+    test('drops the changes that were undone once another is made', () async {
+      await controller.openVideo('/movies/tape.mov');
+      controller.updateSettings(controller.settings.copyWith(grain: 30));
+      controller.undo();
+      controller.updateSettings(controller.settings.copyWith(mirror: true));
+      expect(controller.canRedo, isFalse);
+      controller.undo();
+      expect(controller.settings.grain, isNot(30));
+    });
+
+    test('keeps a limited number of changes', () async {
+      for (var grain = 1; grain <= AppController.historyLength + 5; grain++) {
+        now = now.add(const Duration(seconds: 2));
+        controller.updateSettings(controller.settings.copyWith(grain: grain));
+      }
+      var steps = 0;
+      while (controller.canUndo) {
+        controller.undo();
+        steps++;
+      }
+      expect(steps, AppController.historyLength);
+      expect(controller.settings.grain, 5);
+    });
+  });
+
   group('stabilizing', () {
     test('measures the camera motion first when ffmpeg can', () async {
       await controller.openVideo('/movies/tape.mov');

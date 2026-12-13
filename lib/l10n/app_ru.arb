@@ -2,6 +2,8 @@
   "@@locale": "ru",
 
   "openMovie": "Открыть видео",
+  "undoTooltip": "Отменить",
+  "redoTooltip": "Повторить",
   "openAnotherMovie": "Открыть другое видео",
   "openAnotherMovieTooltip": "Экспорт продолжится, пока вы открываете и настраиваете другое видео",
   "movieGeometry": "{width} x {height}, {frameRate} кадр/с",

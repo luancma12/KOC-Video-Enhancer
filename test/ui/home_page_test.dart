@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -67,11 +69,10 @@ void main() {
     await tester.pump();
   }
 
-  /// Scrolls to the collapsed sound settings and opens them.
-  Future<void> openSound(WidgetTester tester) async {
-    final title = find.text('Sound');
+  /// Scrolls the settings until [finder] is built and wholly in view.
+  Future<void> scrollTo(WidgetTester tester, Finder finder) async {
     await tester.scrollUntilVisible(
-      title,
+      finder,
       200,
       scrollable: find
           .descendant(
@@ -80,6 +81,14 @@ void main() {
           )
           .first,
     );
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+  }
+
+  /// Scrolls to the collapsed sound settings and opens them.
+  Future<void> openSound(WidgetTester tester) async {
+    final title = find.text('Sound');
+    await scrollTo(tester, title);
     await tester.tap(title);
     await tester.pumpAndSettle();
   }
@@ -91,6 +100,41 @@ void main() {
   });
 
   tearDown(() => directory.deleteSync(recursive: true));
+
+  testWidgets('undoes and redoes with the buttons and the keyboard', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openTape(tester);
+    final opened = controller.settings;
+    controller.updateSettings(opened.copyWith(grain: 30));
+    await tester.pump();
+
+    final undo = find.widgetWithIcon(IconButton, Icons.undo);
+    final redo = find.widgetWithIcon(IconButton, Icons.redo);
+    expect(tester.widget<IconButton>(redo).onPressed, isNull);
+    await tester.tap(undo);
+    await tester.pump();
+    expect(controller.settings, opened);
+    await tester.tap(redo);
+    await tester.pump();
+    expect(controller.settings.grain, 30);
+
+    final mac = defaultTargetPlatform == TargetPlatform.macOS;
+    final modifier = mac
+        ? LogicalKeyboardKey.metaLeft
+        : LogicalKeyboardKey.controlLeft;
+    await tester.sendKeyDownEvent(modifier);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+    await tester.pump();
+    expect(controller.settings, opened);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyUpEvent(modifier);
+    await tester.pump();
+    expect(controller.settings.grain, 30);
+  });
 
   testWidgets('explains how to get ffmpeg when it is missing', (tester) async {
     await pumpApp(tester, withTools: false);
@@ -368,8 +412,7 @@ void main() {
       greaterThan(EnhanceSettings.preset(.vhs, .balanced).stabilize),
     );
 
-    await tester.ensureVisible(find.text('Zoom in'));
-    await tester.pumpAndSettle();
+    await scrollTo(tester, find.text('Zoom in'));
     await tester.tap(find.text('Zoom in'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Leave black').last);
@@ -384,6 +427,7 @@ void main() {
     await openTape(tester);
     controller.updateSettings(controller.settings.copyWith(stabilize: 0));
     await tester.pump();
+    await scrollTo(tester, find.text('Moving edges'));
 
     final edges = find.descendant(
       of: find.widgetWithText(ChoiceSetting<StabilizeEdges>, 'Moving edges'),
@@ -424,19 +468,6 @@ void main() {
     expect(find.textContaining('needs the VapourSynth'), findsNothing);
     expect(offersMotion(), isTrue);
   });
-
-  /// Scrolls the settings until [finder] is visible.
-  Future<void> scrollTo(WidgetTester tester, Finder finder) =>
-      tester.scrollUntilVisible(
-        finder,
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byType(SettingsPanel),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
 
   Slider learnedUpscaling(WidgetTester tester) => tester.widget<Slider>(
     find.descendant(

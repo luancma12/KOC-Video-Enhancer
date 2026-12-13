@@ -2,6 +2,8 @@
   "@@locale": "uk",
 
   "openMovie": "Відкрити відео",
+  "undoTooltip": "Скасувати",
+  "redoTooltip": "Повторити",
   "openAnotherMovie": "Відкрити інше відео",
   "openAnotherMovieTooltip": "Експорт триває, поки ви відкриваєте й налаштовуєте інше відео",
   "movieGeometry": "{width} x {height}, {frameRate} кадр/с",

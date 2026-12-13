@@ -13,6 +13,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get openMovie => 'Åpne video';
 
   @override
+  String get undoTooltip => 'Angre';
+
+  @override
+  String get redoTooltip => 'Gjør om';
+
+  @override
   String get openAnotherMovie => 'Åpne en annen video';
 
   @override

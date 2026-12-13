@@ -13,6 +13,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String get openMovie => 'व्हिडिओ उघडा';
 
   @override
+  String get undoTooltip => 'पूर्ववत करा';
+
+  @override
+  String get redoTooltip => 'पुन्हा करा';
+
+  @override
   String get openAnotherMovie => 'दुसरा व्हिडिओ उघडा';
 
   @override

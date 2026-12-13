@@ -2,6 +2,8 @@
   "@@locale": "ro",
 
   "openMovie": "Deschide un videoclip",
+  "undoTooltip": "Anulează",
+  "redoTooltip": "Refă",
   "openAnotherMovie": "Deschide alt videoclip",
   "openAnotherMovieTooltip": "Exportul continuă cât timp deschideți și configurați alt videoclip",
   "movieGeometry": "{width} x {height}, {frameRate} cadre/s",

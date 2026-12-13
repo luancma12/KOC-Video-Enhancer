@@ -727,7 +727,37 @@ class PresetSelector extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          Text(l10n.presets, style: theme.textTheme.labelLarge),
+          Row(
+            children: [
+              Expanded(
+                child: Text(l10n.presets, style: theme.textTheme.labelLarge),
+              ),
+              IconButton(
+                tooltip: l10n.undoTooltip,
+                // As low as the title, so that the panel does not grow.
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints.tightFor(
+                  width: 32,
+                  height: 24,
+                ),
+                iconSize: 18,
+                onPressed: controller.canUndo ? controller.undo : null,
+                icon: const Icon(Icons.undo),
+              ),
+              IconButton(
+                tooltip: l10n.redoTooltip,
+                // As low as the title, so that the panel does not grow.
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints.tightFor(
+                  width: 32,
+                  height: 24,
+                ),
+                iconSize: 18,
+                onPressed: controller.canRedo ? controller.redo : null,
+                icon: const Icon(Icons.redo),
+              ),
+            ],
+          ),
           Row(
             spacing: 4,
             children: [

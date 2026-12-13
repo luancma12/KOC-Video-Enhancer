@@ -13,6 +13,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get openMovie => 'ভিডিও খুলুন';
 
   @override
+  String get undoTooltip => 'পূর্বাবস্থায় ফেরান';
+
+  @override
+  String get redoTooltip => 'আবার করুন';
+
+  @override
   String get openAnotherMovie => 'আরেকটি ভিডিও খুলুন';
 
   @override

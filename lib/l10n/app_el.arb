@@ -2,6 +2,8 @@
   "@@locale": "el",
 
   "openMovie": "Άνοιγμα βίντεο",
+  "undoTooltip": "Αναίρεση",
+  "redoTooltip": "Επανάληψη",
   "openAnotherMovie": "Άνοιγμα άλλου βίντεο",
   "openAnotherMovieTooltip": "Η εξαγωγή συνεχίζεται ενώ ανοίγετε και ρυθμίζετε άλλο βίντεο",
   "movieGeometry": "{width} x {height}, {frameRate} καρέ ανά δευτερόλεπτο",

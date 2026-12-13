@@ -13,6 +13,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openMovie => 'Open movie';
 
   @override
+  String get undoTooltip => 'Undo';
+
+  @override
+  String get redoTooltip => 'Redo';
+
+  @override
   String get openAnotherMovie => 'Open another movie';
 
   @override

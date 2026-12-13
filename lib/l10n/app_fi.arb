@@ -2,6 +2,8 @@
   "@@locale": "fi",
 
   "openMovie": "Avaa video",
+  "undoTooltip": "Kumoa",
+  "redoTooltip": "Tee uudelleen",
   "openAnotherMovie": "Avaa toinen video",
   "openAnotherMovieTooltip": "Vienti jatkuu, kun avaat ja säädät toista videota",
   "movieGeometry": "{width} x {height}, {frameRate} kuvaa sekunnissa",

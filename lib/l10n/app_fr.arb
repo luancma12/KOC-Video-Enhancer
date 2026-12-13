@@ -2,6 +2,8 @@
   "@@locale": "fr",
 
   "openMovie": "Ouvrir une vidéo",
+  "undoTooltip": "Annuler",
+  "redoTooltip": "Rétablir",
   "openAnotherMovie": "Ouvrir une autre vidéo",
   "openAnotherMovieTooltip": "L’exportation continue pendant que vous ouvrez et réglez une autre vidéo",
   "movieGeometry": "{width} x {height}, {frameRate} images par seconde",

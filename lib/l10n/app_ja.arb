@@ -2,6 +2,8 @@
   "@@locale": "ja",
 
   "openMovie": "動画を開く",
+  "undoTooltip": "元に戻す",
+  "redoTooltip": "やり直す",
   "openAnotherMovie": "別の動画を開く",
   "openAnotherMovieTooltip": "別の動画を開いて設定している間も、書き出しは続きます",
   "movieGeometry": "{width} x {height}、毎秒 {frameRate} フレーム",

@@ -2,6 +2,8 @@
   "@@locale": "th",
 
   "openMovie": "เปิดวิดีโอ",
+  "undoTooltip": "เลิกทำ",
+  "redoTooltip": "ทำซ้ำ",
   "openAnotherMovie": "เปิดวิดีโออื่น",
   "openAnotherMovieTooltip": "การส่งออกจะทำงานต่อไปขณะที่คุณเปิดและตั้งค่าวิดีโออื่น",
   "movieGeometry": "{width} x {height}, {frameRate} เฟรมต่อวินาที",

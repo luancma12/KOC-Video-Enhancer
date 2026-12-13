@@ -2,6 +2,8 @@
   "@@locale": "ur",
 
   "openMovie": "ویڈیو کھولیں",
+  "undoTooltip": "کالعدم کریں",
+  "redoTooltip": "دوبارہ کریں",
   "openAnotherMovie": "دوسری ویڈیو کھولیں",
   "openAnotherMovieTooltip": "جب آپ دوسری ویڈیو کھول کر سیٹ کرتے ہیں تب بھی برآمد جاری رہتی ہے",
   "movieGeometry": "{width} × {height}، {frameRate} فریم فی سیکنڈ",

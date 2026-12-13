@@ -13,6 +13,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get openMovie => 'باز کردن ویدیو';
 
   @override
+  String get undoTooltip => 'واگرد';
+
+  @override
+  String get redoTooltip => 'ازنو';
+
+  @override
   String get openAnotherMovie => 'باز کردن ویدیوی دیگر';
 
   @override

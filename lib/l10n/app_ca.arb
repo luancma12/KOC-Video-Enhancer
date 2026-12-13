@@ -2,6 +2,8 @@
   "@@locale": "ca",
 
   "openMovie": "Obre un vídeo",
+  "undoTooltip": "Desfés",
+  "redoTooltip": "Refés",
   "openAnotherMovie": "Obre un altre vídeo",
   "openAnotherMovieTooltip": "L'exportació continua mentre obriu i configureu un altre vídeo",
   "movieGeometry": "{width} x {height}, {frameRate} fotogrames per segon",

@@ -1,4 +1,6 @@
 import 'package:desktop_drop/desktop_drop.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:open_video_enhancer/src/app_controller.dart';
 import 'package:open_video_enhancer/src/app_preferences.dart';
@@ -119,6 +121,25 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  /// Ctrl+Z and Ctrl+Shift+Z or Ctrl+Y undo and redo a change of the
+  /// settings, with Cmd instead of Ctrl on macOS.
+  Map<ShortcutActivator, VoidCallback> get _undoShortcuts {
+    final mac = defaultTargetPlatform == TargetPlatform.macOS;
+    return {
+      SingleActivator(LogicalKeyboardKey.keyZ, control: !mac, meta: mac):
+          controller.undo,
+      SingleActivator(
+        LogicalKeyboardKey.keyZ,
+        control: !mac,
+        meta: mac,
+        shift: true,
+      ): controller.redo,
+      if (!mac)
+        const SingleActivator(LogicalKeyboardKey.keyY, control: true):
+            controller.redo,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -131,85 +152,94 @@ class _HomePageState extends State<HomePage> {
         final pending = queue.items
             .where((item) => !item.status.isFinished)
             .length;
-        return Scaffold(
-          body: DropTarget(
-            enable: controller.hasTools,
-            onDragDone: (details) {
-              if (details.files.firstOrNull case final file?) {
-                _openVideo(file.path);
-              }
-            },
-            child: Column(
-              children: [
-                TopBar(
-                  controller: controller,
-                  onOpen: _open,
-                  onExport: _export,
-                  onAbout: () => _about(context),
-                  language: widget.language,
-                  onLanguageChanged: (language) =>
-                      widget.onLanguageChanged?.call(language),
-                ),
-                if (widget.updateChecker case final checker?)
-                  UpdateBar(
-                    checker: checker,
-                    onDownload: () =>
-                        dialogs.openPage(UpdateChecker.downloadPage),
-                  ),
-                Expanded(
-                  child: Row(
-                    children: [
-                      if (hasQueue) ...[
-                        NavigationRail(
-                          selectedIndex: showsQueue ? 1 : 0,
-                          labelType: NavigationRailLabelType.all,
-                          onDestinationSelected: (index) =>
-                              setState(() => _showsQueue = index == 1),
-                          destinations: [
-                            NavigationRailDestination(
-                              icon: const Icon(Icons.tune),
-                              label: Text(context.l10n.navEnhance),
-                            ),
-                            NavigationRailDestination(
-                              icon: Badge(
-                                isLabelVisible: pending > 0,
-                                label: Text('$pending'),
-                                child: const Icon(Icons.queue_outlined),
-                              ),
-                              selectedIcon: Badge(
-                                isLabelVisible: pending > 0,
-                                label: Text('$pending'),
-                                child: const Icon(Icons.queue),
-                              ),
-                              label: Text(context.l10n.navQueue),
-                            ),
-                          ],
-                        ),
-                        const VerticalDivider(width: 1),
-                      ],
-                      Expanded(
-                        child: showsQueue
-                            ? QueueView(queue: queue, onReveal: dialogs.reveal)
-                            : _editor(),
+        return CallbackShortcuts(
+          bindings: _undoShortcuts,
+          child: Focus(
+            autofocus: true,
+            child: Scaffold(
+              body: DropTarget(
+                enable: controller.hasTools,
+                onDragDone: (details) {
+                  if (details.files.firstOrNull case final file?) {
+                    _openVideo(file.path);
+                  }
+                },
+                child: Column(
+                  children: [
+                    TopBar(
+                      controller: controller,
+                      onOpen: _open,
+                      onExport: _export,
+                      onAbout: () => _about(context),
+                      language: widget.language,
+                      onLanguageChanged: (language) =>
+                          widget.onLanguageChanged?.call(language),
+                    ),
+                    if (widget.updateChecker case final checker?)
+                      UpdateBar(
+                        checker: checker,
+                        onDownload: () =>
+                            dialogs.openPage(UpdateChecker.downloadPage),
                       ),
-                    ],
-                  ),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          if (hasQueue) ...[
+                            NavigationRail(
+                              selectedIndex: showsQueue ? 1 : 0,
+                              labelType: NavigationRailLabelType.all,
+                              onDestinationSelected: (index) =>
+                                  setState(() => _showsQueue = index == 1),
+                              destinations: [
+                                NavigationRailDestination(
+                                  icon: const Icon(Icons.tune),
+                                  label: Text(context.l10n.navEnhance),
+                                ),
+                                NavigationRailDestination(
+                                  icon: Badge(
+                                    isLabelVisible: pending > 0,
+                                    label: Text('$pending'),
+                                    child: const Icon(Icons.queue_outlined),
+                                  ),
+                                  selectedIcon: Badge(
+                                    isLabelVisible: pending > 0,
+                                    label: Text('$pending'),
+                                    child: const Icon(Icons.queue),
+                                  ),
+                                  label: Text(context.l10n.navQueue),
+                                ),
+                              ],
+                            ),
+                            const VerticalDivider(width: 1),
+                          ],
+                          Expanded(
+                            child: showsQueue
+                                ? QueueView(
+                                    queue: queue,
+                                    onReveal: dialogs.reveal,
+                                  )
+                                : _editor(),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (error != null)
+                      ErrorBar(
+                        message: describeError(context.l10n, error),
+                        onDismiss: controller.dismissError,
+                      ),
+                    if (!showsQueue)
+                      ExportBar(
+                        export: controller.export,
+                        onCancel: controller.cancelExport,
+                        onReveal: dialogs.reveal,
+                        onDismiss: controller.dismissExport,
+                        onPause: queue.canPause ? controller.pauseExport : null,
+                        onResume: controller.resumeExport,
+                      ),
+                  ],
                 ),
-                if (error != null)
-                  ErrorBar(
-                    message: describeError(context.l10n, error),
-                    onDismiss: controller.dismissError,
-                  ),
-                if (!showsQueue)
-                  ExportBar(
-                    export: controller.export,
-                    onCancel: controller.cancelExport,
-                    onReveal: dialogs.reveal,
-                    onDismiss: controller.dismissExport,
-                    onPause: queue.canPause ? controller.pauseExport : null,
-                    onResume: controller.resumeExport,
-                  ),
-              ],
+              ),
             ),
           ),
         );

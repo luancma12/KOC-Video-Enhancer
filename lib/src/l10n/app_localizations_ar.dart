@@ -13,6 +13,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openMovie => 'فتح فيديو';
 
   @override
+  String get undoTooltip => 'تراجع';
+
+  @override
+  String get redoTooltip => 'إعادة';
+
+  @override
   String get openAnotherMovie => 'فتح فيديو آخر';
 
   @override

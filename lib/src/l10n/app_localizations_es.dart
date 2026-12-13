@@ -13,6 +13,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openMovie => 'Abrir video';
 
   @override
+  String get undoTooltip => 'Deshacer';
+
+  @override
+  String get redoTooltip => 'Rehacer';
+
+  @override
   String get openAnotherMovie => 'Abrir otro video';
 
   @override

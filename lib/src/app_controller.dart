@@ -97,7 +97,9 @@ class AppController extends ChangeNotifier {
     this._preferences,
     this.previewDelay = const Duration(milliseconds: 350),
     bool? playsClipsAsFrames,
-  }) : playsClipsAsFrames = playsClipsAsFrames ?? Platform.isLinux {
+    DateTime Function()? clock,
+  }) : playsClipsAsFrames = playsClipsAsFrames ?? Platform.isLinux,
+       _clock = clock ?? DateTime.now {
     if (_runner case final runner?) {
       _checkTools(runner.tools);
     }
@@ -158,6 +160,24 @@ class AppController extends ChangeNotifier {
   AppError? _error;
 
   var _settings = const EnhanceSettings();
+
+  /// What the settings were before each change that can be undone, the
+  /// latest last, and what they were before each change that was undone.
+  final _undoHistory = <_SettingsState>[];
+  final _redoHistory = <_SettingsState>[];
+
+  /// The settings that the last change touched and when, so that the many
+  /// small changes of dragging a slider are undone together.
+  Set<String> _lastChangedSettings = const {};
+  DateTime? _lastChangeTime;
+  final DateTime Function() _clock;
+
+  /// How many changes can be undone.
+  static const historyLength = 100;
+
+  /// How soon a change of the same settings as the one before has to follow
+  /// it to be undone together with it.
+  static const changeMergeTime = Duration(seconds: 1);
   Medium? _medium;
   var _strength = Strength.balanced;
   SavedPreset? _savedPreset;
@@ -233,6 +253,12 @@ class AppController extends ChangeNotifier {
   String? get errorMessage => _error?.message;
 
   EnhanceSettings get settings => _settings;
+
+  /// Whether a change of the settings can be undone.
+  bool get canUndo => _undoHistory.isNotEmpty;
+
+  /// Whether an undone change of the settings can be made again.
+  bool get canRedo => _redoHistory.isNotEmpty;
 
   /// The medium whose built-in preset was applied last, null when a saved
   /// preset was applied after it.
@@ -432,10 +458,15 @@ class AppController extends ChangeNotifier {
       _analysis = analysis;
       _suggestion = suggestion;
       _position = info.duration * 0.1;
+      final before = _state;
       if (_savedPreset == null) {
         _medium = suggestion.medium;
       }
-      _settings = _withOutputOf(_settings, _presetSettings!);
+      final settings = _withOutputOf(_settings, _presetSettings!);
+      if (settings != _settings || before.medium != _medium) {
+        _remember(before, settings, merges: false);
+      }
+      _settings = settings;
       _isAnalyzing = false;
       notifyListeners();
       _schedulePreview(immediately: true);
@@ -458,19 +489,19 @@ class AppController extends ChangeNotifier {
   /// Applies the preset for [medium] and [strength]. The output format and
   /// the filter are not part of a built-in preset and stay as they are.
   void selectPreset(Medium medium, Strength strength) {
+    final before = _state;
     _medium = medium;
     _strength = strength;
     _savedPreset = null;
-    updateSettings(_withOutputOf(_settings, _presetSettings!));
-    notifyListeners();
+    _changeSettings(_withOutputOf(_settings, _presetSettings!), before);
   }
 
   /// Applies [preset], which keeps the output format as it is.
   void selectSavedPreset(SavedPreset preset) {
+    final before = _state;
     _savedPreset = preset;
     _medium = null;
-    updateSettings(_withOutputOf(_settings, _presetSettings!));
-    notifyListeners();
+    _changeSettings(_withOutputOf(_settings, _presetSettings!), before);
   }
 
   /// Applies the filter [look]. [Look.custom] applies the `.cube` file that
@@ -566,10 +597,101 @@ class AppController extends ChangeNotifier {
   static bool _sameName(String a, String b) =>
       a.trim().toLowerCase() == b.trim().toLowerCase();
 
-  void updateSettings(EnhanceSettings settings) {
-    if (settings == _settings) {
+  void updateSettings(EnhanceSettings settings) =>
+      _changeSettings(settings, _state);
+
+  /// Undoes the last change of the settings, including the preset that it
+  /// applied.
+  void undo() {
+    if (_undoHistory.isEmpty) {
       return;
     }
+    _redoHistory.add(_state);
+    _restore(_undoHistory.removeLast());
+  }
+
+  /// Makes the last undone change of the settings again.
+  void redo() {
+    if (_redoHistory.isEmpty) {
+      return;
+    }
+    _undoHistory.add(_state);
+    _restore(_redoHistory.removeLast());
+  }
+
+  _SettingsState get _state => (
+    settings: _settings,
+    medium: _medium,
+    strength: _strength,
+    savedPreset: _savedPreset,
+  );
+
+  /// Applies [settings] as a change that can be undone back to [before],
+  /// which also holds the preset that was chosen before the change.
+  void _changeSettings(EnhanceSettings settings, _SettingsState before) {
+    final changesPreset =
+        before.medium != _medium ||
+        before.strength != _strength ||
+        before.savedPreset != _savedPreset;
+    if (settings == _settings && !changesPreset) {
+      return;
+    }
+    _remember(before, settings, merges: !changesPreset);
+    _applySettings(settings);
+  }
+
+  /// Puts [before] on the undo history, unless the change to [settings]
+  /// continues the change before it: the same settings changed again soon
+  /// after, as while a slider is dragged.
+  void _remember(
+    _SettingsState before,
+    EnhanceSettings settings, {
+    required bool merges,
+  }) {
+    final now = _clock();
+    final changed = _changedSettings(before.settings, settings);
+    final continues =
+        merges &&
+        _undoHistory.isNotEmpty &&
+        _redoHistory.isEmpty &&
+        changed.isNotEmpty &&
+        _lastChangeTime != null &&
+        now.difference(_lastChangeTime!) < changeMergeTime &&
+        changed.length == _lastChangedSettings.length &&
+        changed.containsAll(_lastChangedSettings);
+    if (!continues) {
+      _undoHistory.add(before);
+      if (_undoHistory.length > historyLength) {
+        _undoHistory.removeAt(0);
+      }
+    }
+    _redoHistory.clear();
+    _lastChangedSettings = merges ? changed : const {};
+    _lastChangeTime = now;
+  }
+
+  static Set<String> _changedSettings(EnhanceSettings a, EnhanceSettings b) {
+    final before = a.toJson();
+    return {
+      for (final MapEntry(:key, :value) in b.toJson().entries)
+        if (before[key] != value) key,
+    };
+  }
+
+  void _restore(_SettingsState state) {
+    _medium = state.medium;
+    _strength = state.strength;
+    // A saved preset that was deleted since is no longer chosen.
+    _savedPreset = switch (state.savedPreset) {
+      final preset? => savedPresetNamed(preset.name),
+      null => null,
+    };
+    _lastChangedSettings = const {};
+    _lastChangeTime = null;
+    _applySettings(state.settings);
+  }
+
+  void _applySettings(EnhanceSettings settings) {
     EnhanceSettings picture(EnhanceSettings settings) => _withSoundOf(
       const EnhanceSettings(),
       _withOutputOf(const EnhanceSettings(), settings),
@@ -1049,3 +1171,11 @@ class AppError {
     return [summary, ?detail].join('\n');
   }
 }
+
+/// The settings and the preset they came from, as kept for undo.
+typedef _SettingsState = ({
+  EnhanceSettings settings,
+  Medium? medium,
+  Strength strength,
+  SavedPreset? savedPreset,
+});

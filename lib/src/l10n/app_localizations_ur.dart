@@ -13,6 +13,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get openMovie => 'ویڈیو کھولیں';
 
   @override
+  String get undoTooltip => 'کالعدم کریں';
+
+  @override
+  String get redoTooltip => 'دوبارہ کریں';
+
+  @override
   String get openAnotherMovie => 'دوسری ویڈیو کھولیں';
 
   @override

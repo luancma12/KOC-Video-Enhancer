@@ -13,6 +13,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get openMovie => 'Otevřít video';
 
   @override
+  String get undoTooltip => 'Zpět';
+
+  @override
+  String get redoTooltip => 'Znovu';
+
+  @override
   String get openAnotherMovie => 'Otevřít další video';
 
   @override

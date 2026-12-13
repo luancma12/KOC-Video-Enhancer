@@ -22,6 +22,9 @@ Open Video Enhancer is completely free and open source, released under the
 Open or drop a movie, pick a preset and how strongly to enhance it, adjust any
 setting while comparing the original and the enhanced picture with a draggable
 divider, then export the enhanced movie. The original file is never changed.
+Every change of the settings, picking a preset included, can be undone with
+the buttons next to the presets or Ctrl+Z (Cmd+Z on macOS), and redone with
+Ctrl+Shift+Z or Ctrl+Y (Cmd+Shift+Z).
 
 ![Open Video Enhancer comparing the original and the enhanced picture of an 8 mm film](media/screenshot.jpg)
 

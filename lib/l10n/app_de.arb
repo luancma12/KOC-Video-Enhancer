@@ -2,6 +2,8 @@
   "@@locale": "de",
 
   "openMovie": "Video öffnen",
+  "undoTooltip": "Rückgängig",
+  "redoTooltip": "Wiederholen",
   "openAnotherMovie": "Weiteres Video öffnen",
   "openAnotherMovieTooltip": "Der Export läuft weiter, während Sie ein weiteres Video öffnen und einrichten",
   "movieGeometry": "{width} x {height}, {frameRate} Bilder pro Sekunde",
