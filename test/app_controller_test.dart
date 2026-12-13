@@ -899,7 +899,7 @@ void main() {
       return path;
     }
 
-    test('remember the .cube file of the custom filter', () async {
+    test('keep the .cube file of the custom filter until closed', () async {
       final first = cube('first.cube');
       await controller.useCustomLut(first);
       controller.selectLook(Look.punchy);
@@ -910,7 +910,6 @@ void main() {
       await controller.useCustomLut(mine);
       expect(controller.settings.look, Look.custom);
       expect(controller.settings.customLut, mine);
-      expect(preferences.customLut, mine);
 
       controller.selectSavedPreset(punchy);
       expect(controller.settings.look, Look.punchy);
@@ -919,7 +918,7 @@ void main() {
 
       final restarted = withPreferences();
       addTearDown(restarted.dispose);
-      expect(restarted.settings.customLut, mine);
+      expect(restarted.settings.customLut, isEmpty);
       expect(restarted.settings.look, Look.none);
     });
 
@@ -938,13 +937,11 @@ void main() {
       final broken = cube('broken.cube', 'LUT_1D_SIZE 2\n0 0 0\n1 1 1\n');
       await controller.useCustomLut(broken);
       expect(controller.settings.look, isNot(Look.custom));
-      expect(preferences.customLut, isNull);
       expect(controller.errorMessage, contains('broken.cube'));
       expect(controller.errorMessage, contains('1D LUT'));
 
       await controller.useCustomLut(p.join(directory.path, 'gone.cube'));
       expect(controller.errorMessage, contains('gone.cube'));
-      expect(preferences.customLut, isNull);
     });
 
     test('can be deleted, which keeps the settings', () {

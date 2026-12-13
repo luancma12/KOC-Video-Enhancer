@@ -42,7 +42,6 @@ class AppPreferences {
 
   static const _ffmpegDirectoryKey = 'ffmpegDirectory';
   static const _presetsKey = 'presets';
-  static const _customLutKey = 'customLut';
 
   final File _file;
 
@@ -51,14 +50,6 @@ class AppPreferences {
 
   set ffmpegDirectory(String? directory) =>
       _write(_ffmpegDirectoryKey, directory);
-
-  /// The `.cube` file the user chose last for the custom filter.
-  String? get customLut => switch (_read()[_customLutKey]) {
-    final String path when path.isNotEmpty => path,
-    _ => null,
-  };
-
-  set customLut(String? path) => _write(_customLutKey, path);
 
   /// The presets the user saved, in the order they were first saved.
   List<SavedPreset> get presets {

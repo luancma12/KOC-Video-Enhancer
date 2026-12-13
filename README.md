@@ -279,8 +279,8 @@ the look with the picture as it would be without it.
 
 Every color grade is computed by the application and applied as a 3D LUT.
 Super 8 also adds a vignette, grain and the weave of a film gate, and Instant
-photo and Noir add a vignette. The `.cube` file of the custom filter is
-remembered for the next launch.
+photo and Noir add a vignette. The `.cube` file of the custom filter is kept
+while the application is open, but every launch starts without one.
 
 ## Presets
 

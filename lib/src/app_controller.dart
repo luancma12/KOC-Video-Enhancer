@@ -155,9 +155,7 @@ class AppController extends ChangeNotifier {
   Future<SoundAnalysis?> _measuredSound = Future.value();
   String? _errorMessage;
 
-  late var _settings = EnhanceSettings(
-    customLut: _preferences?.customLut ?? '',
-  );
+  var _settings = const EnhanceSettings();
   Medium? _medium;
   var _strength = Strength.balanced;
   SavedPreset? _savedPreset;
@@ -444,8 +442,9 @@ class AppController extends ChangeNotifier {
   /// was chosen last.
   void selectLook(Look look) => updateSettings(_settings.copyWith(look: look));
 
-  /// Applies the 3D LUT in the `.cube` file at [path] as the filter, and
-  /// remembers the file for the next launch. A file that holds no 3D LUT is
+  /// Applies the 3D LUT in the `.cube` file at [path] as the filter. The
+  /// file is kept until the app is closed, but not remembered for the next
+  /// launch. A file that holds no 3D LUT is
   /// reported instead. It is read in the background, as a large LUT takes a
   /// moment.
   Future<void> useCustomLut(String path) async {
@@ -460,7 +459,6 @@ class AppController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    _preferences?.customLut = path;
     updateSettings(_settings.copyWith(look: Look.custom, customLut: path));
   }
 
