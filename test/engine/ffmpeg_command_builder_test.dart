@@ -2,6 +2,7 @@ import 'package:open_video_enhancer/src/engine/color_restoration.dart';
 import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_command_builder.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_plan.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/learned_upscale.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/motion_degrain.dart';
@@ -304,8 +305,6 @@ void main() {
       );
       expect(encoder(VideoCodec.h264), 'libx264');
       expect(encoder(VideoCodec.hevc), 'libx265');
-      expect(encoder(VideoCodec.h264Hardware), 'h264_videotoolbox');
-      expect(encoder(VideoCodec.hevcHardware), 'hevc_videotoolbox');
       expect(encoder(VideoCodec.proRes), 'prores_ks');
       expect(
         _builder(
@@ -313,6 +312,70 @@ void main() {
           const EnhanceSettings(codec: VideoCodec.proRes),
         ).videoFilterGraph(),
         endsWith('format=yuv422p10le'),
+      );
+    });
+
+    test('encode in hardware with the encoder found on this computer', () {
+      List<String> arguments(
+        VideoCodec codec,
+        Map<VideoCodec, HardwareEncoder> encoders,
+      ) => FfmpegCommandBuilder(
+        analysis: _film,
+        settings: EnhanceSettings(codec: codec),
+        hardwareEncoders: encoders,
+      ).exportPlan('out.mp4').steps.single.arguments;
+
+      final nvenc = arguments(VideoCodec.h264Hardware, {
+        VideoCodec.h264Hardware: HardwareEncoder.nvenc,
+      });
+      expect(_valueAfter(nvenc, '-c:v'), 'h264_nvenc');
+      expect(_valueAfter(nvenc, '-cq'), '21');
+      expect(_valueAfter(nvenc, '-preset'), 'p5');
+      final mac = arguments(VideoCodec.hevcHardware, {
+        VideoCodec.hevcHardware: HardwareEncoder.videoToolbox,
+      });
+      expect(_valueAfter(mac, '-c:v'), 'hevc_videotoolbox');
+      expect(_valueAfter(mac, '-q:v'), '60');
+      expect(_valueAfter(mac, '-tag:v'), 'hvc1');
+      final amd = arguments(VideoCodec.hevcHardware, {
+        VideoCodec.hevcHardware: HardwareEncoder.amf,
+      });
+      expect(_valueAfter(amd, '-c:v'), 'hevc_amf');
+      expect(_valueAfter(amd, '-qp_p'), '24');
+      expect(amd, isNot(contains('-qp_b')));
+      final intel = arguments(VideoCodec.h264Hardware, {
+        VideoCodec.h264Hardware: HardwareEncoder.qsv,
+      });
+      expect(_valueAfter(intel, '-c:v'), 'h264_qsv');
+      expect(_valueAfter(intel, '-global_quality'), '21');
+    });
+
+    test('encode in software when no hardware encoder works', () {
+      FfmpegCommandBuilder builder(VideoCodec codec) => FfmpegCommandBuilder(
+        analysis: _film,
+        settings: EnhanceSettings(codec: codec),
+        hardwareEncoders: const {
+          VideoCodec.h264Hardware: HardwareEncoder.nvenc,
+        },
+      );
+      expect(builder(VideoCodec.hevcHardware).encodedCodec, VideoCodec.hevc);
+      expect(
+        _valueAfter(
+          builder(VideoCodec.hevcHardware)
+              .exportPlan('out.mp4')
+              .steps
+              .single
+              .arguments,
+          '-c:v',
+        ),
+        'libx265',
+      );
+      expect(
+        _builder(
+          _film,
+          const EnhanceSettings(codec: VideoCodec.h264Hardware),
+        ).encodedCodec,
+        VideoCodec.h264,
       );
     });
 

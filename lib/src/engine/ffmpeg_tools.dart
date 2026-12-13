@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/learned_upscale.dart';
 import 'package:path/path.dart' as p;
 
@@ -15,8 +17,10 @@ class FfmpegTools {
     this._filters,
     bool? motionCompensation,
     bool? learnedUpscaling,
+    Map<VideoCodec, HardwareEncoder>? hardwareEncoders,
   }) : knownMotionCompensation = motionCompensation,
-       knownLearnedUpscaling = learnedUpscaling;
+       knownLearnedUpscaling = learnedUpscaling,
+       knownHardwareEncoders = hardwareEncoders;
 
   final String ffmpeg;
   final String ffprobe;
@@ -31,12 +35,16 @@ class FfmpegTools {
   Set<String>? _filters;
   Future<bool>? _motionCompensation;
   Future<bool>? _learnedUpscaling;
+  Future<Map<VideoCodec, HardwareEncoder>>? _hardwareEncoders;
 
   /// The answer of [motionCompensation] once it is known.
   bool? knownMotionCompensation;
 
   /// The answer of [learnedUpscaling] once it is known.
   bool? knownLearnedUpscaling;
+
+  /// The answer of [hardwareEncoders] once it is known.
+  Map<VideoCodec, HardwareEncoder>? knownHardwareEncoders;
 
   /// How long VapourSynth may take to start for [motionCompensation], which
   /// includes the first launch after installation.
@@ -94,6 +102,17 @@ class FfmpegTools {
     return knownLearnedUpscaling = await (_learnedUpscaling ??= upscaler == null
         ? Future.value(false)
         : upscaler.probe());
+  }
+
+  /// The encoder family that encodes each hardware codec on this computer,
+  /// asked from ffmpeg the first time it is needed. A hardware codec that
+  /// no family encodes is left out.
+  Future<Map<VideoCodec, HardwareEncoder>> get hardwareEncoders async {
+    if (knownHardwareEncoders case final known?) {
+      return known;
+    }
+    return knownHardwareEncoders = await (_hardwareEncoders ??=
+        HardwareEncoder.probe(ffmpeg));
   }
 
   static p.Context _pathContext(String operatingSystem) =>

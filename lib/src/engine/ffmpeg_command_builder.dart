@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:open_video_enhancer/src/engine/color_restoration.dart';
 import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_plan.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/learned_upscale.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/motion_degrain.dart';
@@ -81,6 +82,7 @@ class FfmpegCommandBuilder {
     this.stabilizer = Stabilizer.deshake,
     this.vspipe,
     this.upscaler,
+    this.hardwareEncoders = const {},
     String? temporaryDirectory,
   }) : temporaryDirectory = temporaryDirectory ?? Directory.systemTemp.path;
 
@@ -97,6 +99,21 @@ class FfmpegCommandBuilder {
   /// Real-ESRGAN when learned upscaling is available, null when it is not.
   /// Without it the ordinary enlargement is used.
   final RealEsrgan? upscaler;
+
+  /// The family of encoders that encodes [VideoCodec.h264Hardware] and
+  /// [VideoCodec.hevcHardware] on this computer. A hardware codec without
+  /// one is encoded in software instead.
+  final Map<VideoCodec, HardwareEncoder> hardwareEncoders;
+
+  /// The codec the movie is encoded with: [EnhanceSettings.codec], or its
+  /// software encoder when no hardware encoder for it was found.
+  VideoCodec get encodedCodec => switch (settings.codec) {
+    .h264Hardware when !hardwareEncoders.containsKey(VideoCodec.h264Hardware) =>
+      VideoCodec.h264,
+    .hevcHardware when !hardwareEncoders.containsKey(VideoCodec.hevcHardware) =>
+      VideoCodec.hevc,
+    final codec => codec,
+  };
 
   /// Where steps of a plan leave files for the steps after them.
   final String temporaryDirectory;
@@ -1136,14 +1153,13 @@ class FfmpegCommandBuilder {
 
   List<String> get _videoEncoderArguments {
     final crf = (30 - settings.quality * 0.18).round();
-    final hardwareQuality = (35 + settings.quality * 0.5).round();
     final preset = switch (settings.speed) {
       .fast => 'veryfast',
       .balanced => 'medium',
       .slow => 'slow',
     };
     return [
-      ...switch (settings.codec) {
+      ...switch (encodedCodec) {
         .h264 => [
           '-c:v',
           'libx264',
@@ -1168,26 +1184,13 @@ class FfmpegCommandBuilder {
           '-x265-params',
           'log-level=error',
         ],
-        .h264Hardware => [
-          '-c:v',
-          'h264_videotoolbox',
-          '-q:v',
-          '$hardwareQuality',
-          '-profile:v',
-          'high',
-          '-allow_sw',
-          '1',
-        ],
-        .hevcHardware => [
-          '-c:v',
-          'hevc_videotoolbox',
-          '-q:v',
-          '$hardwareQuality',
-          '-tag:v',
-          'hvc1',
-          '-allow_sw',
-          '1',
-        ],
+        .h264Hardware ||
+        .hevcHardware => hardwareEncoders[encodedCodec]!.arguments(
+          encodedCodec,
+          quality: settings.quality,
+          crf: crf,
+          speed: settings.speed,
+        ),
         .proRes => ['-c:v', 'prores_ks', '-profile:v', '3', '-vendor', 'apl0'],
       },
       if (_outputMatrix == 'bt709') ...[

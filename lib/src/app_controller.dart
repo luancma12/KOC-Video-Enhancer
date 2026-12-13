@@ -10,6 +10,7 @@ import 'package:open_video_enhancer/src/engine/ffmpeg_plan.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_progress.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_runner.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_tools.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/preset_suggestion.dart';
 import 'package:open_video_enhancer/src/engine/sound_analysis.dart';
@@ -143,6 +144,7 @@ class AppController extends ChangeNotifier {
   bool? _motionCompensation;
   Future<void>? _motionCompensationCheck;
   bool? _learnedUpscaling;
+  Map<VideoCodec, HardwareEncoder>? _hardwareEncoders;
 
   String? _sourcePath;
   VideoAnalysis? _analysis;
@@ -202,6 +204,10 @@ class AppController extends ChangeNotifier {
   /// Whether Real-ESRGAN runs on this computer, null while that is being
   /// found out.
   bool? get learnedUpscaling => _learnedUpscaling;
+
+  /// The encoder family that encodes each hardware codec on this computer,
+  /// null while that is being found out.
+  Map<VideoCodec, HardwareEncoder>? get hardwareEncoders => _hardwareEncoders;
 
   /// Whether Real-ESRGAN comes with the tools in use.
   bool get hasUpscaler => _runner?.tools.upscaler != null;
@@ -314,6 +320,7 @@ class AppController extends ChangeNotifier {
       stabilizer: stabilizer,
       vspipe: _motionCompensation ?? false ? _runner?.tools.vspipe : null,
       upscaler: _learnedUpscaling ?? false ? _runner?.tools.upscaler : null,
+      hardwareEncoders: _hardwareEncoders ?? const {},
       temporaryDirectory: workDirectory.path,
     );
   }
@@ -328,6 +335,23 @@ class AppController extends ChangeNotifier {
   void _checkTools(FfmpegTools tools) {
     _checkMotionCompensation(tools);
     _checkLearnedUpscaling(tools);
+    _checkHardwareEncoders(tools);
+  }
+
+  void _checkHardwareEncoders(FfmpegTools tools) {
+    _hardwareEncoders = tools.knownHardwareEncoders;
+    if (_hardwareEncoders != null) {
+      return;
+    }
+    unawaited(
+      tools.hardwareEncoders.then((encoders) {
+        if (_runner?.tools != tools) {
+          return;
+        }
+        _hardwareEncoders = encoders;
+        notifyListeners();
+      }),
+    );
   }
 
   void _checkLearnedUpscaling(FfmpegTools tools) {
@@ -741,7 +765,8 @@ class AppController extends ChangeNotifier {
   Future<void> exportTo(String outputPath) async {
     final current = builder;
     final source = _sourcePath;
-    if (current == null || source == null || _runner == null) {
+    final tools = _runner?.tools;
+    if (current == null || source == null || tools == null) {
       return;
     }
     if (p.equals(outputPath, current.analysis.info.path)) {
@@ -773,6 +798,11 @@ class AppController extends ChangeNotifier {
           stabilizer: current.stabilizer,
           vspipe: current.vspipe,
           upscaler: current.upscaler,
+          // An export that starts while the hardware encoders are still
+          // being probed waits for them rather than encoding in software.
+          hardwareEncoders: HardwareEncoder.encodes(current.settings.codec)
+              ? await tools.hardwareEncoders
+              : current.hardwareEncoders,
           temporaryDirectory: current.temporaryDirectory,
         ).exportPlan(outputPath);
       },

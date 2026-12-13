@@ -10,6 +10,7 @@ import 'package:open_video_enhancer/src/engine/ffmpeg_plan.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_progress.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_runner.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_tools.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/learned_upscale.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/preset_suggestion.dart';
@@ -185,6 +186,9 @@ Future<int> runCommandLine(
     stabilizer: Stabilizer.available(tools.filters),
     vspipe: motionCompensation ? tools.vspipe : null,
     upscaler: learnedUpscaling ? tools.upscaler : null,
+    hardwareEncoders: HardwareEncoder.encodes(settings.codec)
+        ? await tools.hardwareEncoders
+        : const {},
   );
   _describe(
     analysis,
@@ -478,8 +482,20 @@ void _describe(
       '${motionCompensation ? '' : ' (motion compensation is not available)'}',
     )
     ..writeln('Learned upscaling: ${_describeUpscaling(settings, builder)}')
+    ..writeln('Format: ${_describeFormat(settings, builder)}')
     ..writeln('Filter: ${_describeLook(settings, builder)}')
     ..writeln('Sound: ${_describeSound(analysis)}');
+}
+
+String _describeFormat(EnhanceSettings settings, FfmpegCommandBuilder builder) {
+  final codec = builder.encodedCodec;
+  if (codec != settings.codec) {
+    return '${codec.label} (no hardware encoder works on this computer)';
+  }
+  return switch (builder.hardwareEncoders[codec]) {
+    final family? => '${codec.label}, ${family.encoderFor(codec)}',
+    null => codec.label,
+  };
 }
 
 void _printCommands(FfmpegPlan plan, FfmpegTools tools) {

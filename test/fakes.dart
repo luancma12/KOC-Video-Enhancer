@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_plan.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_progress.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_runner.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_tools.dart';
@@ -179,6 +181,7 @@ class FakeRunner implements FfmpegRunner {
     bool motionCompensation = false,
     bool hasUpscaler = false,
     bool? learnedUpscaling = false,
+    Map<VideoCodec, HardwareEncoder> hardwareEncoders = const {},
   }) : tools = FfmpegTools(
          ffmpeg: 'ffmpeg',
          ffprobe: 'ffprobe',
@@ -189,6 +192,7 @@ class FakeRunner implements FfmpegRunner {
          filters: filters,
          motionCompensation: motionCompensation,
          learnedUpscaling: learnedUpscaling,
+         hardwareEncoders: hardwareEncoders,
        );
 
   /// Whether runs finish on their own right after they start.

@@ -259,6 +259,12 @@ grain" lays fine grain over the scaled picture so that it does not look
 plastic, and "Original cadence" restores the frame rate the camera recorded at
 instead of inventing new frames.
 
+The hardware formats encode on the graphics processor, with the encoder that
+works on the computer: VideoToolbox on macOS, NVENC on NVIDIA, Quick Sync on
+Intel and AMF on AMD graphics. They are only offered when one of them works,
+and a preset or settings file that asks for one on a computer without it is
+encoded in software.
+
 ## Filters
 
 Filters give the finished movie a look, like the filters of a photo app. They

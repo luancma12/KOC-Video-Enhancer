@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:open_video_enhancer/src/app_controller.dart';
 import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
+import 'package:open_video_enhancer/src/engine/hardware_encoder.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_command_builder.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/sound_cleanup.dart';
@@ -311,7 +312,17 @@ class SettingsPanel extends StatelessWidget {
             ChoiceSetting(
               label: l10n.formatLabel,
               value: settings.codec,
-              values: VideoCodec.values,
+              // A hardware codec is offered once an encoder for it is
+              // found on this computer, or when it is chosen already, in
+              // which case the movie is encoded in software.
+              values: [
+                for (final codec in VideoCodec.values)
+                  if (!HardwareEncoder.encodes(codec) ||
+                      codec == settings.codec ||
+                      (controller.hardwareEncoders?.containsKey(codec) ??
+                          false))
+                    codec,
+              ],
               labelOf: (codec) => codec.localized(l10n),
               onChanged: (v) => update(settings.copyWith(codec: v)),
             ),
