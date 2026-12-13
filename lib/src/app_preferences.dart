@@ -42,6 +42,7 @@ class AppPreferences {
 
   static const _ffmpegDirectoryKey = 'ffmpegDirectory';
   static const _presetsKey = 'presets';
+  static const _languageKey = 'language';
 
   final File _file;
 
@@ -50,6 +51,12 @@ class AppPreferences {
 
   set ffmpegDirectory(String? directory) =>
       _write(_ffmpegDirectoryKey, directory);
+
+  /// The language code of the language the user picked for the window,
+  /// null to follow the language of the system.
+  String? get language => _read()[_languageKey] as String?;
+
+  set language(String? language) => _write(_languageKey, language);
 
   /// The presets the user saved, in the order they were first saved.
   List<SavedPreset> get presets {

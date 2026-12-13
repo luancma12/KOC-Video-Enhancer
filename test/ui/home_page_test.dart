@@ -10,7 +10,7 @@ import 'package:open_video_enhancer/src/app_preferences.dart';
 import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/video_info.dart';
-import 'package:open_video_enhancer/src/file_dialogs.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 import 'package:open_video_enhancer/src/ui/setting_controls.dart';
 import 'package:open_video_enhancer/src/ui/settings_panel.dart';
 import 'package:open_video_enhancer/src/ui/split_compare.dart';
@@ -32,13 +32,14 @@ void main() {
     bool withTools = true,
     VideoAnalysis analysis = tapeAnalysis,
     UpdateChecker? updateChecker,
+    String? language,
   }) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final preferences = AppPreferences(
       File(p.join(directory.path, 'preferences.json')),
-    );
+    )..language = language;
     controller = AppController(
       workDirectory: directory,
       analyzer: withTools ? FakeAnalyzer(analysis) : null,
@@ -111,6 +112,7 @@ void main() {
   testWidgets('says when the bundled ffmpeg did not start', (tester) async {
     Future<void> pumpView({required bool bundledFailed}) => tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
         home: Scaffold(
           body: MissingToolsView(
             onRetry: () {},
@@ -458,7 +460,7 @@ void main() {
     await tester.pump();
     expect(
       find.text(
-        'Takes about 42 minutes for the whole movie, 15000 frames at about '
+        'Takes about 42 minutes for the whole movie, 15,000 frames at about '
         '6.0 frames per second.',
       ),
       findsOneWidget,
@@ -670,16 +672,13 @@ void main() {
     runner.runs.last.report(0.5);
     await tester.pump();
     await tester.pump();
-    expect(
-      find.text('50.0 %, 50 frames per second, 0:25 left'),
-      findsOneWidget,
-    );
+    expect(find.text('50.0%, 50 frames per second, 0:25 left'), findsOneWidget);
 
     await tester.runAsync(() async => runner.runs.last.complete());
     await tester.pump();
     expect(find.textContaining('Saved '), findsOneWidget);
 
-    await tester.tap(find.text(FileDialogs.revealLabel));
+    await tester.tap(find.text(revealLabel(englishLocalizations)));
     expect(dialogs.revealed, [p.join(directory.path, 'result.mp4')]);
   });
 
@@ -724,7 +723,7 @@ void main() {
     await tester.pump();
     expect(find.text('Done'), findsOneWidget);
 
-    await tester.tap(find.text(FileDialogs.revealLabel));
+    await tester.tap(find.text(revealLabel(englishLocalizations)));
     expect(dialogs.revealed, [p.join(directory.path, 'first.mp4')]);
 
     await tester.tap(find.text('Clear finished'));
@@ -773,4 +772,51 @@ void main() {
     await tester.pump();
     expect(find.textContaining('never overwritten'), findsNothing);
   });
+
+  testWidgets('switches the language at once and remembers it', (tester) async {
+    await pumpApp(tester);
+    expect(find.text('Drop a movie here'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Language'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Svenska'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Svenska'));
+    await tester.pumpAndSettle();
+
+    final swedish = lookupAppLocalizations(const Locale('sv'));
+    expect(find.text(swedish.welcomeTitle), findsOneWidget);
+    final preferences = AppPreferences(
+      File(p.join(directory.path, 'preferences.json')),
+    );
+    expect(preferences.language, 'sv');
+
+    await tester.tap(find.byTooltip(swedish.language));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(swedish.languageSystemDefault));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(swedish.languageSystemDefault));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Drop a movie here'), findsOneWidget);
+    expect(preferences.language, isNull);
+  });
+
+  for (final language in appLanguages.keys) {
+    testWidgets('lays out an open movie in $language', (tester) async {
+      await pumpApp(tester, language: language);
+      // The narrowest window the application supports.
+      tester.view.physicalSize = const Size(1100, 700);
+      await tester.pump();
+      final l10n = lookupAppLocalizations(Locale(language));
+      dialogs.movie = '/movies/tape.mov';
+      await tester.tap(find.text(l10n.openMovie).first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1));
+      await tester.pump();
+
+      expect(find.text(l10n.sectionCleanup), findsOneWidget);
+      expect(find.text(l10n.presets), findsOneWidget);
+    });
+  }
 }

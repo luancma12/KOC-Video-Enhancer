@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:open_video_enhancer/src/update_check.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// Looks for a newer release once and tells about it until it is dismissed.
 class UpdateBar extends StatefulWidget {
@@ -48,17 +49,17 @@ class _UpdateBarState extends State<UpdateBar> {
             ),
             Expanded(
               child: Text(
-                'Version ${update.version} of Open Video Enhancer is available.',
+                context.l10n.updateAvailable('${update.version}'),
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: colors.onSecondaryContainer),
               ),
             ),
             TextButton(
               onPressed: widget.onDownload,
-              child: const Text('Download'),
+              child: Text(context.l10n.download),
             ),
             IconButton(
-              tooltip: 'Close',
+              tooltip: context.l10n.close,
               onPressed: () => setState(() => _update = null),
               icon: Icon(Icons.close, color: colors.onSecondaryContainer),
             ),

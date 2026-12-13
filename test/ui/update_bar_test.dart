@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 import 'package:open_video_enhancer/src/ui/update_bar.dart';
 import 'package:open_video_enhancer/src/update_check.dart';
 
@@ -14,6 +15,7 @@ void main() {
     downloads = 0;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
         home: Scaffold(
           body: UpdateBar(
             checker: UpdateChecker(

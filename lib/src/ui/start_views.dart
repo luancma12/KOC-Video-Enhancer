@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// Shown until a movie is opened.
 class WelcomeView extends StatelessWidget {
@@ -11,6 +12,7 @@ class WelcomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -21,19 +23,21 @@ class WelcomeView extends StatelessWidget {
             size: 72,
             color: theme.colorScheme.primary,
           ),
-          Text('Drop a movie here', style: theme.textTheme.headlineSmall),
-          Text(
-            'Any video, from a film or VHS transfer to a phone recording,\n'
-            'is cleaned up without losing the look of the medium.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          Text(l10n.welcomeTitle, style: theme.textTheme.headlineSmall),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: Text(
+              l10n.welcomeDescription,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           FilledButton.icon(
             onPressed: onOpen,
             icon: const Icon(Icons.folder_open),
-            label: const Text('Open movie'),
+            label: Text(l10n.openMovie),
           ),
         ],
       ),
@@ -60,6 +64,7 @@ class MissingToolsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
@@ -72,29 +77,13 @@ class MissingToolsView extends StatelessWidget {
               size: 72,
               color: theme.colorScheme.primary,
             ),
-            Text('ffmpeg is needed', style: theme.textTheme.headlineSmall),
+            Text(l10n.toolsTitle, style: theme.textTheme.headlineSmall),
             if (bundledFailed)
-              const Text(
-                'The ffmpeg that comes with Open Video Enhancer could not '
-                'start on this computer. You can install your own copy '
-                'instead.',
-                textAlign: TextAlign.center,
-              ),
+              Text(l10n.toolsBundledFailed, textAlign: TextAlign.center),
             if (!Platform.isMacOS)
-              const Text(
-                'Open Video Enhancer does its work with ffmpeg, a free and '
-                'open source video tool. Install a build that includes '
-                'libvidstab, for example from ffmpeg.org, and choose the '
-                'folder it is in.',
-                textAlign: TextAlign.center,
-              )
+              Text(l10n.toolsInstall, textAlign: TextAlign.center)
             else ...[
-              const Text(
-                'Open Video Enhancer does its work with ffmpeg, a free and '
-                'open source video tool. Install the full version with '
-                'Homebrew by running this in Terminal:',
-                textAlign: TextAlign.center,
-              ),
+              Text(l10n.toolsInstallMacos, textAlign: TextAlign.center),
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: theme.colorScheme.surfaceContainerHighest,
@@ -104,13 +93,13 @@ class MissingToolsView extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   child: SelectableText(
                     'brew install ffmpeg-full',
+                    textDirection: TextDirection.ltr,
                     style: TextStyle(fontFamily: 'Menlo'),
                   ),
                 ),
               ),
               Text(
-                'The plain ffmpeg formula works too, with a simpler '
-                'stabilization.',
+                l10n.toolsPlainFormula,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -124,11 +113,11 @@ class MissingToolsView extends StatelessWidget {
               children: [
                 FilledButton(
                   onPressed: onRetry,
-                  child: const Text('Check again'),
+                  child: Text(l10n.toolsCheckAgain),
                 ),
                 OutlinedButton(
                   onPressed: onChooseDirectory,
-                  child: const Text('Choose the folder with ffmpeg'),
+                  child: Text(l10n.toolsChooseFolder),
                 ),
               ],
             ),

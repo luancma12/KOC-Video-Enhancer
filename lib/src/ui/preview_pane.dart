@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:open_video_enhancer/src/app_controller.dart';
 import 'package:open_video_enhancer/src/ui/split_compare.dart';
 import 'package:video_player/video_player.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// The large area that compares the original with the enhanced picture, as a
 /// still frame or as a short moving clip.
@@ -19,13 +20,14 @@ class PreviewPane extends StatelessWidget {
     final frame = controller.frame;
     final clip = controller.clip;
     final clipProgress = controller.clipProgress;
+    final l10n = context.l10n;
     return ColoredBox(
       color: Colors.black,
       child: Stack(
         fit: StackFit.expand,
         children: [
           if (controller.isAnalyzing)
-            const _BusyMessage('Measuring the movie')
+            _BusyMessage(l10n.measuringMovie)
           else if (clip != null && clip.frames.isNotEmpty)
             FrameClipPreview(key: ValueKey(clip.path), clip: clip)
           else if (clip != null)
@@ -37,11 +39,11 @@ class PreviewPane extends StatelessWidget {
               after: _FramePicture(frame.afterPath),
             )
           else
-            const _BusyMessage('Rendering the first preview'),
+            _BusyMessage(l10n.renderingFirstPreview),
           if (clipProgress != null)
             _ClipProgress(
               fraction: clipProgress.fraction,
-              label: clipProgress.label,
+              label: progressLabel(l10n, clipProgress.label),
             )
           else if (controller.isRenderingFrame && frame != null)
             const Positioned(top: 12, right: 12, child: _Spinner()),
@@ -92,7 +94,7 @@ class _ClipPreviewState extends State<ClipPreview> {
       valueListenable: _player,
       builder: (context, value, _) {
         if (!value.isInitialized) {
-          return const _BusyMessage('Loading the clip');
+          return _BusyMessage(context.l10n.loadingClip);
         }
         return Stack(
           fit: StackFit.expand,
@@ -209,7 +211,7 @@ class _PlayButton extends StatelessWidget {
       top: 12,
       left: 12,
       child: IconButton.filledTonal(
-        tooltip: isPlaying ? 'Pause' : 'Play',
+        tooltip: isPlaying ? context.l10n.pause : context.l10n.play,
         onPressed: onPressed,
         icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow),
       ),
@@ -300,7 +302,7 @@ class _ClipProgress extends StatelessWidget {
             spacing: 12,
             children: [
               Text(
-                label ?? 'Rendering the preview clip',
+                label ?? context.l10n.renderingPreviewClip,
                 style: const TextStyle(color: Colors.white),
               ),
               LinearProgressIndicator(value: fraction),

@@ -306,6 +306,36 @@ preset of their own.
 A film scan often shows the frame line at the top or bottom. It differs per
 scan, so trim it with the "Frame" settings.
 
+## Languages
+
+The window follows the language of the system and falls back to English. The
+language button in the top bar picks another language, or goes back to the
+system language. The command line stays in English.
+
+It is translated into Arabic, Bengali, Chinese (Simplified), Dutch, German,
+French, Hausa, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Polish,
+Portuguese, Russian, Spanish, Swedish, Telugu, Turkish, Ukrainian, Urdu and
+Vietnamese. The translations were made with AI, so corrections from people
+who speak these languages are very welcome.
+
+The texts are in [lib/l10n](lib/l10n), one ARB file per language, with English
+in `app_en.arb` as the template. Its `@` entries say where a text is shown. To
+improve a translation, edit `app_<language>.arb`. To add a language:
+
+1. Copy `app_en.arb` to `app_<language>.arb`, set `@@locale`, leave out the
+   `@` entries and translate every text. Keep the `{placeholders}` as they
+   are, and keep technical terms in English where that is what people say in
+   the language (LUT, codec names, Hz and dB, and the like).
+2. Add the language, named in itself, to `appLanguages` in
+   [lib/src/ui/l10n.dart](lib/src/ui/l10n.dart).
+3. Run `flutter gen-l10n` and `flutter test test/l10n_test.dart test/ui`,
+   which check that every file has every text and that the window lays out
+   in every language.
+
+The texts of the store listings are in the desktop entry and the metainfo in
+[linux/packaging](linux/packaging), and in
+[docs/store/listings.md](docs/store/listings.md) for the Microsoft Store.
+
 ## Tests
 
 ```sh

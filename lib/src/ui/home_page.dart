@@ -5,6 +5,7 @@ import 'package:open_video_enhancer/src/app_preferences.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_tools.dart';
 import 'package:open_video_enhancer/src/file_dialogs.dart';
 import 'package:open_video_enhancer/src/ui/about.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 import 'package:open_video_enhancer/src/ui/preview_pane.dart';
 import 'package:open_video_enhancer/src/ui/queue_view.dart';
 import 'package:open_video_enhancer/src/ui/settings_panel.dart';
@@ -24,6 +25,8 @@ class HomePage extends StatefulWidget {
     required this.dialogs,
     required this.preferences,
     this.updateChecker,
+    this.language,
+    this.onLanguageChanged,
     this.version = _packageVersion,
     super.key,
   });
@@ -32,6 +35,12 @@ class HomePage extends StatefulWidget {
   final FileDialogs dialogs;
   final AppPreferences preferences;
   final UpdateChecker? updateChecker;
+
+  /// The language picked for the window, null when it follows the system.
+  final String? language;
+
+  /// Picks the language of the window, null to follow the system.
+  final ValueChanged<String?>? onLanguageChanged;
 
   /// The version of the application that the about dialog shows.
   final Future<String> Function() version;
@@ -61,7 +70,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _open() async {
-    final path = await dialogs.pickMovie();
+    final path = await dialogs.pickMovie(label: context.l10n.fileTypeMovies);
     if (path != null) {
       await _openVideo(path);
     }
@@ -82,7 +91,8 @@ class _HomePageState extends State<HomePage> {
     final extension = controller.settings.codec.fileExtension;
     final path = await dialogs.pickSaveLocation(
       suggestedName:
-          '${p.basenameWithoutExtension(source)} enhanced.$extension',
+          '${context.l10n.exportFileName(p.basenameWithoutExtension(source))}'
+          '.$extension',
       directory: p.dirname(source),
     );
     if (path != null) {
@@ -114,7 +124,7 @@ class _HomePageState extends State<HomePage> {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        final error = controller.errorMessage;
+        final error = controller.error;
         final queue = controller.queue;
         final hasQueue = queue.items.isNotEmpty;
         final showsQueue = _showsQueue && hasQueue;
@@ -136,6 +146,9 @@ class _HomePageState extends State<HomePage> {
                   onOpen: _open,
                   onExport: _export,
                   onAbout: () => _about(context),
+                  language: widget.language,
+                  onLanguageChanged: (language) =>
+                      widget.onLanguageChanged?.call(language),
                 ),
                 if (widget.updateChecker case final checker?)
                   UpdateBar(
@@ -153,9 +166,9 @@ class _HomePageState extends State<HomePage> {
                           onDestinationSelected: (index) =>
                               setState(() => _showsQueue = index == 1),
                           destinations: [
-                            const NavigationRailDestination(
-                              icon: Icon(Icons.tune),
-                              label: Text('Enhance'),
+                            NavigationRailDestination(
+                              icon: const Icon(Icons.tune),
+                              label: Text(context.l10n.navEnhance),
                             ),
                             NavigationRailDestination(
                               icon: Badge(
@@ -168,7 +181,7 @@ class _HomePageState extends State<HomePage> {
                                 label: Text('$pending'),
                                 child: const Icon(Icons.queue),
                               ),
-                              label: const Text('Queue'),
+                              label: Text(context.l10n.navQueue),
                             ),
                           ],
                         ),
@@ -183,7 +196,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 if (error != null)
-                  ErrorBar(message: error, onDismiss: controller.dismissError),
+                  ErrorBar(
+                    message: describeError(context.l10n, error),
+                    onDismiss: controller.dismissError,
+                  ),
                 if (!showsQueue)
                   ExportBar(
                     export: controller.export,
@@ -210,7 +226,10 @@ class _HomePageState extends State<HomePage> {
           )
         : controller.sourcePath == null
         ? WelcomeView(onOpen: _open)
-        : _Workspace(controller: controller, onPickLut: dialogs.pickLut);
+        : _Workspace(
+            controller: controller,
+            onPickLut: () => dialogs.pickLut(label: context.l10n.fileTypeLuts),
+          );
   }
 }
 

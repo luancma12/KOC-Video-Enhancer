@@ -153,7 +153,7 @@ class AppController extends ChangeNotifier {
 
   /// The sound of the open movie once it is measured.
   Future<SoundAnalysis?> _measuredSound = Future.value();
-  String? _errorMessage;
+  AppError? _error;
 
   var _settings = const EnhanceSettings();
   Medium? _medium;
@@ -179,8 +179,11 @@ class AppController extends ChangeNotifier {
   late final queue = ExportQueue(
     runner: () => _runner,
     onFailed: (export, error) {
-      _errorMessage =
-          'The export of ${p.basename(export.outputPath)} failed.\n$error';
+      _error = AppError(
+        AppErrorKind.exportFailed,
+        file: p.basename(export.outputPath),
+        detail: '$error',
+      );
     },
   );
 
@@ -217,7 +220,11 @@ class AppController extends ChangeNotifier {
   /// be previewed meanwhile, and clips and exports wait for the measurement.
   bool get isMeasuringSound => _isMeasuringSound;
 
-  String? get errorMessage => _errorMessage;
+  /// The problem to show until it is dismissed.
+  AppError? get error => _error;
+
+  /// [error] in English.
+  String? get errorMessage => _error?.message;
 
   EnhanceSettings get settings => _settings;
 
@@ -380,7 +387,7 @@ class AppController extends ChangeNotifier {
     _measuredSound = Future.value();
     _frame = null;
     _range = const TimeRange();
-    _errorMessage = null;
+    _error = null;
     _isAnalyzing = true;
     notifyListeners();
     try {
@@ -415,7 +422,11 @@ class AppController extends ChangeNotifier {
       _sourcePath = null;
       _isAnalyzing = false;
       _isMeasuringSound = false;
-      _errorMessage = 'Could not open ${p.basename(path)}.\n$error';
+      _error = AppError(
+        AppErrorKind.open,
+        file: p.basename(path),
+        detail: '$error',
+      );
       notifyListeners();
     }
   }
@@ -453,9 +464,11 @@ class AppController extends ChangeNotifier {
         CubeLut.read(path);
       });
     } on Exception catch (error) {
-      _errorMessage =
-          'Could not use ${p.basename(path)} as a filter.\n'
-          '${error is FormatException ? error.message : error}';
+      _error = AppError(
+        AppErrorKind.lut,
+        file: p.basename(path),
+        detail: error is FormatException ? error.message : '$error',
+      );
       notifyListeners();
       return;
     }
@@ -579,7 +592,7 @@ class AppController extends ChangeNotifier {
       notifyListeners();
       _schedulePreview(immediately: true);
     } on Exception catch (error) {
-      _errorMessage = 'Could not measure the selected part.\n$error';
+      _error = AppError(AppErrorKind.measure, detail: '$error');
       notifyListeners();
     }
   }
@@ -658,7 +671,7 @@ class AppController extends ChangeNotifier {
     } on Exception catch (error) {
       _deleteDirectory(framesDirectory);
       if (generation == _clipGeneration) {
-        _errorMessage = 'Could not render the preview clip.\n$error';
+        _error = AppError(AppErrorKind.previewClip, detail: '$error');
       }
     }
     if (generation == _clipGeneration) {
@@ -732,19 +745,19 @@ class AppController extends ChangeNotifier {
       return;
     }
     if (p.equals(outputPath, current.analysis.info.path)) {
-      _errorMessage =
-          'Choose another name. The original movie is never overwritten.';
+      _error = const AppError(AppErrorKind.overwriteOriginal);
       notifyListeners();
       return;
     }
     if (queue.writesTo(outputPath)) {
-      _errorMessage =
-          'Another export in the queue already writes to '
-          '${p.basename(outputPath)}. Choose another name.';
+      _error = AppError(
+        AppErrorKind.queueCollision,
+        file: p.basename(outputPath),
+      );
       notifyListeners();
       return;
     }
-    _errorMessage = null;
+    _error = null;
     final sound = _measuredSound;
     final export = queue.add(
       sourcePath: source,
@@ -784,7 +797,7 @@ class AppController extends ChangeNotifier {
   void dismissExport() => queue.dismissLastFinished();
 
   void dismissError() {
-    _errorMessage = null;
+    _error = null;
     notifyListeners();
   }
 
@@ -865,7 +878,7 @@ class AppController extends ChangeNotifier {
       return;
     } on Exception catch (error) {
       if (generation == _frameGeneration) {
-        _errorMessage = 'Could not render the preview.\n$error';
+        _error = AppError(AppErrorKind.preview, detail: '$error');
       }
     }
     if (generation == _frameGeneration) {
@@ -963,5 +976,46 @@ class AppController extends ChangeNotifier {
     if (file.existsSync()) {
       file.deleteSync();
     }
+  }
+}
+
+/// What went wrong, as the window shows it.
+enum AppErrorKind {
+  exportFailed,
+  open,
+  lut,
+  measure,
+  previewClip,
+  preview,
+  overwriteOriginal,
+  queueCollision,
+}
+
+/// A problem to show to the user: what went wrong, the name of the [file] it
+/// went wrong with, and the [detail] that the tools gave, which stays in
+/// English.
+class AppError {
+  const AppError(this.kind, {this.file = '', this.detail});
+
+  final AppErrorKind kind;
+  final String file;
+  final String? detail;
+
+  /// The problem in English.
+  String get message {
+    final summary = switch (kind) {
+      AppErrorKind.exportFailed => 'The export of $file failed.',
+      AppErrorKind.open => 'Could not open $file.',
+      AppErrorKind.lut => 'Could not use $file as a filter.',
+      AppErrorKind.measure => 'Could not measure the selected part.',
+      AppErrorKind.previewClip => 'Could not render the preview clip.',
+      AppErrorKind.preview => 'Could not render the preview.',
+      AppErrorKind.overwriteOriginal =>
+        'Choose another name. The original movie is never overwritten.',
+      AppErrorKind.queueCollision =>
+        'Another export in the queue already writes to $file. Choose '
+            'another name.',
+    };
+    return [summary, ?detail].join('\n');
   }
 }

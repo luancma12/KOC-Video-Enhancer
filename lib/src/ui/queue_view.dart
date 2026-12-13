@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:open_video_enhancer/src/export_queue.dart';
-import 'package:open_video_enhancer/src/file_dialogs.dart';
 import 'package:open_video_enhancer/src/ui/format.dart';
 import 'package:path/path.dart' as p;
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// The exports in the queue, which run one after the other from the top.
 class QueueView extends StatelessWidget {
@@ -14,6 +14,7 @@ class QueueView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final items = queue.items;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -26,10 +27,9 @@ class QueueView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Export queue', style: theme.textTheme.titleLarge),
+                    Text(l10n.exportQueue, style: theme.textTheme.titleLarge),
                     Text(
-                      'Exports run one at a time from the top. Drag them to '
-                      'change the order.',
+                      l10n.exportQueueHelp,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -40,7 +40,7 @@ class QueueView extends StatelessWidget {
               TextButton.icon(
                 onPressed: queue.hasFinished ? queue.clearFinished : null,
                 icon: const Icon(Icons.clear_all),
-                label: const Text('Clear finished'),
+                label: Text(l10n.clearFinished),
               ),
             ],
           ),
@@ -82,6 +82,7 @@ class _QueueEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final colors = theme.colorScheme;
     final status = export.status;
     final progress = export.progress;
@@ -120,8 +121,10 @@ class _QueueEntry extends StatelessWidget {
                     style: theme.textTheme.titleSmall,
                   ),
                   Text(
-                    'From ${p.basename(export.sourcePath)} into '
-                    '${p.dirname(export.outputPath)}',
+                    l10n.queueFromInto(
+                      p.basename(export.sourcePath),
+                      p.dirname(export.outputPath),
+                    ),
                     overflow: TextOverflow.ellipsis,
                     style: muted,
                   ),
@@ -133,7 +136,7 @@ class _QueueEntry extends StatelessWidget {
                       borderRadius: BorderRadius.circular(3),
                     ),
                   ],
-                  Text(_describe(), style: muted),
+                  Text(_describe(l10n), style: muted),
                   if (export.error case final error?)
                     Text(
                       error.split('\n').first,
@@ -147,13 +150,13 @@ class _QueueEntry extends StatelessWidget {
             ),
             if (status == ExportStatus.running && queue.canPause)
               IconButton(
-                tooltip: 'Pause',
+                tooltip: l10n.pause,
                 onPressed: queue.pause,
                 icon: const Icon(Icons.pause),
               ),
             if (status == ExportStatus.paused)
               IconButton(
-                tooltip: 'Resume',
+                tooltip: l10n.resume,
                 onPressed: queue.resume,
                 icon: const Icon(Icons.play_arrow),
               ),
@@ -161,10 +164,10 @@ class _QueueEntry extends StatelessWidget {
               TextButton.icon(
                 onPressed: () => onReveal(export.outputPath),
                 icon: const Icon(Icons.folder_open),
-                label: Text(FileDialogs.revealLabel),
+                label: Text(revealLabel(l10n)),
               ),
             IconButton(
-              tooltip: status.isActive ? 'Cancel and remove' : 'Remove',
+              tooltip: status.isActive ? l10n.cancelAndRemove : l10n.remove,
               onPressed: () => queue.remove(export),
               icon: const Icon(Icons.close),
             ),
@@ -174,25 +177,29 @@ class _QueueEntry extends StatelessWidget {
     );
   }
 
-  String _describe() {
+  String _describe(AppLocalizations l10n) {
     final progress = export.progress;
-    final percent = '${(progress.fraction * 100).toStringAsFixed(1)} %';
+    final percent = formatPercent(l10n, progress.fraction);
     final remaining = switch (export.remaining) {
-      final remaining? => '${formatDuration(remaining)} left',
+      final remaining? => l10n.timeLeft(formatDuration(remaining)),
       null => null,
     };
+    final step = progressLabel(l10n, progress.label);
     return switch (export.status) {
       ExportStatus.waiting => () {
         final place = queue.waiting.toList().indexOf(export) + 1;
         return place == 1 && queue.current == null
-            ? 'Starting'
-            : 'Waiting, number $place in line, '
-                  '${formatDuration(progress.total)} of movie';
+            ? l10n.queueStarting
+            : l10n.queueWaiting(place, formatDuration(progress.total));
       }(),
-      ExportStatus.running => [?progress.label, percent, ?remaining].join(', '),
-      ExportStatus.paused => ['Paused', percent, ?remaining].join(', '),
-      ExportStatus.done => 'Done',
-      ExportStatus.failed => 'Failed',
+      ExportStatus.running => [?step, percent, ?remaining].join(', '),
+      ExportStatus.paused => [
+        l10n.statusPaused,
+        percent,
+        ?remaining,
+      ].join(', '),
+      ExportStatus.done => l10n.statusDone,
+      ExportStatus.failed => l10n.statusFailed,
     };
   }
 }

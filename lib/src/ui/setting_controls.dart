@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// A titled, collapsible group of settings.
 class SettingsSection extends StatelessWidget {
@@ -80,7 +81,7 @@ class AmountSetting extends StatelessWidget {
           SizedBox(
             width: 44,
             child: Text(
-              '$sign${value.toStringAsFixed(fractionDigits)}$unit',
+              '$sign${formatFixed(context.l10n, value, fractionDigits)}$unit',
               textAlign: TextAlign.end,
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -169,7 +170,7 @@ class ChoiceSetting<T> extends StatelessWidget {
       label: label,
       help: help,
       child: Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: DropdownButton<T>(
           value: value,
           isDense: true,

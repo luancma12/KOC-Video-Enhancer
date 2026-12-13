@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// The pages the about dialog links to.
 abstract final class AboutLinks {
@@ -15,28 +16,28 @@ void showAbout(
   required String version,
   required void Function(Uri page) onOpenPage,
 }) {
+  final l10n = context.l10n;
   showAboutDialog(
     context: context,
     applicationName: 'Open Video Enhancer',
     applicationVersion: version,
     applicationLegalese:
         'Copyright (c) 2026 Lukas Klingsbo\n'
-        'Free and open source under the MIT license. The bundled tools keep '
-        'their own licenses, listed under "View licenses".',
+        '${l10n.aboutLegalese(MaterialLocalizations.of(context).viewLicensesButtonLabel)}',
     children: [
       const SizedBox(height: 16),
-      const Text('Made by Lukas Klingsbo (spydon)'),
+      Text(l10n.aboutMadeBy('Lukas Klingsbo (spydon)')),
       const SizedBox(height: 8),
       Wrap(
         spacing: 8,
         children: [
           TextButton(
             onPressed: () => onOpenPage(AboutLinks.website),
-            child: const Text('Website'),
+            child: Text(l10n.aboutWebsite),
           ),
           TextButton(
             onPressed: () => onOpenPage(AboutLinks.sourceCode),
-            child: const Text('Source code'),
+            child: Text(l10n.aboutSourceCode),
           ),
         ],
       ),

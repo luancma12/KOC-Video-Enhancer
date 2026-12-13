@@ -237,10 +237,10 @@ class FakeDialogs implements FileDialogs {
   final openedPages = <Uri>[];
 
   @override
-  Future<String?> pickMovie() async => movie;
+  Future<String?> pickMovie({required String label}) async => movie;
 
   @override
-  Future<String?> pickLut() async => lut;
+  Future<String?> pickLut({required String label}) async => lut;
 
   @override
   Future<String?> pickSaveLocation({

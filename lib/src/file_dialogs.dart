@@ -22,7 +22,6 @@ class FileDialogs {
   /// sensitive patterns, so the upper case spelling that cameras often write,
   /// such as MP4 and MTS, is listed as well.
   static final movies = XTypeGroup(
-    label: 'Movies',
     uniformTypeIdentifiers: const ['public.movie'],
     extensions: [
       for (final extension in _movieExtensions) ...[
@@ -33,20 +32,25 @@ class FileDialogs {
   );
 
   /// The 3D LUTs the dialog for the custom filter offers.
-  static const luts = XTypeGroup(
-    label: '3D LUTs',
-    extensions: ['cube', 'CUBE'],
+  static const luts = XTypeGroup(extensions: ['cube', 'CUBE']);
+
+  /// Asks for a 3D LUT, offered as [label] in the list of file types.
+  Future<String?> pickLut({required String label}) async {
+    final file = await openFile(acceptedTypeGroups: [_labeled(luts, label)]);
+    return file?.path;
+  }
+
+  /// Asks for a movie, offered as [label] in the list of file types.
+  Future<String?> pickMovie({required String label}) async {
+    final file = await openFile(acceptedTypeGroups: [_labeled(movies, label)]);
+    return file?.path;
+  }
+
+  static XTypeGroup _labeled(XTypeGroup group, String label) => XTypeGroup(
+    label: label,
+    extensions: group.extensions,
+    uniformTypeIdentifiers: group.uniformTypeIdentifiers,
   );
-
-  Future<String?> pickLut() async {
-    final file = await openFile(acceptedTypeGroups: [luts]);
-    return file?.path;
-  }
-
-  Future<String?> pickMovie() async {
-    final file = await openFile(acceptedTypeGroups: [movies]);
-    return file?.path;
-  }
 
   Future<String?> pickSaveLocation({
     required String suggestedName,
@@ -60,13 +64,6 @@ class FileDialogs {
   }
 
   Future<String?> pickDirectory() => getDirectoryPath();
-
-  /// The label of the action that calls [reveal].
-  static String get revealLabel => switch (Platform.operatingSystem) {
-    'macos' => 'Show in Finder',
-    'windows' => 'Show in Explorer',
-    _ => 'Show in folder',
-  };
 
   /// Shows [path] in the file manager.
   Future<void> reveal(String path) => switch (Platform.operatingSystem) {

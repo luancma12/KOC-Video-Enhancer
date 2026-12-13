@@ -6,7 +6,7 @@ import 'package:open_video_enhancer/src/engine/enhance_settings.dart';
 import 'package:open_video_enhancer/src/engine/ffmpeg_command_builder.dart';
 import 'package:open_video_enhancer/src/engine/looks.dart';
 import 'package:open_video_enhancer/src/engine/sound_cleanup.dart';
-import 'package:open_video_enhancer/src/ui/format.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 import 'package:open_video_enhancer/src/ui/setting_controls.dart';
 import 'package:path/path.dart' as p;
 
@@ -26,6 +26,7 @@ class SettingsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final settings = controller.settings;
     final analysis = controller.analysis;
     final update = controller.updateSettings;
@@ -36,129 +37,104 @@ class SettingsPanel extends StatelessWidget {
       children: [
         PresetSelector(controller: controller),
         SettingsSection(
-          title: 'Cleanup',
+          title: l10n.sectionCleanup,
           icon: Icons.auto_fix_high,
           children: [
             AmountSetting(
-              label: 'Noise',
-              help: 'Removes noise that changes from frame to frame.',
+              label: l10n.noiseLabel,
+              help: l10n.noiseHelp,
               value: settings.denoise.toDouble(),
               onChanged: (v) => update(settings.copyWith(denoise: v.round())),
             ),
             ChoiceSetting(
-              label: 'Noise method',
-              help:
-                  'Fast smooths every frame toward the one before. Balanced '
-                  'only averages pixels that stay still. Best adds a slower '
-                  'pass that finds similar spots inside each frame. Motion '
-                  'compensated follows the movement from frame to frame, so '
-                  'it removes much more grain without smearing.',
+              label: l10n.noiseMethodLabel,
+              help: l10n.noiseMethodHelp,
               value: settings.denoiseQuality,
               values: DenoiseQuality.values,
-              labelOf: (quality) => quality.label,
+              labelOf: (quality) => quality.localized(l10n),
               isAvailable: (quality) =>
                   quality != .motion ||
                   (controller.motionCompensation ?? false),
               onChanged: (v) => update(settings.copyWith(denoiseQuality: v)),
             ),
             if (controller.hasTools && controller.motionCompensation == false)
-              const SettingNote(
-                'Motion compensated noise removal needs the VapourSynth that '
-                'comes with the app, which on macOS needs macOS 15 or newer. '
-                'Best is used in its place.',
-              ),
+              SettingNote(l10n.motionUnavailableNote),
             AmountSetting(
-              label: 'Color noise',
-              help:
-                  'Smooths colored speckles and smear without touching '
-                  'brightness detail.',
+              label: l10n.colorNoiseLabel,
+              help: l10n.colorNoiseHelp,
               value: settings.chromaDenoise.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(chromaDenoise: v.round())),
             ),
             AmountSetting(
-              label: 'Compression blocks',
-              help: 'Softens the block edges left by a low bitrate transfer.',
+              label: l10n.compressionBlocksLabel,
+              help: l10n.compressionBlocksHelp,
               value: settings.deblock.toDouble(),
               onChanged: (v) => update(settings.copyWith(deblock: v.round())),
             ),
             AmountSetting(
-              label: 'Dust and scratches',
-              help:
-                  'Repairs specks that appear on a single frame only. Can '
-                  'also remove small details that move quickly.',
+              label: l10n.dustLabel,
+              help: l10n.dustHelp,
               value: settings.dustRemoval.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(dustRemoval: v.round())),
             ),
             ToggleSetting(
-              label: 'Flicker',
-              help: 'Evens out brightness that pumps from frame to frame.',
-              detail: 'Even out brightness',
+              label: l10n.flickerLabel,
+              help: l10n.flickerHelp,
+              detail: l10n.flickerDetail,
               value: settings.deflicker,
               onChanged: (v) => update(settings.copyWith(deflicker: v)),
             ),
           ],
         ),
         SettingsSection(
-          title: 'Stabilize',
+          title: l10n.sectionStabilize,
           icon: Icons.videocam_outlined,
           children: [
             AmountSetting(
-              label: 'Steadiness',
-              help:
-                  'Smooths out a shaky camera, which also helps noise removal.',
+              label: l10n.steadinessLabel,
+              help: l10n.steadinessHelp,
               value: settings.stabilize.toDouble(),
               onChanged: (v) => update(settings.copyWith(stabilize: v.round())),
             ),
             ChoiceSetting(
-              label: 'Moving edges',
-              help:
-                  'Zoom in hides the edges that the steadied picture moves '
-                  'away from. Fill in repeats the picture there and leave '
-                  'black shows them.',
+              label: l10n.movingEdgesLabel,
+              help: l10n.movingEdgesHelp,
               value: settings.stabilizeEdges,
               values: StabilizeEdges.values,
-              labelOf: (edges) => edges.label,
+              labelOf: (edges) => edges.localized(l10n),
               enabled: settings.stabilize > 0,
               onChanged: (v) => update(settings.copyWith(stabilizeEdges: v)),
             ),
             if (controller.hasTools &&
                 controller.stabilizer == Stabilizer.deshake)
-              const SettingNote(
-                'Simpler stabilization is in use. Use an ffmpeg with '
-                'libvidstab, such as ffmpeg-full from Homebrew, for the '
-                'steadier two pass method.',
-              ),
+              SettingNote(l10n.deshakeNote),
           ],
         ),
         SettingsSection(
-          title: 'Character',
+          title: l10n.sectionCharacter,
           icon: Icons.movie_filter_outlined,
           children: [
             AmountSetting(
-              label: 'Keep texture',
-              help:
-                  'Mixes part of the original grain and noise back in so '
-                  'that the picture does not turn waxy.',
+              label: l10n.keepTextureLabel,
+              help: l10n.keepTextureHelp,
               value: settings.keepTexture.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(keepTexture: v.round())),
             ),
             AmountSetting(
-              label: 'Add grain',
-              help: 'Lays fine film-like grain over the finished picture.',
+              label: l10n.addGrainLabel,
+              help: l10n.addGrainHelp,
               value: settings.grain.toDouble(),
               onChanged: (v) => update(settings.copyWith(grain: v.round())),
             ),
             ToggleSetting(
-              label: 'Original cadence',
-              help:
-                  'Drops repeated frames so that motion runs at the frame '
-                  'rate the movie was recorded with.',
+              label: l10n.cadenceLabel,
+              help: l10n.cadenceHelp,
               detail: cycle == null
-                  ? 'No repeated frames found'
-                  : 'One in $cycle frames is a repeat',
+                  ? l10n.cadenceNone
+                  : l10n.cadenceFound(cycle),
               value: settings.removeDuplicateFrames,
               onChanged: (v) =>
                   update(settings.copyWith(removeDuplicateFrames: v)),
@@ -166,26 +142,20 @@ class SettingsPanel extends StatelessWidget {
           ],
         ),
         SettingsSection(
-          title: 'Detail',
+          title: l10n.sectionDetail,
           icon: Icons.center_focus_strong_outlined,
           children: [
             ChoiceSetting(
-              label: 'Height',
-              help:
-                  'The height of the exported movie. The width follows '
-                  'from the shape of the picture.',
+              label: l10n.heightLabel,
+              help: l10n.heightHelp,
               value: settings.outputHeight,
               values: OutputHeight.values,
-              labelOf: (height) => height.label,
+              labelOf: (height) => height.localized(l10n),
               onChanged: (v) => update(settings.copyWith(outputHeight: v)),
             ),
             AmountSetting(
-              label: 'Learned upscaling',
-              help:
-                  'A neural network redraws fine detail such as eyes, hair '
-                  'and edges while the picture is enlarged, mixed with the '
-                  'ordinary enlargement by this amount. It is slow, about four '
-                  'times as long as the movie plays or longer. Best around 50.',
+              label: l10n.learnedUpscalingLabel,
+              help: l10n.learnedUpscalingHelp,
               value: settings.learnedUpscale.toDouble(),
               enabled: controller.learnedUpscaling ?? false,
               onChanged: (v) =>
@@ -193,76 +163,74 @@ class SettingsPanel extends StatelessWidget {
             ),
             LearnedUpscaleNotes(controller: controller),
             AmountSetting(
-              label: 'Clarity',
-              help: 'Raises contrast between neighboring areas.',
+              label: l10n.clarityLabel,
+              help: l10n.clarityHelp,
               value: settings.clarity.toDouble(),
               onChanged: (v) => update(settings.copyWith(clarity: v.round())),
             ),
             AmountSetting(
-              label: 'Sharpen',
-              help: 'Sharpens fine edges after scaling.',
+              label: l10n.sharpenLabel,
+              help: l10n.sharpenHelp,
               value: settings.sharpen.toDouble(),
               onChanged: (v) => update(settings.copyWith(sharpen: v.round())),
             ),
           ],
         ),
         SettingsSection(
-          title: 'Color',
+          title: l10n.sectionColor,
           icon: Icons.palette_outlined,
           initiallyExpanded: false,
           children: [
             AmountSetting(
-              label: 'Restore colors',
-              help:
-                  'Measures every shot and removes its color cast and '
-                  'restores its range of tones, for faded or tinted film.',
+              label: l10n.restoreColorsLabel,
+              help: l10n.restoreColorsHelp,
               value: settings.restoreColors.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(restoreColors: v.round())),
             ),
             AmountSetting(
-              label: 'White balance',
-              help: 'Pulls a color cast toward neutral, scene by scene.',
+              label: l10n.whiteBalanceLabel,
+              help: l10n.whiteBalanceHelp,
               value: settings.autoWhiteBalance.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(autoWhiteBalance: v.round())),
             ),
             AmountSetting(
-              label: 'Levels',
-              help: 'Stretches faded blacks and whites back out.',
+              label: l10n.levelsLabel,
+              help: l10n.levelsHelp,
               value: settings.autoLevels.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(autoLevels: v.round())),
             ),
             AmountSetting(
-              label: 'Warmth',
+              label: l10n.warmthLabel,
               min: -100,
               value: settings.warmth.toDouble(),
               onChanged: (v) => update(settings.copyWith(warmth: v.round())),
             ),
             AmountSetting(
-              label: 'Brightness',
+              label: l10n.brightnessLabel,
               min: -100,
               value: settings.brightness.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(brightness: v.round())),
             ),
             AmountSetting(
-              label: 'Contrast',
+              label: l10n.contrastLabel,
               min: -100,
               value: settings.contrast.toDouble(),
               onChanged: (v) => update(settings.copyWith(contrast: v.round())),
             ),
             AmountSetting(
-              label: 'Saturation',
+              label: l10n.saturationLabel,
               min: -100,
               value: settings.saturation.toDouble(),
               onChanged: (v) =>
                   update(settings.copyWith(saturation: v.round())),
             ),
             AmountSetting(
-              label: 'Midtones',
-              help: 'Lifts or lowers the middle of the brightness range.',
+              label: l10n.midtonesLabel,
+              help: l10n.midtonesHelp,
               min: -100,
               value: settings.midtones.toDouble(),
               onChanged: (v) => update(settings.copyWith(midtones: v.round())),
@@ -270,21 +238,21 @@ class SettingsPanel extends StatelessWidget {
           ],
         ),
         SettingsSection(
-          title: 'Frame',
+          title: l10n.sectionFrame,
           icon: Icons.crop,
           initiallyExpanded: false,
           children: [
             ToggleSetting(
-              label: 'Black borders',
-              help: 'Crops to the area that holds the picture.',
+              label: l10n.blackBordersLabel,
+              help: l10n.blackBordersHelp,
               detail: crop == null
-                  ? 'No borders found'
-                  : 'Picture is ${crop.width} x ${crop.height}',
+                  ? l10n.blackBordersNone
+                  : l10n.blackBordersFound(crop.width, crop.height),
               value: settings.autoCrop,
               onChanged: (v) => update(settings.copyWith(autoCrop: v)),
             ),
             AmountSetting(
-              label: 'Trim top',
+              label: l10n.trimTopLabel,
               max: 15,
               divisions: 30,
               fractionDigits: 1,
@@ -293,10 +261,8 @@ class SettingsPanel extends StatelessWidget {
               onChanged: (v) => update(settings.copyWith(trimTop: v)),
             ),
             AmountSetting(
-              label: 'Trim bottom',
-              help:
-                  'Hides the flickering line at the bottom of a tape or '
-                  'the edge of the next film frame.',
+              label: l10n.trimBottomLabel,
+              help: l10n.trimBottomHelp,
               max: 15,
               divisions: 30,
               fractionDigits: 1,
@@ -305,7 +271,7 @@ class SettingsPanel extends StatelessWidget {
               onChanged: (v) => update(settings.copyWith(trimBottom: v)),
             ),
             AmountSetting(
-              label: 'Trim left',
+              label: l10n.trimLeftLabel,
               max: 15,
               divisions: 30,
               fractionDigits: 1,
@@ -314,7 +280,7 @@ class SettingsPanel extends StatelessWidget {
               onChanged: (v) => update(settings.copyWith(trimLeft: v)),
             ),
             AmountSetting(
-              label: 'Trim right',
+              label: l10n.trimRightLabel,
               max: 15,
               divisions: 30,
               fractionDigits: 1,
@@ -323,45 +289,43 @@ class SettingsPanel extends StatelessWidget {
               onChanged: (v) => update(settings.copyWith(trimRight: v)),
             ),
             ChoiceSetting(
-              label: 'Deinterlace',
-              help:
-                  'Turns the two fields of interlaced video into whole '
-                  'frames, which keeps the fluid motion of video.',
+              label: l10n.deinterlaceLabel,
+              help: l10n.deinterlaceHelp,
               value: settings.deinterlace,
               values: DeinterlaceMode.values,
               labelOf: (mode) => mode == DeinterlaceMode.auto
                   ? analysis?.interlaced ?? false
-                        ? 'Automatic (on)'
-                        : 'Automatic (off)'
-                  : mode.label,
+                        ? l10n.deinterlaceAutomaticOn
+                        : l10n.deinterlaceAutomaticOff
+                  : mode.localized(l10n),
               onChanged: (v) => update(settings.copyWith(deinterlace: v)),
             ),
           ],
         ),
         SoundSection(controller: controller),
         SettingsSection(
-          title: 'Export format',
+          title: l10n.sectionExportFormat,
           icon: Icons.save_alt,
           initiallyExpanded: false,
           children: [
             ChoiceSetting(
-              label: 'Format',
+              label: l10n.formatLabel,
               value: settings.codec,
               values: VideoCodec.values,
-              labelOf: (codec) => codec.label,
+              labelOf: (codec) => codec.localized(l10n),
               onChanged: (v) => update(settings.copyWith(codec: v)),
             ),
             AmountSetting(
-              label: 'Quality',
-              help: 'Higher quality keeps more grain and makes larger files.',
+              label: l10n.qualityLabel,
+              help: l10n.qualityHelp,
               value: settings.quality.toDouble(),
               onChanged: (v) => update(settings.copyWith(quality: v.round())),
             ),
             ChoiceSetting(
-              label: 'Encoding',
+              label: l10n.encodingLabel,
               value: settings.speed,
               values: EncodeSpeed.values,
-              labelOf: (speed) => speed.label,
+              labelOf: (speed) => speed.localized(l10n),
               onChanged: (v) => update(settings.copyWith(speed: v)),
             ),
           ],
@@ -404,17 +368,18 @@ class LookSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final settings = controller.settings;
     final look = settings.look;
     final file = settings.customLut;
     return SettingsSection(
-      title: 'Filter',
+      title: l10n.filterLabel,
       icon: Icons.photo_filter_outlined,
       children: [
         LookSetting(value: look, onChanged: _select),
         AmountSetting(
-          label: 'Strength',
-          help: 'How strongly the filter is applied.',
+          label: l10n.filterStrengthLabel,
+          help: l10n.filterStrengthHelp,
           unit: ' %',
           value: settings.lookStrength.toDouble(),
           enabled: look != Look.none,
@@ -427,12 +392,14 @@ class LookSection extends StatelessWidget {
             children: [
               Expanded(
                 child: SettingNote(
-                  file.isEmpty ? 'No file chosen.' : p.basename(file),
+                  file.isEmpty ? l10n.lutNoFile : p.basename(file),
                 ),
               ),
               TextButton(
                 onPressed: _pickLut,
-                child: Text(file.isEmpty ? 'Choose file' : 'Change file'),
+                child: Text(
+                  file.isEmpty ? l10n.lutChooseFile : l10n.lutChangeFile,
+                ),
               ),
             ],
           ),
@@ -450,6 +417,7 @@ class LookSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final heading = theme.textTheme.labelMedium?.copyWith(
       color: theme.colorScheme.primary,
@@ -457,16 +425,25 @@ class LookSetting extends StatelessWidget {
     final entries = <(Object, Widget, Widget)>[
       for (final group in [null, ...LookGroup.values]) ...[
         if (group != null)
-          (group, Text(group.label, style: heading), const SizedBox.shrink()),
+          (
+            group,
+            Text(group.localized(l10n), style: heading),
+            const SizedBox.shrink(),
+          ),
         for (final look in Look.values)
           if (look.group == group)
             (
               look,
               Padding(
-                padding: EdgeInsets.only(left: group == null ? 0 : 12),
-                child: Text(look.label, overflow: TextOverflow.ellipsis),
+                padding: EdgeInsetsDirectional.only(
+                  start: group == null ? 0 : 12,
+                ),
+                child: Text(
+                  look.localized(l10n),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              Text(look.label, overflow: TextOverflow.ellipsis),
+              Text(look.localized(l10n), overflow: TextOverflow.ellipsis),
             ),
       ],
     ];
@@ -477,11 +454,9 @@ class LookSetting extends StatelessWidget {
           SizedBox(
             width: 128,
             child: Tooltip(
-              message:
-                  'Gives the finished picture a look. It is applied after '
-                  'every other setting and shows in the preview.',
+              message: l10n.filterHelp,
               waitDuration: const Duration(milliseconds: 400),
-              child: Text('Filter', style: theme.textTheme.bodyMedium),
+              child: Text(l10n.filterLabel, style: theme.textTheme.bodyMedium),
             ),
           ),
           Expanded(
@@ -494,7 +469,10 @@ class LookSetting extends StatelessWidget {
               style: theme.textTheme.bodyMedium,
               selectedItemBuilder: (context) => [
                 for (final (_, _, selected) in entries)
-                  Align(alignment: Alignment.centerRight, child: selected),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: selected,
+                  ),
               ],
               items: [
                 for (final (choice, child, _) in entries)
@@ -525,25 +503,26 @@ class LearnedUpscaleNotes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final builder = controller.builder;
     final amount = controller.settings.learnedUpscale;
     final available = controller.learnedUpscaling ?? false;
     final notes = [
       if (controller.hasTools && controller.learnedUpscaling == false)
         controller.hasUpscaler
-            ? 'Learned upscaling could not run on the graphics processor of '
-                  'this computer, so the ordinary enlargement is used.'
-            : 'Learned upscaling needs the Real-ESRGAN that comes with the '
-                  'app, so the ordinary enlargement is used.',
+            ? l10n.upscalingNoGpuNote
+            : l10n.upscalingMissingNote,
       if (available && amount > 0 && builder != null)
         if (!builder.enlarges)
-          'The chosen height does not enlarge the picture, so learned '
-              'upscaling does nothing. Choose a larger height.'
+          l10n.upscalingNoEnlargementNote
         else
-          'Takes about ${describeDuration(builder.learnedUpscaleEstimate)} '
-              'for ${controller.range.isEmpty ? 'the whole movie' : 'the selected part'}, '
-              '${builder.outputFrames} frames at about '
-              '${_rate(builder.learnedUpscaleFramesPerSecond)} frames per second.',
+          (controller.range.isEmpty
+              ? l10n.upscalingEstimateWhole
+              : l10n.upscalingEstimatePart)(
+            describeDuration(l10n, builder.learnedUpscaleEstimate),
+            formatNumber(l10n, builder.outputFrames),
+            _rate(l10n, builder.learnedUpscaleFramesPerSecond),
+          ),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -552,8 +531,8 @@ class LearnedUpscaleNotes extends StatelessWidget {
   }
 }
 
-String _rate(double framesPerSecond) =>
-    framesPerSecond.toStringAsFixed(framesPerSecond < 10 ? 1 : 0);
+String _rate(AppLocalizations l10n, double framesPerSecond) =>
+    formatFixed(l10n, framesPerSecond, framesPerSecond < 10 ? 1 : 0);
 
 /// The settings that clean the sound, with what was measured in it.
 class SoundSection extends StatelessWidget {
@@ -563,6 +542,7 @@ class SoundSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final settings = controller.settings;
     final update = controller.updateSettings;
     final analysis = controller.analysis;
@@ -570,80 +550,69 @@ class SoundSection extends StatelessWidget {
     final hum = sound?.humFrequency;
     final whistle = controller.builder?.soundCleanup.whistleFrequency;
     return SettingsSection(
-      title: 'Sound',
+      title: l10n.sectionSound,
       icon: Icons.graphic_eq,
       initiallyExpanded: false,
       children: [
         if (analysis != null && !analysis.info.hasAudio)
-          const SettingNote(
-            'This movie has no sound, so there is nothing to clean.',
-          )
+          SettingNote(l10n.soundNone)
         else ...[
           ToggleSetting(
-            label: 'Rumble',
-            help: 'Removes deep rumble from wind, handling and motors.',
-            detail: 'Remove rumble',
+            label: l10n.rumbleLabel,
+            help: l10n.rumbleHelp,
+            detail: l10n.rumbleDetail,
             value: settings.removeRumble,
             onChanged: (v) => update(settings.copyWith(removeRumble: v)),
           ),
           ChoiceSetting(
-            label: 'Mains hum',
-            help:
-                'Removes the hum of the power grid and its overtones. '
-                'Automatic listens for 50 Hz or 60 Hz hum in the pauses.',
+            label: l10n.humLabel,
+            help: l10n.humHelp,
             value: settings.mainsHum,
             values: MainsHum.values,
-            labelOf: (choice) => choice.label,
+            labelOf: (choice) => choice.localized(l10n),
             onChanged: (v) => update(settings.copyWith(mainsHum: v)),
           ),
           AmountSetting(
-            label: 'Hiss',
-            help:
-                'Reduces the steady hiss of the tape, as heard in its '
-                'quietest stretch. High amounts can make voices sound thin.',
+            label: l10n.hissLabel,
+            help: l10n.hissHelp,
             value: settings.hissReduction.toDouble(),
             onChanged: (v) =>
                 update(settings.copyWith(hissReduction: v.round())),
           ),
           ToggleSetting(
-            label: 'Line whistle',
-            help:
-                'Removes the high whistle that the picture lines of a video '
-                'camera or television leak into the sound.',
+            label: l10n.whistleLabel,
+            help: l10n.whistleHelp,
             detail: whistle == null
-                ? 'Remove the whistle'
-                : 'Remove the $whistle Hz whistle',
+                ? l10n.whistleDetail
+                : l10n.whistleDetailFrequency('$whistle'),
             value: settings.removeLineWhistle,
             onChanged: (v) => update(settings.copyWith(removeLineWhistle: v)),
           ),
           ToggleSetting(
-            label: 'Pauses',
-            help: 'Lowers the noise that remains between words and sounds.',
-            detail: 'Quiet the pauses',
+            label: l10n.pausesLabel,
+            help: l10n.pausesHelp,
+            detail: l10n.pausesDetail,
             value: settings.quietPauses,
             onChanged: (v) => update(settings.copyWith(quietPauses: v)),
           ),
           ChoiceSetting(
-            label: 'Loudness',
-            help:
-                'Match brings the movie to a common volume with one fixed '
-                'gain and keeps the difference between quiet and loud parts. '
-                'Even out also lifts quiet parts and lowers loud ones.',
+            label: l10n.loudnessLabel,
+            help: l10n.loudnessHelp,
             value: settings.loudness,
             values: Loudness.values,
-            labelOf: (loudness) => loudness.label,
+            labelOf: (loudness) => loudness.localized(l10n),
             onChanged: (v) => update(settings.copyWith(loudness: v)),
           ),
           if (analysis != null)
             SettingNote(switch ((controller.isMeasuringSound, sound)) {
-              (true, _) => 'Measuring the noise and hum of the sound.',
+              (true, _) => l10n.soundMeasuring,
               (false, final sound?) =>
-                'Noise floor ${sound.noiseFloor.round()} dB, '
-                    '${hum == null ? 'no hum found' : '$hum Hz hum found'}.',
-              (false, null) =>
-                'The sound could not be measured, so hiss reduction '
-                    'assumes a noise floor of '
-                    '${SoundCleanup.assumedNoiseFloor.round()} dB.',
+                hum == null
+                    ? l10n.soundMeasuredNoHum(sound.noiseFloor.round())
+                    : l10n.soundMeasuredHum(sound.noiseFloor.round(), hum),
+              (false, null) => l10n.soundNotMeasured(
+                SoundCleanup.assumedNoiseFloor.round(),
+              ),
             }),
         ],
       ],
@@ -669,19 +638,20 @@ class PresetSelector extends StatelessWidget {
   }
 
   Future<void> _delete(BuildContext context, SavedPreset preset) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete preset'),
-        content: Text('Delete the preset "${preset.name}"?'),
+        title: Text(l10n.deletePreset),
+        content: Text(l10n.deletePresetQuestion(preset.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -693,6 +663,7 @@ class PresetSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final medium = controller.medium;
     final saved = controller.savedPreset;
@@ -704,7 +675,7 @@ class PresetSelector extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          Text('Presets', style: theme.textTheme.labelLarge),
+          Text(l10n.presets, style: theme.textTheme.labelLarge),
           Row(
             spacing: 4,
             children: [
@@ -718,7 +689,7 @@ class PresetSelector extends StatelessWidget {
                     child: DropdownButton<Object>(
                       value: saved ?? medium,
                       isExpanded: true,
-                      hint: const Text('Choose a preset'),
+                      hint: Text(l10n.choosePreset),
                       items: [
                         for (final medium in Medium.values)
                           DropdownMenuItem(
@@ -749,7 +720,7 @@ class PresetSelector extends StatelessWidget {
               ),
               if (saved != null)
                 IconButton(
-                  tooltip: 'Delete preset',
+                  tooltip: l10n.deletePreset,
                   onPressed: () => _delete(context, saved),
                   icon: const Icon(Icons.delete_outline),
                 ),
@@ -757,18 +728,21 @@ class PresetSelector extends StatelessWidget {
           ),
           if (suggestion != null && medium == suggestion.medium)
             Text(
-              'Suggested for this movie. ${suggestion.reason}',
+              l10n.presetSuggestedFor(suggestionReason(l10n, suggestion)),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           if (saved == null) ...[
-            Text('Enhancement', style: theme.textTheme.labelLarge),
+            Text(l10n.enhancement, style: theme.textTheme.labelLarge),
             SegmentedButton<Strength>(
               showSelectedIcon: false,
               segments: [
                 for (final strength in Strength.values)
-                  ButtonSegment(value: strength, label: Text(strength.label)),
+                  ButtonSegment(
+                    value: strength,
+                    label: Text(strength.localized(l10n)),
+                  ),
               ],
               selected: {controller.strength},
               onSelectionChanged: medium == null
@@ -784,8 +758,8 @@ class PresetSelector extends StatelessWidget {
               children: [
                 Text(
                   controller.isCustomized
-                      ? 'Adjusted by hand'
-                      : 'With a filter',
+                      ? l10n.adjustedByHand
+                      : l10n.withFilter,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -797,11 +771,11 @@ class PresetSelector extends StatelessWidget {
                     if (hasPreset && controller.isCustomized)
                       TextButton(
                         onPressed: controller.revertToPreset,
-                        child: const Text('Back to preset'),
+                        child: Text(l10n.backToPreset),
                       ),
                     TextButton(
                       onPressed: () => _save(context),
-                      child: const Text('Save preset'),
+                      child: Text(l10n.savePreset),
                     ),
                   ],
                 ),
@@ -827,14 +801,20 @@ class BuiltInPresetLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     return Row(
       spacing: 8,
       children: [
-        Flexible(child: Text(medium.label, overflow: TextOverflow.ellipsis)),
+        Flexible(
+          child: Text(
+            medium.localized(context.l10n),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         if (isSuggested)
           Text(
-            'Suggested',
+            l10n.presetSuggested,
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.primary,
             ),
@@ -907,22 +887,21 @@ class _SavePresetDialogState extends State<SavePresetDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final existing = widget.controller.savedPresetNamed(_name.text);
     return AlertDialog(
-      title: const Text('Save preset'),
+      title: Text(l10n.savePreset),
       content: SizedBox(
         width: 320,
         child: TextField(
           controller: _name,
           autofocus: true,
           decoration: InputDecoration(
-            labelText: 'Name',
-            errorText: _isBuiltIn
-                ? 'Built-in presets can not be overwritten.'
-                : null,
+            labelText: l10n.presetName,
+            errorText: _isBuiltIn ? l10n.presetBuiltInError : null,
             helperText: existing == null
                 ? null
-                : 'Overwrites your preset "${existing.name}".',
+                : l10n.presetOverwrites(existing.name),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -930,11 +909,11 @@ class _SavePresetDialogState extends State<SavePresetDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: _canSave ? _submit : null,
-          child: Text(existing == null ? 'Save' : 'Overwrite'),
+          child: Text(existing == null ? l10n.save : l10n.overwrite),
         ),
       ],
     );

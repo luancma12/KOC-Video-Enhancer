@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:open_video_enhancer/src/app_controller.dart';
-import 'package:open_video_enhancer/src/file_dialogs.dart';
 import 'package:open_video_enhancer/src/ui/format.dart';
 import 'package:path/path.dart' as p;
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// Shows the progress and the result of an export.
 class ExportBar extends StatelessWidget {
@@ -28,6 +28,7 @@ class ExportBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return switch (export) {
       ExportIdle() => const SizedBox.shrink(),
       ExportRunning(
@@ -49,14 +50,21 @@ class ExportBar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '${isPaused ? 'Paused' : 'Exporting'} '
-                      '${p.basename(outputPath)}'
-                      '${inBackground ? ' in the background' : ''}',
-                    ),
+                    Text(switch ((isPaused, inBackground)) {
+                      (false, false) => l10n.exportingFile(
+                        p.basename(outputPath),
+                      ),
+                      (false, true) => l10n.exportingFileBackground(
+                        p.basename(outputPath),
+                      ),
+                      (true, false) => l10n.pausedFile(p.basename(outputPath)),
+                      (true, true) => l10n.pausedFileBackground(
+                        p.basename(outputPath),
+                      ),
+                    }),
                     if (!inBackground)
                       Text(
-                        'You can open another movie meanwhile',
+                        l10n.openAnotherMeanwhile,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -72,19 +80,22 @@ class ExportBar extends StatelessWidget {
                 ),
                 Text(
                   [
-                    ?progress.label,
-                    '${(progress.fraction * 100).toStringAsFixed(1)} %',
+                    ?progressLabel(l10n, progress.label),
+                    formatPercent(l10n, progress.fraction),
                     if (progress.framesPerSecond > 0 && !isPaused)
-                      '${progress.framesPerSecond.round()} frames per second',
-                    if (remaining != null) '${formatDuration(remaining)} left',
-                    if (waiting > 0) '$waiting more in the queue',
+                      l10n.framesPerSecond(
+                        formatNumber(l10n, progress.framesPerSecond.round()),
+                      ),
+                    if (remaining != null)
+                      l10n.timeLeft(formatDuration(remaining)),
+                    if (waiting > 0) l10n.moreInQueue(waiting),
                   ].join(', '),
                 ),
                 if (isPaused)
-                  TextButton(onPressed: onResume, child: const Text('Resume'))
+                  TextButton(onPressed: onResume, child: Text(l10n.resume))
                 else if (onPause case final pause?)
-                  TextButton(onPressed: pause, child: const Text('Pause')),
-                TextButton(onPressed: onCancel, child: const Text('Cancel')),
+                  TextButton(onPressed: pause, child: Text(l10n.pause)),
+                TextButton(onPressed: onCancel, child: Text(l10n.cancel)),
               ],
             ),
           ),
@@ -102,17 +113,17 @@ class ExportBar extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  'Saved $outputPath',
+                  l10n.savedFile(outputPath),
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(color: theme.colorScheme.onPrimaryContainer),
                 ),
               ),
               TextButton(
                 onPressed: () => onReveal(outputPath),
-                child: Text(FileDialogs.revealLabel),
+                child: Text(revealLabel(l10n)),
               ),
               IconButton(
-                tooltip: 'Close',
+                tooltip: l10n.close,
                 onPressed: onDismiss,
                 icon: const Icon(Icons.close),
               ),
@@ -155,7 +166,7 @@ class ErrorBar extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: 'Close',
+              tooltip: context.l10n.close,
               onPressed: onDismiss,
               icon: Icon(Icons.close, color: colors.onErrorContainer),
             ),

@@ -12,6 +12,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   material_ui: ^1.1.0
   file_selector: ^1.1.0
   video_player: ^2.14.1
@@ -34,7 +37,8 @@ dev_dependencies:
 msix_config:
   display_name: Open Video Enhancer
   logo_path: media/icon.png
-  languages: en-us
+  # The languages the window is translated into, see lib/l10n.
+  languages: en-us, ar, bn, de, es, fr, ha-latn, hi, id, it, ja, ko, mr, nl, pl, pt-br, ru, sv, te, tr, uk, ur, vi, zh-hans
   store: true
   # Lets Store users run the command line as open-video-enhancer.
   execution_alias: open-video-enhancer
@@ -42,6 +46,7 @@ msix_config:
 
 flutter:
   uses-material-design: true
+  generate: true
 
 melos:
   useRootAsPackage: true

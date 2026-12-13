@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 import 'package:open_video_enhancer/src/ui/split_compare.dart';
 
 void main() {
@@ -8,8 +9,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      const MaterialApp(
-        home: SplitCompare(
+      MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
+        home: const SplitCompare(
           aspectRatio: 2,
           before: ColoredBox(color: Colors.red),
           after: ColoredBox(key: Key('after'), color: Colors.green),

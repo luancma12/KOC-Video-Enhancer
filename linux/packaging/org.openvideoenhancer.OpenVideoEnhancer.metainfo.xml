@@ -5,26 +5,248 @@
   <project_license>MIT</project_license>
   <name>Open Video Enhancer</name>
   <summary>Enhance old film, VHS and DV movies</summary>
+  <summary xml:lang="ar">حسِّن الأفلام القديمة وأشرطة VHS وفيديوهات DV</summary>
+  <summary xml:lang="bn">পুরোনো ফিল্ম, VHS ও DV ভিডিও উন্নত করুন</summary>
+  <summary xml:lang="de">Alte Filme, VHS- und DV-Videos verbessern</summary>
+  <summary xml:lang="es">Mejora videos antiguos de película, VHS y DV</summary>
+  <summary xml:lang="fr">Améliorez vos vieux films, VHS et vidéos DV</summary>
+  <summary xml:lang="ha">Inganta tsofaffin bidiyon fim, VHS da DV</summary>
+  <summary xml:lang="hi">पुरानी फ़िल्म, VHS और DV वीडियो को बेहतर बनाएँ</summary>
+  <summary xml:lang="id">Sempurnakan video film lama, VHS, dan DV</summary>
+  <summary xml:lang="it">Migliora vecchie pellicole, VHS e video DV</summary>
+  <summary xml:lang="ja">古いフィルムや VHS、DV の動画を補正</summary>
+  <summary xml:lang="ko">오래된 필름, VHS, DV 동영상 보정</summary>
+  <summary xml:lang="mr">जुने फिल्म, VHS आणि DV व्हिडिओ सुधारा</summary>
+  <summary xml:lang="nl">Verbeter oude films, VHS- en DV-video's</summary>
+  <summary xml:lang="pl">Ulepszanie starych filmów z taśmy, VHS i DV</summary>
+  <summary xml:lang="pt-BR">Melhore vídeos antigos de filme, VHS e DV</summary>
+  <summary xml:lang="ru">Улучшение старых плёнок, VHS и DV-видео</summary>
+  <summary xml:lang="sv">Förbättra gammal film, VHS- och DV-video</summary>
+  <summary xml:lang="te">పాత ఫిల్మ్, VHS, DV వీడియోలను మెరుగుపరచండి</summary>
+  <summary xml:lang="tr">Eski film, VHS ve DV videolarını iyileştirin</summary>
+  <summary xml:lang="uk">Покращення старих плівок, VHS і DV-відео</summary>
+  <summary xml:lang="ur">پرانی فلم، VHS اور DV ویڈیوز بہتر بنائیں</summary>
+  <summary xml:lang="vi">Cải thiện video từ phim nhựa cũ, VHS và DV</summary>
+  <summary xml:lang="zh-Hans">增强老胶片、VHS 和 DV 视频</summary>
   <developer id="org.openvideoenhancer">
     <name>Lukas Klingsbo</name>
   </developer>
   <description>
     <p>
-      Open Video Enhancer cleans up the picture and the sound of any video
-      without removing the look of the medium it was recorded on. It steadies
-      shaking, removes noise, flicker, dust and color casts, and takes hum and
-      hiss out of the sound and evens out its loudness.
+      Open Video Enhancer cleans up the picture and the sound of any video without removing the look of the medium it was recorded on. It steadies shaking, removes noise, flicker, dust and color casts, and takes hum and hiss out of the sound and evens out its loudness.
     </p>
     <p>
-      It has presets for 8 mm and 16 mm film, VHS, Video8 and Hi8, DV, DVD,
-      early digital cameras and recent phones and cameras, and you can save
-      your own adjusted settings as presets.
+      It has presets for 8 mm and 16 mm film, VHS, Video8 and Hi8, DV, DVD, early digital cameras and recent phones and cameras, and you can save your own adjusted settings as presets.
     </p>
     <p>
-      Open or drop a movie, pick a preset and how strongly to enhance it,
-      adjust any setting while comparing the original and the enhanced picture
-      with a draggable divider, then export the enhanced movie. The original
-      file is never changed.
+      Open or drop a movie, pick a preset and how strongly to enhance it, adjust any setting while comparing the original and the enhanced picture with a draggable divider, then export the enhanced movie. The original file is never changed.
+    </p>
+    <p xml:lang="ar">
+      ينظِّف Open Video Enhancer صورة أي فيديو وصوته دون أن يزيل طابع الوسيط الذي سُجِّل عليه. فهو يثبِّت الاهتزاز، ويزيل التشويش والوميض والغبار والصبغات اللونية، ويزيل الطنين والهسهسة من الصوت ويوازن شدته.
+    </p>
+    <p xml:lang="ar">
+      يتضمن إعدادات مسبقة لأفلام 8 مم و16 مم، وأشرطة VHS وVideo8 وHi8، وDV، وDVD، والكاميرات الرقمية القديمة، والهواتف والكاميرات الحديثة، ويمكنك حفظ إعداداتك المعدَّلة كإعدادات مسبقة خاصة بك.
+    </p>
+    <p xml:lang="ar">
+      افتح فيديو أو أفلته، واختر إعدادًا مسبقًا ومدى قوة التحسين، وعدِّل أي إعداد بينما تقارن الصورة الأصلية بالمحسَّنة باستخدام فاصل قابل للسحب، ثم صدِّر الفيديو المحسَّن. لا يُغيَّر الملف الأصلي أبدًا.
+    </p>
+    <p xml:lang="bn">
+      Open Video Enhancer যেকোনো ভিডিওর ছবি ও শব্দ পরিষ্কার করে, যে মাধ্যমে সেটি রেকর্ড করা হয়েছিল তার চেহারা না মুছেই। এটি কাঁপুনি স্থির করে, নয়েজ, ঝিকিমিকি, ধুলো ও রঙের আভা সরায়, শব্দ থেকে হাম ও হিস দূর করে এবং লাউডনেস সমান করে।
+    </p>
+    <p xml:lang="bn">
+      এতে 8 mm ও 16 mm ফিল্ম, VHS, Video8 ও Hi8, DV, DVD, পুরোনো ডিজিটাল ক্যামেরা এবং নতুন ফোন ও ক্যামেরার জন্য প্রিসেট আছে, আর আপনি নিজের সমন্বয় করা সেটিংস প্রিসেট হিসেবে সংরক্ষণ করতে পারেন।
+    </p>
+    <p xml:lang="bn">
+      একটি ভিডিও খুলুন বা টেনে আনুন, একটি প্রিসেট ও উন্নতির মাত্রা বেছে নিন, টেনে সরানো যায় এমন বিভাজক দিয়ে মূল ও উন্নত ছবি তুলনা করতে করতে যেকোনো সেটিং বদলান, তারপর উন্নত ভিডিও রপ্তানি করুন। মূল ফাইল কখনও বদলানো হয় না।
+    </p>
+    <p xml:lang="de">
+      Open Video Enhancer bereinigt Bild und Ton jedes Videos, ohne den Charakter des Mediums zu verlieren, auf dem es aufgenommen wurde. Es beruhigt Wackler, entfernt Rauschen, Flackern, Staub und Farbstiche, befreit den Ton von Brummen und Rauschen und gleicht die Lautstärke an.
+    </p>
+    <p xml:lang="de">
+      Es bietet Presets für 8-mm- und 16-mm-Film, VHS, Video8 und Hi8, DV, DVD, frühe Digitalkameras sowie aktuelle Handys und Kameras, und Sie können Ihre eigenen Einstellungen als Presets speichern.
+    </p>
+    <p xml:lang="de">
+      Öffnen Sie ein Video oder ziehen Sie es hinein, wählen Sie ein Preset und die Stärke der Verbesserung, passen Sie jede Einstellung an und vergleichen Sie dabei Original und verbessertes Bild mit einem verschiebbaren Trenner. Exportieren Sie dann das verbesserte Video. Die Originaldatei wird nie verändert.
+    </p>
+    <p xml:lang="es">
+      Open Video Enhancer limpia la imagen y el sonido de cualquier video sin quitarle el aspecto del soporte en el que se grabó. Estabiliza los temblores, elimina el ruido, el parpadeo, el polvo y las dominantes de color, quita el zumbido y el siseo del sonido e iguala su volumen.
+    </p>
+    <p xml:lang="es">
+      Incluye preajustes para película de 8 mm y 16 mm, VHS, Video8 y Hi8, DV, DVD, cámaras digitales antiguas y teléfonos y cámaras recientes, y puedes guardar tus propios ajustes como preajustes.
+    </p>
+    <p xml:lang="es">
+      Abre o suelta un video, elige un preajuste y la intensidad de la mejora, ajusta lo que quieras mientras comparas la imagen original y la mejorada con un divisor deslizante y, después, exporta el video mejorado. El archivo original nunca se modifica.
+    </p>
+    <p xml:lang="fr">
+      Open Video Enhancer nettoie l’image et le son de n’importe quelle vidéo sans effacer l’aspect du support sur lequel elle a été enregistrée. Il stabilise les tremblements, supprime le bruit, le scintillement, la poussière et les dominantes de couleur, retire le ronflement et le souffle du son et égalise son volume.
+    </p>
+    <p xml:lang="fr">
+      Il propose des préréglages pour le film 8 mm et 16 mm, la VHS, le Video8 et le Hi8, le DV, le DVD, les premiers appareils numériques ainsi que les téléphones et caméras récents, et vous pouvez enregistrer vos propres réglages comme préréglages.
+    </p>
+    <p xml:lang="fr">
+      Ouvrez ou déposez une vidéo, choisissez un préréglage et l’intensité de l’amélioration, ajustez n’importe quel réglage en comparant l’image d’origine et l’image améliorée grâce à un séparateur déplaçable, puis exportez la vidéo améliorée. Le fichier d’origine n’est jamais modifié.
+    </p>
+    <p xml:lang="ha">
+      Open Video Enhancer yana tsabtace hoto da sautin kowane bidiyo ba tare da cire kamannin kafar da aka ɗauke shi a kai ba. Yana rage girgiza, yana cire hayaniya, ƙyalƙyali, ƙura da karkatar launi, yana cire amo da shashshawa daga sauti, kuma yana daidaita ƙararsa.
+    </p>
+    <p xml:lang="ha">
+      Yana da preset don fim na 8 mm da 16 mm, VHS, Video8 da Hi8, DV, DVD, tsofaffin kyamarorin dijital da sabbin wayoyi da kyamarori, kuma za a iya ajiye saitunan da aka gyara a matsayin preset.
+    </p>
+    <p xml:lang="ha">
+      Buɗe ko jefa bidiyo, zaɓi preset da gwargwadon ingantawa, gyara kowane saiti yayin kwatanta hoton asali da ingantacce da layin raba da ake iya ja, sannan fitar da ingantaccen bidiyon. Ba a taɓa canza fayil ɗin asali ba.
+    </p>
+    <p xml:lang="hi">
+      Open Video Enhancer किसी भी वीडियो की तस्वीर और आवाज़ को साफ़ करता है, और जिस माध्यम पर वह रिकॉर्ड हुआ था उसका रूप नहीं मिटाता। यह हिलती तस्वीर को स्थिर करता है, नॉइज़, झिलमिलाहट, धूल और रंगत हटाता है, आवाज़ से भनभनाहट और सरसराहट निकालता है और लाउडनेस को एकसमान करता है।
+    </p>
+    <p xml:lang="hi">
+      इसमें 8 mm और 16 mm फ़िल्म, VHS, Video8 और Hi8, DV, DVD, पुराने डिजिटल कैमरों और नए फ़ोन व कैमरों के लिए प्रीसेट हैं, और आप अपनी बदली हुई सेटिंग को प्रीसेट के रूप में सहेज सकते हैं।
+    </p>
+    <p xml:lang="hi">
+      कोई वीडियो खोलें या यहाँ छोड़ें, एक प्रीसेट और सुधार की तीव्रता चुनें, खिसकाए जा सकने वाले डिवाइडर से मूल और बेहतर तस्वीर की तुलना करते हुए कोई भी सेटिंग बदलें, फिर बेहतर वीडियो निर्यात करें। मूल फ़ाइल कभी नहीं बदली जाती।
+    </p>
+    <p xml:lang="id">
+      Open Video Enhancer membersihkan gambar dan suara video apa pun tanpa menghilangkan ciri khas media tempat video itu direkam. Aplikasi ini menstabilkan guncangan, menghilangkan noise, kedipan, debu, dan semburat warna, serta menghapus dengung dan desis dari suara dan meratakan kenyaringannya.
+    </p>
+    <p xml:lang="id">
+      Tersedia preset untuk film 8 mm dan 16 mm, VHS, Video8 dan Hi8, DV, DVD, kamera digital awal, serta ponsel dan kamera terbaru, dan Anda dapat menyimpan pengaturan hasil penyesuaian Anda sendiri sebagai preset.
+    </p>
+    <p xml:lang="id">
+      Buka atau letakkan video, pilih preset dan seberapa kuat penyempurnaannya, sesuaikan pengaturan apa pun sambil membandingkan gambar asli dan yang disempurnakan dengan pembatas yang bisa digeser, lalu ekspor video yang disempurnakan. File asli tidak pernah diubah.
+    </p>
+    <p xml:lang="it">
+      Open Video Enhancer ripulisce l'immagine e l'audio di qualsiasi video senza togliere l'aspetto del supporto su cui è stato registrato. Stabilizza i tremolii, rimuove rumore, sfarfallio, polvere e dominanti di colore, elimina ronzio e fruscio dall'audio e ne uniforma il volume.
+    </p>
+    <p xml:lang="it">
+      Include preset per pellicola 8 mm e 16 mm, VHS, Video8 e Hi8, DV, DVD, vecchie fotocamere digitali e telefoni e fotocamere recenti, e puoi salvare le tue impostazioni come preset.
+    </p>
+    <p xml:lang="it">
+      Apri o trascina un video, scegli un preset e l'intensità del miglioramento, regola qualsiasi impostazione confrontando l'immagine originale e quella migliorata con un divisore trascinabile, poi esporta il video migliorato. Il file originale non viene mai modificato.
+    </p>
+    <p xml:lang="ja">
+      Open Video Enhancer は、撮影した媒体の風合いを損なうことなく、あらゆる動画の映像と音声をきれいにします。手ぶれを抑え、ノイズやちらつき、ゴミ、色かぶりを取り除き、音声からはハムやヒスノイズを除去して音量を均一にします。
+    </p>
+    <p xml:lang="ja">
+      8 mm・16 mm フィルム、VHS、Video8 と Hi8、DV、DVD、初期のデジタルカメラ、最近のスマートフォンやカメラ向けのプリセットを備え、調整した設定を自分のプリセットとして保存することもできます。
+    </p>
+    <p xml:lang="ja">
+      動画を開くかドロップしたら、プリセットと補正の強さを選びます。ドラッグできる境界線で補正前と補正後の映像を見比べながら、どの設定でも調整でき、最後に補正した動画を書き出します。元のファイルが変更されることはありません。
+    </p>
+    <p xml:lang="ko">
+      Open Video Enhancer는 녹화된 매체 특유의 느낌은 그대로 살리면서 모든 동영상의 화면과 소리를 깨끗하게 다듬습니다. 흔들림을 잡고, 노이즈, 깜빡임, 먼지, 색 틀어짐을 없애며, 소리에서 험과 히스 노이즈를 제거하고 음량을 고르게 맞춥니다.
+    </p>
+    <p xml:lang="ko">
+      8 mm 및 16 mm 필름, VHS, Video8 및 Hi8, DV, DVD, 초기 디지털 카메라, 최신 휴대폰과 카메라용 프리셋이 들어 있으며, 직접 조정한 설정을 프리셋으로 저장할 수도 있습니다.
+    </p>
+    <p xml:lang="ko">
+      동영상을 열거나 끌어다 놓고 프리셋과 보정 강도를 고른 다음, 드래그할 수 있는 구분선으로 원본과 보정본을 비교하면서 원하는 설정을 조정하고 보정된 동영상을 내보내세요. 원본 파일은 절대 변경되지 않습니다.
+    </p>
+    <p xml:lang="mr">
+      Open Video Enhancer कोणत्याही व्हिडिओचे चित्र आणि आवाज स्वच्छ करते, तो ज्या माध्यमावर रेकॉर्ड झाला त्याचा लूक न घालवता. ते हलणारे चित्र स्थिर करते, नॉइज, फ्लिकर, धूळ आणि रंगछटा काढते, आवाजातील गुंजन आणि फुसफुस काढून आवाजाची पातळी समान करते.
+    </p>
+    <p xml:lang="mr">
+      यात 8 mm आणि 16 mm फिल्म, VHS, Video8 आणि Hi8, DV, DVD, जुने डिजिटल कॅमेरे आणि नवीन फोन व कॅमेऱ्यांसाठी प्रीसेट आहेत, आणि तुम्ही तुमच्या बदललेल्या सेटिंग्ज प्रीसेट म्हणून जतन करू शकता.
+    </p>
+    <p xml:lang="mr">
+      व्हिडिओ उघडा किंवा इथे टाका, प्रीसेट आणि सुधारणेची तीव्रता निवडा, सरकवता येणाऱ्या विभाजकाने मूळ आणि सुधारित चित्राची तुलना करत कोणतीही सेटिंग बदला, आणि मग सुधारित व्हिडिओ निर्यात करा. मूळ फाइल कधीही बदलली जात नाही.
+    </p>
+    <p xml:lang="nl">
+      Open Video Enhancer schoont het beeld en het geluid van elke video op zonder de uitstraling van het medium waarop die is opgenomen te verliezen. Het stabiliseert trillend beeld, verwijdert ruis, flikkering, stof en kleurzwemen, haalt brom en ruis uit het geluid en egaliseert de luidheid.
+    </p>
+    <p xml:lang="nl">
+      Er zijn presets voor 8mm- en 16mm-film, VHS, Video8 en Hi8, DV, DVD, vroege digitale camera's en recente telefoons en camera's, en je kunt je eigen aangepaste instellingen als preset opslaan.
+    </p>
+    <p xml:lang="nl">
+      Open of sleep een video, kies een preset en hoe sterk je die wilt verbeteren, pas elke instelling aan terwijl je het origineel en het verbeterde beeld vergelijkt met een versleepbare scheidingslijn, en exporteer daarna de verbeterde video. Het originele bestand wordt nooit gewijzigd.
+    </p>
+    <p xml:lang="pl">
+      Open Video Enhancer oczyszcza obraz i dźwięk każdego wideo, nie usuwając charakteru nośnika, na którym zostało nagrane. Stabilizuje drgania, usuwa szum, migotanie, kurz i zafarby, a z dźwięku usuwa przydźwięk i syczenie oraz wyrównuje głośność.
+    </p>
+    <p xml:lang="pl">
+      Zawiera presety dla taśmy 8 mm i 16 mm, VHS, Video8 i Hi8, DV, DVD, wczesnych aparatów cyfrowych oraz nowych telefonów i aparatów, a własne ustawienia możesz zapisać jako presety.
+    </p>
+    <p xml:lang="pl">
+      Otwórz lub upuść wideo, wybierz preset i siłę ulepszenia, dostosuj dowolne ustawienie, porównując oryginalny i ulepszony obraz za pomocą przesuwanego suwaka, a potem wyeksportuj ulepszone wideo. Oryginalny plik nigdy nie jest zmieniany.
+    </p>
+    <p xml:lang="pt-BR">
+      O Open Video Enhancer limpa a imagem e o som de qualquer vídeo sem tirar a aparência da mídia em que ele foi gravado. Ele estabiliza tremores, remove ruído, cintilação, poeira e dominantes de cor, tira o zumbido e o chiado do som e nivela o volume.
+    </p>
+    <p xml:lang="pt-BR">
+      Ele tem predefinições para filme de 8 mm e 16 mm, VHS, Video8 e Hi8, DV, DVD, câmeras digitais antigas e celulares e câmeras recentes, e você pode salvar seus próprios ajustes como predefinições.
+    </p>
+    <p xml:lang="pt-BR">
+      Abra ou solte um vídeo, escolha uma predefinição e a intensidade da melhoria, ajuste qualquer configuração comparando a imagem original e a melhorada com um divisor arrastável e depois exporte o vídeo melhorado. O arquivo original nunca é alterado.
+    </p>
+    <p xml:lang="ru">
+      Open Video Enhancer очищает изображение и звук любого видео, не стирая характерного вида носителя, на который оно было записано. Он устраняет дрожание, убирает шум, мерцание, пыль и цветовые оттенки, удаляет из звука фон и шипение и выравнивает громкость.
+    </p>
+    <p xml:lang="ru">
+      В нём есть пресеты для плёнки 8 мм и 16 мм, VHS, Video8 и Hi8, DV, DVD, ранних цифровых камер и современных телефонов и камер, а свои настройки можно сохранить как пресеты.
+    </p>
+    <p xml:lang="ru">
+      Откройте или перетащите видео, выберите пресет и силу улучшения, настройте любые параметры, сравнивая исходное и улучшенное изображение с помощью перетаскиваемого разделителя, и экспортируйте улучшенное видео. Исходный файл никогда не изменяется.
+    </p>
+    <p xml:lang="sv">
+      Open Video Enhancer rensar upp bilden och ljudet i alla videor utan att ta bort karaktären hos mediet de spelades in på. Den stadgar skakningar, tar bort brus, flimmer, damm och färgstick, tar bort brum och brus ur ljudet och jämnar ut ljudnivån.
+    </p>
+    <p xml:lang="sv">
+      Den har presets för 8 mm- och 16 mm-film, VHS, Video8 och Hi8, DV, DVD, tidiga digitalkameror och nya mobiler och kameror, och du kan spara dina egna justerade inställningar som presets.
+    </p>
+    <p xml:lang="sv">
+      Öppna eller släpp en video, välj ett preset och hur kraftigt den ska förbättras, justera valfri inställning medan du jämför originalet och den förbättrade bilden med en dragbar avdelare och exportera sedan den förbättrade videon. Originalfilen ändras aldrig.
+    </p>
+    <p xml:lang="te">
+      Open Video Enhancer ఏ వీడియో చిత్రాన్ని, ధ్వనిని అయినా అది రికార్డ్ అయిన మాధ్యమపు రూపాన్ని తొలగించకుండా శుభ్రం చేస్తుంది. ఇది వణుకును స్థిరపరుస్తుంది, నాయిస్, ఫ్లికర్, దుమ్ము, రంగు ఛాయలను తొలగిస్తుంది, ధ్వని నుండి హమ్, హిస్‌లను తీసివేసి శబ్ద స్థాయిని సమం చేస్తుంది.
+    </p>
+    <p xml:lang="te">
+      8 mm, 16 mm ఫిల్మ్, VHS, Video8, Hi8, DV, DVD, పాత డిజిటల్ కెమెరాలు, కొత్త ఫోన్లు, కెమెరాల కోసం ప్రీసెట్‌లు ఉన్నాయి, మీరు సవరించిన సెట్టింగ్‌లను మీ సొంత ప్రీసెట్‌లుగా సేవ్ చేసుకోవచ్చు.
+    </p>
+    <p xml:lang="te">
+      వీడియోను తెరవండి లేదా ఇక్కడ వదలండి, ప్రీసెట్‌ను, ఎంత బలంగా మెరుగుపరచాలో ఎంచుకోండి, లాగగలిగే విభాజకంతో అసలు, మెరుగుపరచిన చిత్రాలను పోల్చుతూ ఏ సెట్టింగ్‌నైనా మార్చండి, ఆ తర్వాత మెరుగుపరచిన వీడియోను ఎగుమతి చేయండి. అసలు ఫైల్ ఎప్పుడూ మారదు.
+    </p>
+    <p xml:lang="tr">
+      Open Video Enhancer, her videonun görüntüsünü ve sesini, kaydedildiği ortamın havasını bozmadan temizler. Sarsıntıyı giderir; gürültüyü, titremeyi, tozu ve renk kaymalarını temizler; sesteki uğultu ve hışırtıyı alır ve ses yüksekliğini dengeler.
+    </p>
+    <p xml:lang="tr">
+      8 mm ve 16 mm film, VHS, Video8 ve Hi8, DV, DVD, eski dijital kameralar ile yeni telefon ve kameralar için hazır ayarlar sunar; kendi ayarlarınızı da hazır ayar olarak kaydedebilirsiniz.
+    </p>
+    <p xml:lang="tr">
+      Bir videoyu açın veya sürükleyip bırakın, bir hazır ayar ve iyileştirme yoğunluğu seçin, özgün ve iyileştirilmiş görüntüyü sürüklenebilir bir ayırıcıyla karşılaştırırken istediğiniz ayarı değiştirin, ardından iyileştirilmiş videoyu dışa aktarın. Özgün dosya asla değiştirilmez.
+    </p>
+    <p xml:lang="uk">
+      Open Video Enhancer очищає зображення і звук будь-якого відео, не стираючи характерного вигляду носія, на який його записали. Він усуває тремтіння, прибирає шум, мерехтіння, пил і кольорові відтінки, видаляє зі звуку фон і шипіння та вирівнює гучність.
+    </p>
+    <p xml:lang="uk">
+      У ньому є пресети для плівки 8 мм і 16 мм, VHS, Video8 і Hi8, DV, DVD, ранніх цифрових камер і сучасних телефонів та камер, а власні налаштування можна зберегти як пресети.
+    </p>
+    <p xml:lang="uk">
+      Відкрийте або перетягніть відео, виберіть пресет і силу покращення, налаштуйте будь-які параметри, порівнюючи оригінальне й покращене зображення за допомогою розділювача, який можна перетягувати, і експортуйте покращене відео. Вихідний файл ніколи не змінюється.
+    </p>
+    <p xml:lang="ur">
+      Open Video Enhancer کسی بھی ویڈیو کی تصویر اور آواز صاف کرتا ہے، اور جس میڈیم پر وہ ریکارڈ ہوئی تھی اس کا انداز نہیں مٹاتا۔ یہ لرزتی تصویر کو مستحکم کرتا ہے، نوائز، جھلملاہٹ، گرد اور رنگت ہٹاتا ہے، آواز سے بھنبھناہٹ اور سرسراہٹ نکالتا ہے اور لاؤڈنس کو یکساں کرتا ہے۔
+    </p>
+    <p xml:lang="ur">
+      اس میں 8 mm اور 16 mm فلم، VHS، Video8 اور Hi8، DV، DVD، پرانے ڈیجیٹل کیمروں اور نئے فونز اور کیمروں کے لیے پری سیٹس ہیں، اور آپ اپنی تبدیل شدہ ترتیبات کو پری سیٹ کے طور پر محفوظ کر سکتے ہیں۔
+    </p>
+    <p xml:lang="ur">
+      کوئی ویڈیو کھولیں یا یہاں چھوڑیں، ایک پری سیٹ اور بہتری کی شدت منتخب کریں، کھسکائے جانے والے ڈیوائیڈر سے اصل اور بہتر تصویر کا موازنہ کرتے ہوئے کوئی بھی ترتیب بدلیں، پھر بہتر ویڈیو برآمد کریں۔ اصل فائل کبھی تبدیل نہیں ہوتی۔
+    </p>
+    <p xml:lang="vi">
+      Open Video Enhancer làm sạch hình ảnh và âm thanh của mọi video mà không làm mất đi chất riêng của phương tiện đã ghi lại nó. Ứng dụng chống rung, loại bỏ nhiễu, nhấp nháy, bụi và ám màu, đồng thời lọc tiếng ù, tiếng xì khỏi âm thanh và làm đều âm lượng.
+    </p>
+    <p xml:lang="vi">
+      Ứng dụng có sẵn các preset cho phim 8 mm và 16 mm, VHS, Video8 và Hi8, DV, DVD, máy ảnh số đời đầu cũng như điện thoại và máy quay đời mới, và bạn có thể lưu các thiết lập đã chỉnh của mình thành preset.
+    </p>
+    <p xml:lang="vi">
+      Mở hoặc thả một video vào, chọn preset và mức cải thiện, chỉnh bất kỳ thiết lập nào trong khi so sánh hình ảnh gốc và hình ảnh đã cải thiện bằng thanh chia có thể kéo, rồi xuất video đã cải thiện. Tệp gốc không bao giờ bị thay đổi.
+    </p>
+    <p xml:lang="zh-Hans">
+      Open Video Enhancer 可以清理任何视频的画面和声音，同时保留其录制介质的质感。它能稳定抖动的画面，去除噪点、闪烁、灰尘和偏色，消除声音中的嗡嗡声和嘶嘶声，并平衡响度。
+    </p>
+    <p xml:lang="zh-Hans">
+      它内置适用于 8 毫米和 16 毫米胶片、VHS、Video8 和 Hi8、DV、DVD、早期数码相机以及新款手机和相机的预设，你也可以将自己调整的设置保存为预设。
+    </p>
+    <p xml:lang="zh-Hans">
+      打开或拖入一个视频，选择预设和增强程度，拖动分隔线对比原始画面与增强后的画面，同时调整任意设置，然后导出增强后的视频。原始文件永远不会被修改。
     </p>
   </description>
   <launchable type="desktop-id">org.openvideoenhancer.OpenVideoEnhancer.desktop</launchable>
@@ -35,6 +257,29 @@
   <screenshots>
     <screenshot type="default">
       <caption>Comparing the original and the enhanced picture of an 8 mm film</caption>
+      <caption xml:lang="ar">مقارنة الصورة الأصلية والمحسَّنة لفيلم 8 مم</caption>
+      <caption xml:lang="bn">একটি 8 mm ফিল্মের মূল ও উন্নত ছবির তুলনা</caption>
+      <caption xml:lang="de">Vergleich von Original und verbessertem Bild eines 8-mm-Films</caption>
+      <caption xml:lang="es">Comparación de la imagen original y la mejorada de una película de 8 mm</caption>
+      <caption xml:lang="fr">Comparaison de l’image d’origine et de l’image améliorée d’un film 8 mm</caption>
+      <caption xml:lang="ha">Kwatanta hoton asali da ingantacce na fim na 8 mm</caption>
+      <caption xml:lang="hi">8 mm फ़िल्म की मूल और बेहतर तस्वीर की तुलना</caption>
+      <caption xml:lang="id">Membandingkan gambar asli dan yang disempurnakan dari sebuah film 8 mm</caption>
+      <caption xml:lang="it">Confronto tra l'immagine originale e quella migliorata di una pellicola 8 mm</caption>
+      <caption xml:lang="ja">8 mm フィルムの補正前と補正後の映像を比較</caption>
+      <caption xml:lang="ko">8 mm 필름의 원본과 보정본 화면 비교</caption>
+      <caption xml:lang="mr">8 mm फिल्मच्या मूळ आणि सुधारित चित्राची तुलना</caption>
+      <caption xml:lang="nl">Het origineel en het verbeterde beeld van een 8mm-film vergeleken</caption>
+      <caption xml:lang="pl">Porównanie oryginalnego i ulepszonego obrazu z taśmy 8 mm</caption>
+      <caption xml:lang="pt-BR">Comparação da imagem original e da melhorada de um filme de 8 mm</caption>
+      <caption xml:lang="ru">Сравнение исходного и улучшенного изображения 8-мм плёнки</caption>
+      <caption xml:lang="sv">Jämförelse av originalet och den förbättrade bilden av en 8 mm-film</caption>
+      <caption xml:lang="te">8 mm ఫిల్మ్ యొక్క అసలు, మెరుగుపరచిన చిత్రాల పోలిక</caption>
+      <caption xml:lang="tr">Bir 8 mm filmin özgün ve iyileştirilmiş görüntüsünün karşılaştırılması</caption>
+      <caption xml:lang="uk">Порівняння оригінального й покращеного зображення 8-мм плівки</caption>
+      <caption xml:lang="ur">8 mm فلم کی اصل اور بہتر تصویر کا موازنہ</caption>
+      <caption xml:lang="vi">So sánh hình ảnh gốc và hình ảnh đã cải thiện của một cuộn phim 8 mm</caption>
+      <caption xml:lang="zh-Hans">对比一段 8 毫米胶片的原始画面与增强后的画面</caption>
       <image>https://openvideoenhancer.org/screenshot.jpg</image>
     </screenshot>
   </screenshots>

@@ -29,6 +29,9 @@ questionnaire, every question answered no.
 
 ## Store listing (English, United States)
 
+The listing in the other languages of the application is in
+[listings.md](listings.md).
+
 ### Short description
 
 Your home movies, gently restored. Clean up old film, VHS and DV: steady the

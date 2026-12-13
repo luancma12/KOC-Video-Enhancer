@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:open_video_enhancer/src/ui/l10n.dart';
 
 /// Shows [before] and [after] on top of each other, divided by a vertical
 /// line that can be dragged. The picture can be zoomed with a pinch or the
@@ -70,15 +71,17 @@ class _SplitCompareState extends State<SplitCompare> {
                 ),
               ),
             ),
-            const Positioned(
+            // The original is on the left and the enhanced picture on the
+            // right in every language, like the picture they label.
+            Positioned(
               left: 12,
               bottom: 12,
-              child: _SideLabel('Original'),
+              child: _SideLabel(context.l10n.original),
             ),
-            const Positioned(
+            Positioned(
               right: 12,
               bottom: 12,
-              child: _SideLabel('Enhanced'),
+              child: _SideLabel(context.l10n.enhanced),
             ),
             Positioned(
               left: dividerX - _handleWidth / 2,
