@@ -216,6 +216,18 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => '拍摄速度';
+
+  @override
+  String get recordedAtHelp =>
+      '胶片拍摄时的帧率，8 毫米胶片通常为 16 或 18。以更高帧率扫描的胶片播放过快；此设置让画面和声音恢复到录制时的速度。';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '每秒 $rate 帧';
+  }
+
+  @override
   String get heightLabel => '高度';
 
   @override
@@ -310,6 +322,42 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => '旋转';
+
+  @override
+  String get rotateHelp => '旋转拍摄或扫描方向错误的画面。黑边和裁剪按旋转后的画面计算。';
+
+  @override
+  String get rotateNone => '不旋转';
+
+  @override
+  String get rotateClockwise => '顺时针 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '逆时针 90°';
+
+  @override
+  String get mirrorLabel => '镜像';
+
+  @override
+  String get mirrorHelp => '左右翻转画面，用于从反面扫描的胶片。';
+
+  @override
+  String get mirrorDetail => '左右互换';
+
+  @override
+  String get aspectLabel => '形状';
+
+  @override
+  String get aspectHelp => '整个画面显示的形状。当人物看起来过瘦或过宽时更改它，例如被标记为 4:3 的宽屏 DV 和 DVD。';
+
+  @override
+  String get asStored => '保持原样';
+
+  @override
   String get trimTopLabel => '裁剪顶部';
 
   @override
@@ -371,6 +419,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get soundNone => '此视频没有声音，无需清理。';
+
+  @override
+  String get channelsLabel => '声道';
+
+  @override
+  String get channelsHelp => '当另一个声道无声、有嗡嗡声或噼啪声时，在两侧都使用同一个声道，或把两个声道混成一个。';
+
+  @override
+  String get channelsAsRecorded => '保持录制原样';
+
+  @override
+  String get channelsLeft => '仅左声道';
+
+  @override
+  String get channelsRight => '仅右声道';
+
+  @override
+  String get channelsMix => '混合两个声道';
 
   @override
   String get rumbleLabel => '低频隆隆声';
@@ -1173,6 +1239,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get recordedAtLabel => '拍攝速度';
+
+  @override
+  String get recordedAtHelp =>
+      '底片拍攝時的格率，8 釐米底片通常為 16 或 18。以較高格率掃描的底片播放太快；此設定讓畫面和聲音回到錄製時的速度。';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '每秒 $rate 格';
+  }
+
+  @override
   String get heightLabel => '高度';
 
   @override
@@ -1267,6 +1345,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get rotateLabel => '旋轉';
+
+  @override
+  String get rotateHelp => '旋轉拍攝或掃描方向錯誤的畫面。黑邊和裁切依旋轉後的畫面計算。';
+
+  @override
+  String get rotateNone => '不旋轉';
+
+  @override
+  String get rotateClockwise => '順時針 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '逆時針 90°';
+
+  @override
+  String get mirrorLabel => '鏡像';
+
+  @override
+  String get mirrorHelp => '左右翻轉畫面，用於從反面掃描的底片。';
+
+  @override
+  String get mirrorDetail => '左右互換';
+
+  @override
+  String get aspectLabel => '形狀';
+
+  @override
+  String get aspectHelp =>
+      '整個畫面顯示的形狀。當人物看起來太瘦或太寬時更改它，例如被標示為 4:3 的寬螢幕 DV 和 DVD。';
+
+  @override
+  String get asStored => '維持原樣';
+
+  @override
   String get trimTopLabel => '裁切上方';
 
   @override
@@ -1328,6 +1443,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get soundNone => '這部影片沒有聲音，不需要清理。';
+
+  @override
+  String get channelsLabel => '聲道';
+
+  @override
+  String get channelsHelp => '當另一個聲道無聲、有嗡嗡聲或劈啪聲時，在兩側都使用同一個聲道，或把兩個聲道混成一個。';
+
+  @override
+  String get channelsAsRecorded => '維持錄製原樣';
+
+  @override
+  String get channelsLeft => '僅左聲道';
+
+  @override
+  String get channelsRight => '僅右聲道';
+
+  @override
+  String get channelsMix => '混合兩個聲道';
 
   @override
   String get rumbleLabel => '低頻隆隆聲';

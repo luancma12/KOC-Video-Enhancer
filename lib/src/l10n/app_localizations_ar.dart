@@ -230,6 +230,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'سرعة التصوير';
+
+  @override
+  String get recordedAtHelp =>
+      'معدل الإطارات الذي صُوّر به الفيلم، غالبًا 16 أو 18 لأفلام 8 مم. الفيلم الممسوح بمعدل أعلى يُعرض بسرعة زائدة، وهذا يعيد الصورة والصوت إلى سرعة تسجيلهما.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate إطار في الثانية';
+  }
+
+  @override
   String get heightLabel => 'الارتفاع';
 
   @override
@@ -330,6 +342,45 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'تدوير';
+
+  @override
+  String get rotateHelp =>
+      'يدير صورة صُوّرت أو مُسحت بالاتجاه الخطأ. تتبع الحواف السوداء والقص الصورة بعد تدويرها.';
+
+  @override
+  String get rotateNone => 'بلا';
+
+  @override
+  String get rotateClockwise => '90° باتجاه عقارب الساعة';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° عكس عقارب الساعة';
+
+  @override
+  String get mirrorLabel => 'عكس';
+
+  @override
+  String get mirrorHelp =>
+      'يقلب الصورة من اليسار إلى اليمين، لفيلم مُسح من الجهة الخطأ.';
+
+  @override
+  String get mirrorDetail => 'اقلب اليسار واليمين';
+
+  @override
+  String get aspectLabel => 'الشكل';
+
+  @override
+  String get aspectHelp =>
+      'الشكل الذي يُعرض به الإطار كاملًا. غيّره عندما يبدو الناس نحيفين أو عريضين أكثر من اللازم، كما في DV وDVD العريضين الموسومين بـ 4:3.';
+
+  @override
+  String get asStored => 'كما هو مخزَّن';
+
+  @override
   String get trimTopLabel => 'قص من الأعلى';
 
   @override
@@ -395,6 +446,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get soundNone => 'لا يحتوي هذا الفيديو على صوت، فلا شيء لتنظيفه.';
+
+  @override
+  String get channelsLabel => 'القنوات';
+
+  @override
+  String get channelsHelp =>
+      'يستخدم قناة واحدة على الجانبين عندما تكون الأخرى صامتة أو فيها طنين أو طقطقة، أو يمزج القناتين في واحدة.';
+
+  @override
+  String get channelsAsRecorded => 'كما سُجّلت';
+
+  @override
+  String get channelsLeft => 'اليسرى فقط';
+
+  @override
+  String get channelsRight => 'اليمنى فقط';
+
+  @override
+  String get channelsMix => 'امزج الاثنتين';
 
   @override
   String get rumbleLabel => 'الهدير';

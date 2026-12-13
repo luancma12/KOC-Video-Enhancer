@@ -227,6 +227,18 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'צולם במהירות';
+
+  @override
+  String get recordedAtHelp =>
+      'קצב הפריימים שבו צולם הסרט, לרוב 16 או 18 ב־8 מ\"מ. סרט שנסרק בקצב גבוה יותר מתנגן מהר מדי; זה מחזיר את התמונה ואת השמע למהירות שבה הוקלטו.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate פריימים לשנייה';
+  }
+
+  @override
   String get heightLabel => 'גובה';
 
   @override
@@ -325,6 +337,45 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'סיבוב';
+
+  @override
+  String get rotateHelp =>
+      'מסובב תמונה שצולמה או נסרקה הפוך. השוליים השחורים והחיתוכים עוקבים אחרי התמונה המסובבת.';
+
+  @override
+  String get rotateNone => 'ללא';
+
+  @override
+  String get rotateClockwise => '90° עם כיוון השעון';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° נגד כיוון השעון';
+
+  @override
+  String get mirrorLabel => 'מראה';
+
+  @override
+  String get mirrorHelp =>
+      'הופך את התמונה משמאל לימין, לסרט שנסרק מהצד הלא נכון.';
+
+  @override
+  String get mirrorDetail => 'החלפת שמאל וימין';
+
+  @override
+  String get aspectLabel => 'צורה';
+
+  @override
+  String get aspectHelp =>
+      'הצורה שבה מוצגת המסגרת כולה. שנו אותה כשאנשים נראים צרים או רחבים מדי, כמו ב־DV וב־DVD רחבי מסך המסומנים כ־4:3.';
+
+  @override
+  String get asStored => 'כפי שנשמר';
+
+  @override
   String get trimTopLabel => 'חיתוך למעלה';
 
   @override
@@ -390,6 +441,25 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get soundNone => 'לסרטון הזה אין שמע, כך שאין מה לנקות.';
+
+  @override
+  String get channelsLabel => 'ערוצים';
+
+  @override
+  String get channelsHelp =>
+      'משתמש בערוץ אחד בשני הצדדים כשהשני שקט, מזמזם או מרשרש, או מערבב את שניהם לאחד.';
+
+  @override
+  String get channelsAsRecorded => 'כפי שהוקלט';
+
+  @override
+  String get channelsLeft => 'שמאל בלבד';
+
+  @override
+  String get channelsRight => 'ימין בלבד';
+
+  @override
+  String get channelsMix => 'ערבוב שניהם';
 
   @override
   String get rumbleLabel => 'רעש נמוך';

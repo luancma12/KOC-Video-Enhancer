@@ -223,6 +223,18 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'ความเร็วที่ถ่าย';
+
+  @override
+  String get recordedAtHelp =>
+      'อัตราเฟรมที่ใช้ถ่ายฟิล์ม มักเป็น 16 หรือ 18 สำหรับ 8 มม. ฟิล์มที่สแกนด้วยอัตราเฟรมสูงกว่าจะเล่นเร็วเกินไป ตัวเลือกนี้คืนภาพและเสียงสู่ความเร็วที่บันทึกไว้';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate เฟรมต่อวินาที';
+  }
+
+  @override
   String get heightLabel => 'ความสูง';
 
   @override
@@ -322,6 +334,44 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'หมุน';
+
+  @override
+  String get rotateHelp =>
+      'หมุนภาพที่ถ่ายหรือสแกนกลับด้าน ขอบดำและการตัดขอบจะเป็นไปตามภาพที่หมุนแล้ว';
+
+  @override
+  String get rotateNone => 'ไม่หมุน';
+
+  @override
+  String get rotateClockwise => '90° ตามเข็มนาฬิกา';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° ทวนเข็มนาฬิกา';
+
+  @override
+  String get mirrorLabel => 'กลับด้าน';
+
+  @override
+  String get mirrorHelp => 'พลิกภาพจากซ้ายไปขวา สำหรับฟิล์มที่สแกนผิดด้าน';
+
+  @override
+  String get mirrorDetail => 'สลับซ้ายและขวา';
+
+  @override
+  String get aspectLabel => 'รูปทรง';
+
+  @override
+  String get aspectHelp =>
+      'รูปทรงที่ใช้แสดงทั้งเฟรม เปลี่ยนเมื่อคนในภาพดูผอมหรือกว้างเกินไป เช่น DV และ DVD จอกว้างที่ระบุว่าเป็น 4:3';
+
+  @override
+  String get asStored => 'ตามที่บันทึกไว้';
+
+  @override
   String get trimTopLabel => 'ตัดขอบบน';
 
   @override
@@ -386,6 +436,25 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get soundNone => 'วิดีโอนี้ไม่มีเสียง จึงไม่มีอะไรให้ทำความสะอาด';
+
+  @override
+  String get channelsLabel => 'ช่องเสียง';
+
+  @override
+  String get channelsHelp =>
+      'ใช้ช่องเสียงเดียวทั้งสองข้างเมื่ออีกช่องเงียบ มีเสียงฮัม หรือเสียงแตก หรือผสมทั้งสองช่องเป็นช่องเดียว';
+
+  @override
+  String get channelsAsRecorded => 'ตามที่บันทึก';
+
+  @override
+  String get channelsLeft => 'ซ้ายเท่านั้น';
+
+  @override
+  String get channelsRight => 'ขวาเท่านั้น';
+
+  @override
+  String get channelsMix => 'ผสมทั้งสอง';
 
   @override
   String get rumbleLabel => 'เสียงครางต่ำ';

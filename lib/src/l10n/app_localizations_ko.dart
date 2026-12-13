@@ -217,6 +217,18 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => '촬영 속도';
+
+  @override
+  String get recordedAtHelp =>
+      '필름을 촬영한 프레임 속도로, 8mm는 보통 16이나 18입니다. 더 높은 프레임 속도로 스캔한 필름은 너무 빨리 재생되는데, 이 설정은 화면과 소리를 녹화된 속도로 되돌립니다.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '초당 $rate프레임';
+  }
+
+  @override
   String get heightLabel => '높이';
 
   @override
@@ -315,6 +327,43 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => '회전';
+
+  @override
+  String get rotateHelp => '거꾸로 촬영되거나 스캔된 화면을 돌립니다. 검은 테두리와 자르기는 돌린 화면을 따릅니다.';
+
+  @override
+  String get rotateNone => '없음';
+
+  @override
+  String get rotateClockwise => '시계 방향 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '반시계 방향 90°';
+
+  @override
+  String get mirrorLabel => '좌우 반전';
+
+  @override
+  String get mirrorHelp => '반대쪽에서 스캔한 필름을 위해 화면을 좌우로 뒤집습니다.';
+
+  @override
+  String get mirrorDetail => '왼쪽과 오른쪽 바꾸기';
+
+  @override
+  String get aspectLabel => '모양';
+
+  @override
+  String get aspectHelp =>
+      '전체 프레임이 표시되는 모양입니다. 4:3으로 표시된 와이드스크린 DV와 DVD처럼 사람이 너무 마르거나 넓어 보일 때 바꾸세요.';
+
+  @override
+  String get asStored => '저장된 그대로';
+
+  @override
   String get trimTopLabel => '위쪽 자르기';
 
   @override
@@ -378,6 +427,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get soundNone => '이 동영상에는 소리가 없어 정리할 것이 없습니다.';
+
+  @override
+  String get channelsLabel => '채널';
+
+  @override
+  String get channelsHelp =>
+      '한쪽 채널이 조용하거나 험이나 잡음이 있으면 다른 채널을 양쪽에 쓰거나, 두 채널을 하나로 섞습니다.';
+
+  @override
+  String get channelsAsRecorded => '녹음된 그대로';
+
+  @override
+  String get channelsLeft => '왼쪽만';
+
+  @override
+  String get channelsRight => '오른쪽만';
+
+  @override
+  String get channelsMix => '둘 다 섞기';
 
   @override
   String get rumbleLabel => '저음 소음';

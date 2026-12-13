@@ -140,6 +140,14 @@ class SettingsPanel extends StatelessWidget {
               onChanged: (v) =>
                   update(settings.copyWith(removeDuplicateFrames: v)),
             ),
+            ChoiceSetting(
+              label: l10n.recordedAtLabel,
+              help: l10n.recordedAtHelp,
+              value: settings.recordedAt,
+              values: FilmSpeed.values,
+              labelOf: (speed) => speed.localized(l10n),
+              onChanged: (v) => update(settings.copyWith(recordedAt: v)),
+            ),
           ],
         ),
         SettingsSection(
@@ -243,6 +251,29 @@ class SettingsPanel extends StatelessWidget {
           icon: Icons.crop,
           initiallyExpanded: false,
           children: [
+            ChoiceSetting(
+              label: l10n.rotateLabel,
+              help: l10n.rotateHelp,
+              value: settings.rotation,
+              values: Rotation.values,
+              labelOf: (rotation) => rotation.localized(l10n),
+              onChanged: (v) => update(settings.copyWith(rotation: v)),
+            ),
+            ToggleSetting(
+              label: l10n.mirrorLabel,
+              help: l10n.mirrorHelp,
+              detail: l10n.mirrorDetail,
+              value: settings.mirror,
+              onChanged: (v) => update(settings.copyWith(mirror: v)),
+            ),
+            ChoiceSetting(
+              label: l10n.aspectLabel,
+              help: l10n.aspectHelp,
+              value: settings.displayAspect,
+              values: DisplayAspect.values,
+              labelOf: (aspect) => aspect.localized(l10n),
+              onChanged: (v) => update(settings.copyWith(displayAspect: v)),
+            ),
             ToggleSetting(
               label: l10n.blackBordersLabel,
               help: l10n.blackBordersHelp,
@@ -568,6 +599,16 @@ class SoundSection extends StatelessWidget {
         if (analysis != null && !analysis.info.hasAudio)
           SettingNote(l10n.soundNone)
         else ...[
+          ChoiceSetting(
+            label: l10n.channelsLabel,
+            help: l10n.channelsHelp,
+            value: settings.channels,
+            values: SoundChannels.values,
+            labelOf: (channels) => channels.localized(l10n),
+            // A sound with one channel has nothing to choose from.
+            enabled: (analysis?.info.audioChannels ?? 2) >= 2,
+            onChanged: (v) => update(settings.copyWith(channels: v)),
+          ),
           ToggleSetting(
             label: l10n.rumbleLabel,
             help: l10n.rumbleHelp,

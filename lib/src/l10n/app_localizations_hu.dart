@@ -226,6 +226,18 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Felvételi sebesség';
+
+  @override
+  String get recordedAtHelp =>
+      'A képfrekvencia, amellyel a filmet felvették, 8 mm-nél gyakran 16 vagy 18. A nagyobb képfrekvenciával szkennelt film túl gyorsan fut; ez visszaállítja a képet és a hangot a felvétel sebességére.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate képkocka másodpercenként';
+  }
+
+  @override
   String get heightLabel => 'Magasság';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Forgatás';
+
+  @override
+  String get rotateHelp =>
+      'Elforgatja a rossz irányban felvett vagy szkennelt képet. A fekete keret és a vágás az elforgatott képhez igazodik.';
+
+  @override
+  String get rotateNone => 'Nincs';
+
+  @override
+  String get rotateClockwise => '90° az óramutató irányában';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° az óramutatóval szemben';
+
+  @override
+  String get mirrorLabel => 'Tükrözés';
+
+  @override
+  String get mirrorHelp =>
+      'Balról jobbra tükrözi a képet, a rossz oldaláról szkennelt filmhez.';
+
+  @override
+  String get mirrorDetail => 'Bal és jobb felcserélése';
+
+  @override
+  String get aspectLabel => 'Alak';
+
+  @override
+  String get aspectHelp =>
+      'Az alak, amelyben az egész képkocka megjelenik. Változtassa meg, ha az emberek túl vékonynak vagy túl szélesnek látszanak, mint a 4:3-nak jelölt szélesvásznú DV-n és DVD-n.';
+
+  @override
+  String get asStored => 'Ahogy tárolva van';
+
+  @override
   String get trimTopLabel => 'Vágás felül';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get soundNone =>
       'Ennek a videónak nincs hangja, így nincs mit tisztítani.';
+
+  @override
+  String get channelsLabel => 'Csatornák';
+
+  @override
+  String get channelsHelp =>
+      'Egy csatornát használ mindkét oldalon, ha a másik néma, brummog vagy recseg, vagy a kettőt egybekeveri.';
+
+  @override
+  String get channelsAsRecorded => 'Ahogy felvették';
+
+  @override
+  String get channelsLeft => 'Csak bal';
+
+  @override
+  String get channelsRight => 'Csak jobb';
+
+  @override
+  String get channelsMix => 'Mindkettő keverése';
 
   @override
   String get rumbleLabel => 'Dübörgés';

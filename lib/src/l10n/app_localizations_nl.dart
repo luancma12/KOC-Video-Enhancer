@@ -227,6 +227,18 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Opgenomen met';
+
+  @override
+  String get recordedAtHelp =>
+      'De beeldsnelheid waarmee de film is gedraaid, vaak 16 of 18 bij 8 mm. Een film die met een hogere beeldsnelheid is gescand speelt te snel af; dit brengt beeld en geluid terug naar de snelheid waarmee ze zijn opgenomen.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate beelden per seconde';
+  }
+
+  @override
   String get heightLabel => 'Hoogte';
 
   @override
@@ -330,6 +342,45 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Draaien';
+
+  @override
+  String get rotateHelp =>
+      'Draait een beeld dat verkeerd om is gefilmd of gescand. Zwarte randen en bijsnijden volgen het gedraaide beeld.';
+
+  @override
+  String get rotateNone => 'Geen';
+
+  @override
+  String get rotateClockwise => '90° met de klok mee';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° tegen de klok in';
+
+  @override
+  String get mirrorLabel => 'Spiegelen';
+
+  @override
+  String get mirrorHelp =>
+      'Spiegelt het beeld van links naar rechts, voor een film die van de verkeerde kant is gescand.';
+
+  @override
+  String get mirrorDetail => 'Links en rechts omwisselen';
+
+  @override
+  String get aspectLabel => 'Vorm';
+
+  @override
+  String get aspectHelp =>
+      'De vorm waarin het hele beeld wordt getoond. Wijzig deze als mensen te smal of te breed lijken, zoals bij breedbeeld-DV en -dvd die als 4:3 zijn gemarkeerd.';
+
+  @override
+  String get asStored => 'Zoals opgeslagen';
+
+  @override
   String get trimTopLabel => 'Boven bijsnijden';
 
   @override
@@ -396,6 +447,25 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get soundNone =>
       'Deze video heeft geen geluid, dus er valt niets op te schonen.';
+
+  @override
+  String get channelsLabel => 'Kanalen';
+
+  @override
+  String get channelsHelp =>
+      'Gebruikt één kanaal aan beide kanten als het andere stil is, bromt of kraakt, of mengt beide tot één.';
+
+  @override
+  String get channelsAsRecorded => 'Zoals opgenomen';
+
+  @override
+  String get channelsLeft => 'Alleen links';
+
+  @override
+  String get channelsRight => 'Alleen rechts';
+
+  @override
+  String get channelsMix => 'Beide mengen';
 
   @override
   String get rumbleLabel => 'Gerommel';

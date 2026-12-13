@@ -85,6 +85,7 @@ void main() {
       });
       expect((upright.width, upright.height), (1080, 1920));
       expect(upright.sampleAspectRatio, closeTo(0.75, 0.001));
+      expect(upright.audioChannels, 2);
       final tagged = info({
         'tags': {'rotate': '270'},
       });

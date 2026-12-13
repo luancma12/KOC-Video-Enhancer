@@ -227,6 +227,18 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Inspelad med';
+
+  @override
+  String get recordedAtHelp =>
+      'Bildfrekvensen filmen spelades in med, ofta 16 eller 18 för 8 mm. En film som skannats med högre bildfrekvens spelas för fort; detta återställer bild och ljud till den hastighet de spelades in med.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate bildrutor per sekund';
+  }
+
+  @override
   String get heightLabel => 'Höjd';
 
   @override
@@ -327,6 +339,45 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Rotera';
+
+  @override
+  String get rotateHelp =>
+      'Vrider en bild som filmats eller skannats åt fel håll. Svarta kanter och beskärning följer den vridna bilden.';
+
+  @override
+  String get rotateNone => 'Ingen';
+
+  @override
+  String get rotateClockwise => '90° medurs';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° moturs';
+
+  @override
+  String get mirrorLabel => 'Spegelvänd';
+
+  @override
+  String get mirrorHelp =>
+      'Vänder bilden från vänster till höger, för en film som skannats från fel sida.';
+
+  @override
+  String get mirrorDetail => 'Byt vänster och höger';
+
+  @override
+  String get aspectLabel => 'Form';
+
+  @override
+  String get aspectHelp =>
+      'Formen hela bilden visas i. Ändra den när folk ser för smala eller för breda ut, som på bredbilds-DV och -DVD som är märkta 4:3.';
+
+  @override
+  String get asStored => 'Som sparad';
+
+  @override
   String get trimTopLabel => 'Beskär överkant';
 
   @override
@@ -393,6 +444,25 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get soundNone =>
       'Den här videon har inget ljud, så det finns inget att rensa.';
+
+  @override
+  String get channelsLabel => 'Kanaler';
+
+  @override
+  String get channelsHelp =>
+      'Använder en kanal på båda sidor när den andra är tyst, brummar eller sprakar, eller blandar båda till en.';
+
+  @override
+  String get channelsAsRecorded => 'Som inspelat';
+
+  @override
+  String get channelsLeft => 'Bara vänster';
+
+  @override
+  String get channelsRight => 'Bara höger';
+
+  @override
+  String get channelsMix => 'Blanda båda';
 
   @override
   String get rumbleLabel => 'Muller';

@@ -225,6 +225,18 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Quay ở tốc độ';
+
+  @override
+  String get recordedAtHelp =>
+      'Tốc độ khung hình khi quay phim, thường là 16 hoặc 18 với phim 8 mm. Phim được quét ở tốc độ khung hình cao hơn sẽ chạy quá nhanh; tùy chọn này đưa hình và tiếng về tốc độ lúc ghi.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate khung hình/giây';
+  }
+
+  @override
   String get heightLabel => 'Chiều cao';
 
   @override
@@ -324,6 +336,45 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Xoay';
+
+  @override
+  String get rotateHelp =>
+      'Xoay hình được quay hoặc quét ngược chiều. Viền đen và phần cắt theo hình đã xoay.';
+
+  @override
+  String get rotateNone => 'Không';
+
+  @override
+  String get rotateClockwise => '90° theo chiều kim đồng hồ';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° ngược chiều kim đồng hồ';
+
+  @override
+  String get mirrorLabel => 'Lật gương';
+
+  @override
+  String get mirrorHelp =>
+      'Lật hình từ trái sang phải, cho phim được quét từ mặt sai.';
+
+  @override
+  String get mirrorDetail => 'Đổi trái và phải';
+
+  @override
+  String get aspectLabel => 'Hình dạng';
+
+  @override
+  String get aspectHelp =>
+      'Hình dạng hiển thị của toàn khung hình. Hãy đổi khi người trông quá gầy hoặc quá rộng, như DV và DVD màn ảnh rộng bị đánh dấu là 4:3.';
+
+  @override
+  String get asStored => 'Như khi lưu';
+
+  @override
   String get trimTopLabel => 'Cắt trên';
 
   @override
@@ -390,6 +441,25 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get soundNone =>
       'Video này không có âm thanh, nên không có gì để làm sạch.';
+
+  @override
+  String get channelsLabel => 'Kênh';
+
+  @override
+  String get channelsHelp =>
+      'Dùng một kênh cho cả hai bên khi kênh kia im lặng, ù hoặc rè, hoặc trộn cả hai thành một.';
+
+  @override
+  String get channelsAsRecorded => 'Như khi ghi';
+
+  @override
+  String get channelsLeft => 'Chỉ trái';
+
+  @override
+  String get channelsRight => 'Chỉ phải';
+
+  @override
+  String get channelsMix => 'Trộn cả hai';
 
   @override
   String get rumbleLabel => 'Tiếng ù trầm';

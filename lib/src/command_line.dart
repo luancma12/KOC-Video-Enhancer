@@ -208,7 +208,7 @@ Future<int> runCommandLine(
   final plan = compare
       ? builder.previewClipPlan(
           position: range.startOr(Duration.zero),
-          length: builder.outputDuration,
+          length: builder.sourceDuration,
           outputPath: output,
           disposable: false,
         )
@@ -474,7 +474,8 @@ void _describe(
     )
     ..writeln(
       'Output: ${geometry.width}x${geometry.height}, '
-      '${geometry.frameRate.toStringAsFixed(2)} frames per second',
+      '${(builder.recordedFrameRate ?? geometry.frameRate).toStringAsFixed(2)} '
+      'frames per second',
     )
     ..writeln('Stabilizer: ${builder.stabilizer.name}')
     ..writeln(

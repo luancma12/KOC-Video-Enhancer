@@ -229,6 +229,18 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Скорость съёмки';
+
+  @override
+  String get recordedAtHelp =>
+      'Частота кадров, с которой снят фильм, для 8 мм часто 16 или 18. Плёнка, отсканированная с большей частотой, идёт слишком быстро; это возвращает изображение и звук к скорости записи.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate кадр/с';
+  }
+
+  @override
   String get heightLabel => 'Высота';
 
   @override
@@ -331,6 +343,45 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Поворот';
+
+  @override
+  String get rotateHelp =>
+      'Поворачивает изображение, снятое или отсканированное не той стороной. Чёрные поля и обрезка следуют повёрнутому изображению.';
+
+  @override
+  String get rotateNone => 'Нет';
+
+  @override
+  String get rotateClockwise => '90° по часовой стрелке';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° против часовой стрелки';
+
+  @override
+  String get mirrorLabel => 'Зеркально';
+
+  @override
+  String get mirrorHelp =>
+      'Отражает изображение слева направо, для плёнки, отсканированной не с той стороны.';
+
+  @override
+  String get mirrorDetail => 'Поменять левую и правую стороны';
+
+  @override
+  String get aspectLabel => 'Форма';
+
+  @override
+  String get aspectHelp =>
+      'Форма, в которой показывается весь кадр. Измените её, если люди выглядят слишком узкими или широкими, как на широкоэкранных DV и DVD с пометкой 4:3.';
+
+  @override
+  String get asStored => 'Как сохранено';
+
+  @override
   String get trimTopLabel => 'Обрезать сверху';
 
   @override
@@ -396,6 +447,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get soundNone => 'В этом видео нет звука, так что очищать нечего.';
+
+  @override
+  String get channelsLabel => 'Каналы';
+
+  @override
+  String get channelsHelp =>
+      'Использует один канал с обеих сторон, когда другой молчит, гудит или трещит, или смешивает оба в один.';
+
+  @override
+  String get channelsAsRecorded => 'Как записано';
+
+  @override
+  String get channelsLeft => 'Только левый';
+
+  @override
+  String get channelsRight => 'Только правый';
+
+  @override
+  String get channelsMix => 'Смешать оба';
 
   @override
   String get rumbleLabel => 'Рокот';

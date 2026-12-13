@@ -225,6 +225,18 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'عکس بندی کی رفتار';
+
+  @override
+  String get recordedAtHelp =>
+      'وہ فریم ریٹ جس پر فلم بنائی گئی، 8 mm کے لیے اکثر 16 یا 18۔ زیادہ فریم ریٹ پر اسکین کی گئی فلم بہت تیز چلتی ہے؛ یہ تصویر اور آواز کو ان کی ریکارڈنگ کی رفتار پر واپس لاتا ہے۔';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate فریم فی سیکنڈ';
+  }
+
+  @override
   String get heightLabel => 'اونچائی';
 
   @override
@@ -325,6 +337,45 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'گھمائیں';
+
+  @override
+  String get rotateHelp =>
+      'الٹی سمت میں فلمائی یا اسکین کی گئی تصویر کو گھماتا ہے۔ سیاہ پٹیاں اور کٹائی گھمائی گئی تصویر کے مطابق ہوتی ہیں۔';
+
+  @override
+  String get rotateNone => 'کوئی نہیں';
+
+  @override
+  String get rotateClockwise => 'گھڑی کی سمت میں 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => 'گھڑی کی الٹی سمت میں 90°';
+
+  @override
+  String get mirrorLabel => 'آئینہ';
+
+  @override
+  String get mirrorHelp =>
+      'تصویر کو بائیں سے دائیں پلٹتا ہے، اس فلم کے لیے جو غلط طرف سے اسکین ہوئی ہو۔';
+
+  @override
+  String get mirrorDetail => 'بایاں اور دایاں بدلیں';
+
+  @override
+  String get aspectLabel => 'شکل';
+
+  @override
+  String get aspectHelp =>
+      'وہ شکل جس میں پورا فریم دکھایا جاتا ہے۔ جب لوگ بہت پتلے یا بہت چوڑے دکھیں تو اسے بدلیں، جیسے 4:3 نشان زدہ وائڈ اسکرین DV اور DVD میں۔';
+
+  @override
+  String get asStored => 'جیسا محفوظ ہے';
+
+  @override
   String get trimTopLabel => 'اوپر سے کاٹیں';
 
   @override
@@ -391,6 +442,25 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get soundNone =>
       'اس ویڈیو میں آواز نہیں ہے، اس لیے صاف کرنے کو کچھ نہیں۔';
+
+  @override
+  String get channelsLabel => 'چینل';
+
+  @override
+  String get channelsHelp =>
+      'جب دوسرا چینل خاموش ہو، بھنبھنائے یا چٹخے تو ایک چینل دونوں طرف استعمال کرتا ہے، یا دونوں کو ملا کر ایک کرتا ہے۔';
+
+  @override
+  String get channelsAsRecorded => 'جیسا ریکارڈ ہوا';
+
+  @override
+  String get channelsLeft => 'صرف بایاں';
+
+  @override
+  String get channelsRight => 'صرف دایاں';
+
+  @override
+  String get channelsMix => 'دونوں ملائیں';
 
   @override
   String get rumbleLabel => 'گڑگڑاہٹ';

@@ -226,6 +226,18 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'যে গতিতে তোলা';
+
+  @override
+  String get recordedAtHelp =>
+      'ফিল্মটি যে ফ্রেম রেটে তোলা হয়েছিল, 8 mm-এ প্রায়ই 16 বা 18। বেশি ফ্রেম রেটে স্ক্যান করা ফিল্ম খুব দ্রুত চলে; এটি ছবি আর শব্দকে রেকর্ডের গতিতে ফিরিয়ে আনে।';
+
+  @override
+  String recordedAtRate(int rate) {
+    return 'প্রতি সেকেন্ডে $rate ফ্রেম';
+  }
+
+  @override
   String get heightLabel => 'উচ্চতা';
 
   @override
@@ -326,6 +338,45 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'ঘোরান';
+
+  @override
+  String get rotateHelp =>
+      'ভুল দিকে তোলা বা স্ক্যান করা ছবি ঘুরিয়ে দেয়। কালো পাড় আর ছাঁটাই ঘোরানো ছবি অনুযায়ী হয়।';
+
+  @override
+  String get rotateNone => 'কিছু না';
+
+  @override
+  String get rotateClockwise => 'ঘড়ির কাঁটার দিকে 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => 'ঘড়ির কাঁটার উল্টো দিকে 90°';
+
+  @override
+  String get mirrorLabel => 'আয়না';
+
+  @override
+  String get mirrorHelp =>
+      'ছবিকে বাঁ থেকে ডানে উল্টে দেয়, ভুল দিক থেকে স্ক্যান করা ফিল্মের জন্য।';
+
+  @override
+  String get mirrorDetail => 'বাঁ আর ডান উল্টান';
+
+  @override
+  String get aspectLabel => 'আকার';
+
+  @override
+  String get aspectHelp =>
+      'পুরো ফ্রেম যে আকারে দেখানো হয়। মানুষকে বেশি রোগা বা বেশি চওড়া দেখালে বদলান, যেমন 4:3 চিহ্নিত ওয়াইডস্ক্রিন DV ও DVD-তে।';
+
+  @override
+  String get asStored => 'যেমন সংরক্ষিত';
+
+  @override
   String get trimTopLabel => 'ওপরে ছাঁটুন';
 
   @override
@@ -391,6 +442,25 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get soundNone =>
       'এই ভিডিওতে কোনো শব্দ নেই, তাই পরিষ্কার করার কিছু নেই।';
+
+  @override
+  String get channelsLabel => 'চ্যানেল';
+
+  @override
+  String get channelsHelp =>
+      'অন্যটি নীরব হলে, হাম বা কড়কড় করলে একটি চ্যানেল দুই দিকেই ব্যবহার করে, অথবা দুটোকে মিশিয়ে এক করে।';
+
+  @override
+  String get channelsAsRecorded => 'যেমন রেকর্ড করা';
+
+  @override
+  String get channelsLeft => 'শুধু বাঁ';
+
+  @override
+  String get channelsRight => 'শুধু ডান';
+
+  @override
+  String get channelsMix => 'দুটো মেশান';
 
   @override
   String get rumbleLabel => 'গুমগুম শব্দ';

@@ -227,6 +227,18 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'చిత్రీకరణ వేగం';
+
+  @override
+  String get recordedAtHelp =>
+      'ఫిల్మ్‌ను చిత్రీకరించిన ఫ్రేమ్ రేటు, 8 mm కి తరచుగా 16 లేదా 18. ఎక్కువ ఫ్రేమ్ రేటుతో స్కాన్ చేసిన ఫిల్మ్ మరీ వేగంగా నడుస్తుంది; ఇది చిత్రాన్ని, ధ్వనిని రికార్డ్ చేసిన వేగానికి తెస్తుంది.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return 'సెకనుకు $rate ఫ్రేమ్‌లు';
+  }
+
+  @override
   String get heightLabel => 'ఎత్తు';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'తిప్పు';
+
+  @override
+  String get rotateHelp =>
+      'తప్పు దిశలో చిత్రీకరించిన లేదా స్కాన్ చేసిన చిత్రాన్ని తిప్పుతుంది. నల్ల అంచులు, కత్తిరింపులు తిప్పిన చిత్రాన్ని అనుసరిస్తాయి.';
+
+  @override
+  String get rotateNone => 'ఏదీ లేదు';
+
+  @override
+  String get rotateClockwise => 'సవ్యదిశలో 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => 'అపసవ్యదిశలో 90°';
+
+  @override
+  String get mirrorLabel => 'అద్దం';
+
+  @override
+  String get mirrorHelp =>
+      'తప్పు వైపు నుంచి స్కాన్ చేసిన ఫిల్మ్ కోసం, చిత్రాన్ని ఎడమ నుంచి కుడికి తిప్పుతుంది.';
+
+  @override
+  String get mirrorDetail => 'ఎడమ, కుడి మార్చు';
+
+  @override
+  String get aspectLabel => 'ఆకారం';
+
+  @override
+  String get aspectHelp =>
+      'పూర్తి ఫ్రేమ్ చూపబడే ఆకారం. 4:3 అని గుర్తించిన వైడ్‌స్క్రీన్ DV, DVD లలో లాగా మనుషులు మరీ సన్నగా లేదా వెడల్పుగా కనిపిస్తే దీన్ని మార్చండి.';
+
+  @override
+  String get asStored => 'భద్రపరిచినట్లే';
+
+  @override
   String get trimTopLabel => 'పైన కత్తిరించు';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get soundNone =>
       'ఈ వీడియోలో ధ్వని లేదు, కాబట్టి శుభ్రం చేయడానికి ఏమీ లేదు.';
+
+  @override
+  String get channelsLabel => 'ఛానెల్‌లు';
+
+  @override
+  String get channelsHelp =>
+      'మరో ఛానెల్ నిశ్శబ్దంగా ఉన్నా, హమ్ లేదా చిటపట ఉన్నా ఒక ఛానెల్‌ను రెండు వైపులా వాడుతుంది, లేదా రెండింటినీ ఒకటిగా కలుపుతుంది.';
+
+  @override
+  String get channelsAsRecorded => 'రికార్డ్ చేసినట్లే';
+
+  @override
+  String get channelsLeft => 'ఎడమ మాత్రమే';
+
+  @override
+  String get channelsRight => 'కుడి మాత్రమే';
+
+  @override
+  String get channelsMix => 'రెండూ కలుపు';
 
   @override
   String get rumbleLabel => 'గురగుర';

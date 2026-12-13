@@ -227,6 +227,18 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Direkam pada';
+
+  @override
+  String get recordedAtHelp =>
+      'Frame rate saat film direkam, sering 16 atau 18 untuk 8 mm. Film yang dipindai pada frame rate lebih tinggi diputar terlalu cepat; ini mengembalikan gambar dan suara ke kecepatan saat direkam.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate frame per detik';
+  }
+
+  @override
   String get heightLabel => 'Tinggi';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Putar';
+
+  @override
+  String get rotateHelp =>
+      'Memutar gambar yang direkam atau dipindai terbalik. Tepi hitam dan potongan mengikuti gambar yang sudah diputar.';
+
+  @override
+  String get rotateNone => 'Tidak ada';
+
+  @override
+  String get rotateClockwise => '90° searah jarum jam';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° berlawanan arah jarum jam';
+
+  @override
+  String get mirrorLabel => 'Cermin';
+
+  @override
+  String get mirrorHelp =>
+      'Membalik gambar dari kiri ke kanan, untuk film yang dipindai dari sisi yang salah.';
+
+  @override
+  String get mirrorDetail => 'Tukar kiri dan kanan';
+
+  @override
+  String get aspectLabel => 'Bentuk';
+
+  @override
+  String get aspectHelp =>
+      'Bentuk tampilan seluruh frame. Ubah bila orang tampak terlalu kurus atau terlalu lebar, seperti pada DV dan DVD layar lebar yang ditandai 4:3.';
+
+  @override
+  String get asStored => 'Sesuai simpanan';
+
+  @override
   String get trimTopLabel => 'Potong atas';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get soundNone =>
       'Video ini tidak memiliki suara, jadi tidak ada yang perlu dibersihkan.';
+
+  @override
+  String get channelsLabel => 'Kanal';
+
+  @override
+  String get channelsHelp =>
+      'Memakai satu kanal di kedua sisi bila kanal lainnya senyap, berdengung, atau berderak, atau mencampur keduanya menjadi satu.';
+
+  @override
+  String get channelsAsRecorded => 'Sesuai rekaman';
+
+  @override
+  String get channelsLeft => 'Kiri saja';
+
+  @override
+  String get channelsRight => 'Kanan saja';
+
+  @override
+  String get channelsMix => 'Campur keduanya';
 
   @override
   String get rumbleLabel => 'Gemuruh';

@@ -227,6 +227,18 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Filmet med';
+
+  @override
+  String get recordedAtHelp =>
+      'Bildefrekvensen filmen ble tatt opp med, ofte 16 eller 18 for 8 mm. En film som er skannet med høyere bildefrekvens spiller for fort; dette bringer bilde og lyd tilbake til hastigheten de ble tatt opp med.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate bilder per sekund';
+  }
+
+  @override
   String get heightLabel => 'Høyde';
 
   @override
@@ -327,6 +339,45 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Roter';
+
+  @override
+  String get rotateHelp =>
+      'Snur et bilde som er filmet eller skannet feil vei. Svarte kanter og beskjæring følger det snudde bildet.';
+
+  @override
+  String get rotateNone => 'Ingen';
+
+  @override
+  String get rotateClockwise => '90° med klokken';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° mot klokken';
+
+  @override
+  String get mirrorLabel => 'Speilvend';
+
+  @override
+  String get mirrorHelp =>
+      'Snur bildet fra venstre mot høyre, for en film som er skannet fra feil side.';
+
+  @override
+  String get mirrorDetail => 'Bytt venstre og høyre';
+
+  @override
+  String get aspectLabel => 'Form';
+
+  @override
+  String get aspectHelp =>
+      'Formen hele bildet vises i. Endre den når folk ser for tynne eller for brede ut, som på widescreen-DV og -DVD som er merket som 4:3.';
+
+  @override
+  String get asStored => 'Som lagret';
+
+  @override
   String get trimTopLabel => 'Beskjær topp';
 
   @override
@@ -393,6 +444,25 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get soundNone =>
       'Denne videoen har ikke lyd, så det er ingenting å rense.';
+
+  @override
+  String get channelsLabel => 'Kanaler';
+
+  @override
+  String get channelsHelp =>
+      'Bruker én kanal på begge sider når den andre er stille, brummer eller knitrer, eller blander begge til én.';
+
+  @override
+  String get channelsAsRecorded => 'Som tatt opp';
+
+  @override
+  String get channelsLeft => 'Bare venstre';
+
+  @override
+  String get channelsRight => 'Bare høyre';
+
+  @override
+  String get channelsMix => 'Bland begge';
 
   @override
   String get rumbleLabel => 'Rumling';

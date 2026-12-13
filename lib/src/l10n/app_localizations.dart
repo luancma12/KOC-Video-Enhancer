@@ -530,6 +530,24 @@ abstract class AppLocalizations {
   /// **'{cycle, plural, one{One in {cycle} frame is a repeat} other{One in {cycle} frames is a repeat}}'**
   String cadenceFound(int cycle);
 
+  /// No description provided for @recordedAtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded at'**
+  String get recordedAtLabel;
+
+  /// No description provided for @recordedAtHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The frame rate the film was shot at, often 16 or 18 for 8 mm. A film scanned at a higher frame rate plays too fast; this brings the picture and the sound back to the speed they were recorded at.'**
+  String get recordedAtHelp;
+
+  /// A frame rate that a film was shot at, for example 18 frames per second.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} frames per second'**
+  String recordedAtRate(int rate);
+
   /// No description provided for @heightLabel.
   ///
   /// In en, this message translates to:
@@ -704,6 +722,78 @@ abstract class AppLocalizations {
   /// **'Picture is {width} x {height}'**
   String blackBordersFound(int width, int height);
 
+  /// No description provided for @rotateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get rotateLabel;
+
+  /// No description provided for @rotateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns a picture that was filmed or scanned the wrong way round. Black borders and trims follow the turned picture.'**
+  String get rotateHelp;
+
+  /// No description provided for @rotateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get rotateNone;
+
+  /// No description provided for @rotateClockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'90° clockwise'**
+  String get rotateClockwise;
+
+  /// No description provided for @rotateUpsideDown.
+  ///
+  /// In en, this message translates to:
+  /// **'180°'**
+  String get rotateUpsideDown;
+
+  /// No description provided for @rotateCounterclockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'90° counterclockwise'**
+  String get rotateCounterclockwise;
+
+  /// No description provided for @mirrorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror'**
+  String get mirrorLabel;
+
+  /// No description provided for @mirrorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Flips the picture from left to right, for a film that was scanned from the wrong side.'**
+  String get mirrorHelp;
+
+  /// No description provided for @mirrorDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip left and right'**
+  String get mirrorDetail;
+
+  /// No description provided for @aspectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get aspectLabel;
+
+  /// The shape of the picture as width to height, with the choices As stored, 4:3 and 16:9.
+  ///
+  /// In en, this message translates to:
+  /// **'The shape the whole frame is shown in. Change it when people look too thin or too wide, as on widescreen DV and DVD that is marked as 4:3.'**
+  String get aspectHelp;
+
+  /// Keeps the shape or the frame rate the movie is stored with.
+  ///
+  /// In en, this message translates to:
+  /// **'As stored'**
+  String get asStored;
+
   /// No description provided for @trimTopLabel.
   ///
   /// In en, this message translates to:
@@ -829,6 +919,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This movie has no sound, so there is nothing to clean.'**
   String get soundNone;
+
+  /// No description provided for @channelsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get channelsLabel;
+
+  /// No description provided for @channelsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses one channel on both sides when the other is silent, hums or crackles, or mixes both into one.'**
+  String get channelsHelp;
+
+  /// No description provided for @channelsAsRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'As recorded'**
+  String get channelsAsRecorded;
+
+  /// No description provided for @channelsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left only'**
+  String get channelsLeft;
+
+  /// No description provided for @channelsRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right only'**
+  String get channelsRight;
+
+  /// No description provided for @channelsMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix both'**
+  String get channelsMix;
 
   /// No description provided for @rumbleLabel.
   ///

@@ -225,6 +225,18 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Natočeno při';
+
+  @override
+  String get recordedAtHelp =>
+      'Snímková frekvence, při které byl film natočen, u 8 mm často 16 nebo 18. Film naskenovaný při vyšší frekvenci běží příliš rychle; tímto se obraz i zvuk vrátí na rychlost, při které byly nahrány.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate snímků za sekundu';
+  }
+
+  @override
   String get heightLabel => 'Výška';
 
   @override
@@ -325,6 +337,45 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Otočit';
+
+  @override
+  String get rotateHelp =>
+      'Otočí obraz, který byl natočen nebo naskenován obráceně. Černé okraje a ořezy se řídí otočeným obrazem.';
+
+  @override
+  String get rotateNone => 'Žádné';
+
+  @override
+  String get rotateClockwise => '90° po směru hodin';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° proti směru hodin';
+
+  @override
+  String get mirrorLabel => 'Zrcadlit';
+
+  @override
+  String get mirrorHelp =>
+      'Převrátí obraz zleva doprava, pro film naskenovaný z nesprávné strany.';
+
+  @override
+  String get mirrorDetail => 'Prohodit levou a pravou stranu';
+
+  @override
+  String get aspectLabel => 'Tvar';
+
+  @override
+  String get aspectHelp =>
+      'Tvar, ve kterém se zobrazí celý snímek. Změňte ho, když lidé vypadají příliš úzcí nebo širocí, jako u širokoúhlého DV a DVD označeného jako 4:3.';
+
+  @override
+  String get asStored => 'Jak je uloženo';
+
+  @override
   String get trimTopLabel => 'Oříznout nahoře';
 
   @override
@@ -390,6 +441,25 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get soundNone => 'Toto video nemá zvuk, takže není co čistit.';
+
+  @override
+  String get channelsLabel => 'Kanály';
+
+  @override
+  String get channelsHelp =>
+      'Použije jeden kanál na obou stranách, když je druhý tichý, bručí nebo praská, nebo oba smíchá do jednoho.';
+
+  @override
+  String get channelsAsRecorded => 'Jak bylo nahráno';
+
+  @override
+  String get channelsLeft => 'Jen levý';
+
+  @override
+  String get channelsRight => 'Jen pravý';
+
+  @override
+  String get channelsMix => 'Smíchat oba';
 
   @override
   String get rumbleLabel => 'Dunění';

@@ -225,6 +225,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Çekim hızı';
+
+  @override
+  String get recordedAtHelp =>
+      'Filmin çekildiği kare hızı, 8 mm için çoğunlukla 16 ya da 18. Daha yüksek kare hızıyla taranan film fazla hızlı oynar; bu, görüntüyü ve sesi kaydedildikleri hıza geri getirir.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return 'saniyede $rate kare';
+  }
+
+  @override
   String get heightLabel => 'Yükseklik';
 
   @override
@@ -326,6 +338,45 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Döndür';
+
+  @override
+  String get rotateHelp =>
+      'Ters çekilmiş ya da taranmış bir görüntüyü döndürür. Siyah kenarlar ve kırpmalar döndürülmüş görüntüye göre uygulanır.';
+
+  @override
+  String get rotateNone => 'Yok';
+
+  @override
+  String get rotateClockwise => 'Saat yönünde 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => 'Saat yönünün tersine 90°';
+
+  @override
+  String get mirrorLabel => 'Ayna';
+
+  @override
+  String get mirrorHelp =>
+      'Yanlış taraftan taranmış bir film için görüntüyü soldan sağa çevirir.';
+
+  @override
+  String get mirrorDetail => 'Sol ve sağı değiştir';
+
+  @override
+  String get aspectLabel => 'Biçim';
+
+  @override
+  String get aspectHelp =>
+      'Karenin tamamının gösterildiği biçim. 4:3 olarak işaretlenmiş geniş ekran DV ve DVD\'lerde olduğu gibi insanlar fazla ince ya da geniş görünüyorsa değiştirin.';
+
+  @override
+  String get asStored => 'Kaydedildiği gibi';
+
+  @override
   String get trimTopLabel => 'Üstten kırp';
 
   @override
@@ -392,6 +443,25 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get soundNone =>
       'Bu videonun sesi yok, bu yüzden temizlenecek bir şey yok.';
+
+  @override
+  String get channelsLabel => 'Kanallar';
+
+  @override
+  String get channelsHelp =>
+      'Diğeri sessiz olduğunda, uğuldadığında ya da cızırdadığında tek bir kanalı iki tarafta da kullanır ya da ikisini bire karıştırır.';
+
+  @override
+  String get channelsAsRecorded => 'Kaydedildiği gibi';
+
+  @override
+  String get channelsLeft => 'Yalnızca sol';
+
+  @override
+  String get channelsRight => 'Yalnızca sağ';
+
+  @override
+  String get channelsMix => 'İkisini karıştır';
 
   @override
   String get rumbleLabel => 'Gümbürtü';

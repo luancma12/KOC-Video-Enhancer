@@ -228,6 +228,18 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'سرعت فیلم‌برداری';
+
+  @override
+  String get recordedAtHelp =>
+      'نرخ فریمی که فیلم با آن گرفته شده، برای 8 میلی‌متری اغلب 16 یا 18. فیلمی که با نرخ بالاتر اسکن شده تند پخش می‌شود؛ این گزینه تصویر و صدا را به سرعتی که ضبط شده‌اند برمی‌گرداند.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate فریم در ثانیه';
+  }
+
+  @override
   String get heightLabel => 'ارتفاع';
 
   @override
@@ -329,6 +341,45 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'چرخش';
+
+  @override
+  String get rotateHelp =>
+      'تصویری را که وارونه فیلم‌برداری یا اسکن شده می‌چرخاند. حاشیه‌های سیاه و برش‌ها از تصویر چرخیده پیروی می‌کنند.';
+
+  @override
+  String get rotateNone => 'هیچ';
+
+  @override
+  String get rotateClockwise => '۹۰° ساعتگرد';
+
+  @override
+  String get rotateUpsideDown => '۱۸۰°';
+
+  @override
+  String get rotateCounterclockwise => '۹۰° پادساعتگرد';
+
+  @override
+  String get mirrorLabel => 'آینه';
+
+  @override
+  String get mirrorHelp =>
+      'تصویر را از چپ به راست برمی‌گرداند، برای فیلمی که از سمت اشتباه اسکن شده است.';
+
+  @override
+  String get mirrorDetail => 'جابه‌جایی چپ و راست';
+
+  @override
+  String get aspectLabel => 'شکل';
+
+  @override
+  String get aspectHelp =>
+      'شکلی که کل کادر با آن نمایش داده می‌شود. وقتی آدم‌ها بیش از حد لاغر یا پهن به نظر می‌رسند تغییرش دهید، مانند DV و DVD عریضی که 4:3 علامت خورده‌اند.';
+
+  @override
+  String get asStored => 'همان‌طور که ذخیره شده';
+
+  @override
   String get trimTopLabel => 'برش بالا';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get soundNone => 'این ویدیو صدا ندارد، پس چیزی برای پاک‌سازی نیست.';
+
+  @override
+  String get channelsLabel => 'کانال‌ها';
+
+  @override
+  String get channelsHelp =>
+      'وقتی یک کانال بی‌صدا است، وزوز یا خش‌خش دارد، کانال دیگر را در هر دو طرف به کار می‌برد، یا هر دو را در یکی ترکیب می‌کند.';
+
+  @override
+  String get channelsAsRecorded => 'همان‌طور که ضبط شده';
+
+  @override
+  String get channelsLeft => 'فقط چپ';
+
+  @override
+  String get channelsRight => 'فقط راست';
+
+  @override
+  String get channelsMix => 'ترکیب هر دو';
 
   @override
   String get rumbleLabel => 'غرش';

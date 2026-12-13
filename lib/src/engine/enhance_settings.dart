@@ -65,6 +65,69 @@ enum StabilizeEdges {
   final String label;
 }
 
+/// How far the picture is turned, clockwise.
+enum Rotation {
+  none('None', 0),
+  clockwise('90° clockwise', 90),
+  upsideDown('180°', 180),
+  counterclockwise('90° counterclockwise', 270);
+
+  const Rotation(this.label, this.degrees);
+
+  final String label;
+  final int degrees;
+
+  /// Whether the picture turns on its side, which swaps its width and
+  /// height.
+  bool get turnsSideways => degrees == 90 || degrees == 270;
+}
+
+/// The shape the whole frame is shown in, which corrects a movie whose
+/// pixels are stored with the wrong shape.
+enum DisplayAspect {
+  original('As stored', null),
+  ratio4x3('4:3', 4 / 3),
+  ratio16x9('16:9', 16 / 9);
+
+  const DisplayAspect(this.label, this.ratio);
+
+  final String label;
+
+  /// The width of the frame divided by its height, null to keep the shape
+  /// the movie is stored with.
+  final double? ratio;
+}
+
+/// The frame rate a film was shot at, which plays it back at the speed it
+/// was recorded with when it was scanned at another frame rate.
+enum FilmSpeed {
+  asStored('As stored', null),
+  fps16('16 frames per second', 16),
+  fps18('18 frames per second', 18),
+  fps24('24 frames per second', 24);
+
+  const FilmSpeed(this.label, this.framesPerSecond);
+
+  final String label;
+
+  /// The frame rate the film was shot at, null to keep the frame rate the
+  /// movie is stored with.
+  final int? framesPerSecond;
+}
+
+/// Which channels of the sound are kept, for a recording with one silent or
+/// noisy channel.
+enum SoundChannels {
+  asRecorded('As recorded'),
+  left('Left only'),
+  right('Right only'),
+  mix('Mix both');
+
+  const SoundChannels(this.label);
+
+  final String label;
+}
+
 /// Which notches remove the hum of the power grid and its overtones.
 enum MainsHum {
   off('Off', null),
@@ -139,7 +202,11 @@ class EnhanceSettings {
     this.trimRight = 0,
     this.trimBottom = 0,
     this.deinterlace = DeinterlaceMode.auto,
+    this.rotation = Rotation.none,
+    this.mirror = false,
+    this.displayAspect = DisplayAspect.original,
     this.removeDuplicateFrames = true,
+    this.recordedAt = FilmSpeed.asStored,
     this.stabilize = 0,
     this.stabilizeEdges = StabilizeEdges.zoom,
     this.denoise = 0,
@@ -165,6 +232,7 @@ class EnhanceSettings {
     this.look = Look.none,
     this.lookStrength = 100,
     this.customLut = '',
+    this.channels = SoundChannels.asRecorded,
     this.removeRumble = false,
     this.mainsHum = MainsHum.off,
     this.hissReduction = 0,
@@ -601,10 +669,18 @@ class EnhanceSettings {
         DeinterlaceMode.values,
         defaults.deinterlace,
       ),
+      rotation: pick('rotation', Rotation.values, defaults.rotation),
+      mirror: flag('mirror', defaults.mirror),
+      displayAspect: pick(
+        'displayAspect',
+        DisplayAspect.values,
+        defaults.displayAspect,
+      ),
       removeDuplicateFrames: flag(
         'removeDuplicateFrames',
         defaults.removeDuplicateFrames,
       ),
+      recordedAt: pick('recordedAt', FilmSpeed.values, defaults.recordedAt),
       stabilize: integer('stabilize', defaults.stabilize),
       stabilizeEdges: pick(
         'stabilizeEdges',
@@ -645,6 +721,7 @@ class EnhanceSettings {
         final String path => path,
         _ => defaults.customLut,
       },
+      channels: pick('channels', SoundChannels.values, defaults.channels),
       removeRumble: flag('removeRumble', defaults.removeRumble),
       mainsHum: pick('mainsHum', MainsHum.values, defaults.mainsHum),
       hissReduction: integer('hissReduction', defaults.hissReduction),
@@ -663,7 +740,23 @@ class EnhanceSettings {
   final double trimRight;
   final double trimBottom;
   final DeinterlaceMode deinterlace;
+
+  /// How far the picture is turned, after deinterlacing and before
+  /// anything else, so that the black borders and the trims are those of
+  /// the turned picture.
+  final Rotation rotation;
+
+  /// Whether the turned picture is flipped from left to right.
+  final bool mirror;
+
+  /// The shape the whole frame is shown in.
+  final DisplayAspect displayAspect;
+
   final bool removeDuplicateFrames;
+
+  /// The frame rate the film was shot at, which slows down or speeds up the
+  /// picture and the sound to the speed they were recorded with.
+  final FilmSpeed recordedAt;
   final int stabilize;
   final StabilizeEdges stabilizeEdges;
 
@@ -708,6 +801,9 @@ class EnhanceSettings {
   /// chosen. It is kept while another filter is chosen.
   final String customLut;
 
+  /// Which channels of the sound are kept.
+  final SoundChannels channels;
+
   final bool removeRumble;
   final MainsHum mainsHum;
   final int hissReduction;
@@ -726,7 +822,11 @@ class EnhanceSettings {
     double? trimRight,
     double? trimBottom,
     DeinterlaceMode? deinterlace,
+    Rotation? rotation,
+    bool? mirror,
+    DisplayAspect? displayAspect,
     bool? removeDuplicateFrames,
+    FilmSpeed? recordedAt,
     int? stabilize,
     StabilizeEdges? stabilizeEdges,
     int? denoise,
@@ -752,6 +852,7 @@ class EnhanceSettings {
     Look? look,
     int? lookStrength,
     String? customLut,
+    SoundChannels? channels,
     bool? removeRumble,
     MainsHum? mainsHum,
     int? hissReduction,
@@ -769,8 +870,12 @@ class EnhanceSettings {
       trimRight: trimRight ?? this.trimRight,
       trimBottom: trimBottom ?? this.trimBottom,
       deinterlace: deinterlace ?? this.deinterlace,
+      rotation: rotation ?? this.rotation,
+      mirror: mirror ?? this.mirror,
+      displayAspect: displayAspect ?? this.displayAspect,
       removeDuplicateFrames:
           removeDuplicateFrames ?? this.removeDuplicateFrames,
+      recordedAt: recordedAt ?? this.recordedAt,
       stabilize: stabilize ?? this.stabilize,
       stabilizeEdges: stabilizeEdges ?? this.stabilizeEdges,
       denoise: denoise ?? this.denoise,
@@ -796,6 +901,7 @@ class EnhanceSettings {
       look: look ?? this.look,
       lookStrength: lookStrength ?? this.lookStrength,
       customLut: customLut ?? this.customLut,
+      channels: channels ?? this.channels,
       removeRumble: removeRumble ?? this.removeRumble,
       mainsHum: mainsHum ?? this.mainsHum,
       hissReduction: hissReduction ?? this.hissReduction,
@@ -815,7 +921,11 @@ class EnhanceSettings {
     'trimRight': trimRight,
     'trimBottom': trimBottom,
     'deinterlace': deinterlace.name,
+    'rotation': rotation.name,
+    'mirror': mirror,
+    'displayAspect': displayAspect.name,
     'removeDuplicateFrames': removeDuplicateFrames,
+    'recordedAt': recordedAt.name,
     'stabilize': stabilize,
     'stabilizeEdges': stabilizeEdges.name,
     'denoise': denoise,
@@ -841,6 +951,7 @@ class EnhanceSettings {
     'look': look.name,
     'lookStrength': lookStrength,
     'customLut': customLut,
+    'channels': channels.name,
     'removeRumble': removeRumble,
     'mainsHum': mainsHum.name,
     'hissReduction': hissReduction,

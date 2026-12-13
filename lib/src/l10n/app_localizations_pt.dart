@@ -227,6 +227,18 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Filmado a';
+
+  @override
+  String get recordedAtHelp =>
+      'A taxa de quadros com que o filme foi rodado, geralmente 16 ou 18 em 8 mm. Um filme digitalizado a uma taxa maior passa rápido demais; isto devolve a imagem e o som à velocidade em que foram gravados.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate quadros por segundo';
+  }
+
+  @override
   String get heightLabel => 'Altura';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Girar';
+
+  @override
+  String get rotateHelp =>
+      'Gira uma imagem filmada ou digitalizada ao contrário. As bordas pretas e os cortes acompanham a imagem girada.';
+
+  @override
+  String get rotateNone => 'Nenhum';
+
+  @override
+  String get rotateClockwise => '90° no sentido horário';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° no sentido anti-horário';
+
+  @override
+  String get mirrorLabel => 'Espelhar';
+
+  @override
+  String get mirrorHelp =>
+      'Inverte a imagem da esquerda para a direita, para um filme digitalizado pelo lado errado.';
+
+  @override
+  String get mirrorDetail => 'Inverter esquerda e direita';
+
+  @override
+  String get aspectLabel => 'Formato';
+
+  @override
+  String get aspectHelp =>
+      'O formato em que o quadro inteiro é exibido. Mude-o quando as pessoas parecem magras ou largas demais, como em DV e DVD widescreen marcados como 4:3.';
+
+  @override
+  String get asStored => 'Como foi salvo';
+
+  @override
   String get trimTopLabel => 'Cortar em cima';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get soundNone =>
       'Este vídeo não tem som, então não há nada para limpar.';
+
+  @override
+  String get channelsLabel => 'Canais';
+
+  @override
+  String get channelsHelp =>
+      'Usa um canal nos dois lados quando o outro está mudo, zumbe ou estala, ou mistura os dois em um.';
+
+  @override
+  String get channelsAsRecorded => 'Como foi gravado';
+
+  @override
+  String get channelsLeft => 'Só esquerdo';
+
+  @override
+  String get channelsRight => 'Só direito';
+
+  @override
+  String get channelsMix => 'Misturar os dois';
 
   @override
   String get rumbleLabel => 'Ronco';

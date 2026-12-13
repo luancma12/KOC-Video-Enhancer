@@ -227,6 +227,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Tourné à';
+
+  @override
+  String get recordedAtHelp =>
+      'La cadence à laquelle le film a été tourné, souvent 16 ou 18 en 8 mm. Un film numérisé à une cadence plus élevée défile trop vite ; ce réglage ramène l\'image et le son à la vitesse de l\'enregistrement.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate images par seconde';
+  }
+
+  @override
   String get heightLabel => 'Hauteur';
 
   @override
@@ -329,6 +341,45 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Rotation';
+
+  @override
+  String get rotateHelp =>
+      'Tourne une image filmée ou numérisée dans le mauvais sens. Les bandes noires et les rognages suivent l\'image tournée.';
+
+  @override
+  String get rotateNone => 'Aucune';
+
+  @override
+  String get rotateClockwise => '90° dans le sens horaire';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° dans le sens antihoraire';
+
+  @override
+  String get mirrorLabel => 'Miroir';
+
+  @override
+  String get mirrorHelp =>
+      'Retourne l\'image de gauche à droite, pour un film numérisé du mauvais côté.';
+
+  @override
+  String get mirrorDetail => 'Inverser gauche et droite';
+
+  @override
+  String get aspectLabel => 'Forme';
+
+  @override
+  String get aspectHelp =>
+      'La forme dans laquelle l\'image entière est affichée. Changez-la quand les gens paraissent trop minces ou trop larges, comme sur un DV ou un DVD en 16:9 marqué 4:3.';
+
+  @override
+  String get asStored => 'Tel qu’enregistré';
+
+  @override
   String get trimTopLabel => 'Rogner en haut';
 
   @override
@@ -396,6 +447,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get soundNone =>
       'Cette vidéo n’a pas de son, il n’y a donc rien à nettoyer.';
+
+  @override
+  String get channelsLabel => 'Canaux';
+
+  @override
+  String get channelsHelp =>
+      'Utilise un seul canal des deux côtés quand l\'autre est muet, ronfle ou crépite, ou mélange les deux en un.';
+
+  @override
+  String get channelsAsRecorded => 'Tel qu’enregistré';
+
+  @override
+  String get channelsLeft => 'Gauche seulement';
+
+  @override
+  String get channelsRight => 'Droite seulement';
+
+  @override
+  String get channelsMix => 'Mélanger les deux';
 
   @override
   String get rumbleLabel => 'Grondement';

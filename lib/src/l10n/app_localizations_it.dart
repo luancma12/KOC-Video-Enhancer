@@ -228,6 +228,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Girato a';
+
+  @override
+  String get recordedAtHelp =>
+      'La cadenza con cui è stata girata la pellicola, spesso 16 o 18 per l\'8 mm. Una pellicola digitalizzata a una cadenza più alta scorre troppo veloce; questo riporta immagine e audio alla velocità con cui sono stati registrati.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate fotogrammi al secondo';
+  }
+
+  @override
   String get heightLabel => 'Altezza';
 
   @override
@@ -330,6 +342,45 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Ruota';
+
+  @override
+  String get rotateHelp =>
+      'Ruota un\'immagine filmata o digitalizzata nel verso sbagliato. I bordi neri e le rifilature seguono l\'immagine ruotata.';
+
+  @override
+  String get rotateNone => 'Nessuna';
+
+  @override
+  String get rotateClockwise => '90° in senso orario';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° in senso antiorario';
+
+  @override
+  String get mirrorLabel => 'Specchia';
+
+  @override
+  String get mirrorHelp =>
+      'Capovolge l\'immagine da sinistra a destra, per una pellicola digitalizzata dal lato sbagliato.';
+
+  @override
+  String get mirrorDetail => 'Scambia sinistra e destra';
+
+  @override
+  String get aspectLabel => 'Forma';
+
+  @override
+  String get aspectHelp =>
+      'La forma in cui viene mostrato l\'intero fotogramma. Cambiala quando le persone sembrano troppo magre o troppo larghe, come nei DV e DVD widescreen contrassegnati come 4:3.';
+
+  @override
+  String get asStored => 'Come salvato';
+
+  @override
   String get trimTopLabel => 'Rifila sopra';
 
   @override
@@ -397,6 +448,25 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get soundNone =>
       'Questo video non ha audio, quindi non c\'è nulla da pulire.';
+
+  @override
+  String get channelsLabel => 'Canali';
+
+  @override
+  String get channelsHelp =>
+      'Usa un canale su entrambi i lati quando l\'altro è muto, ronza o crepita, oppure li mescola in uno.';
+
+  @override
+  String get channelsAsRecorded => 'Come registrato';
+
+  @override
+  String get channelsLeft => 'Solo sinistro';
+
+  @override
+  String get channelsRight => 'Solo destro';
+
+  @override
+  String get channelsMix => 'Mescola entrambi';
 
   @override
   String get rumbleLabel => 'Rombo';

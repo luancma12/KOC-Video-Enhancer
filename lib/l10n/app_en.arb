@@ -103,6 +103,14 @@
     "placeholders": {"cycle": {"type": "int"}}
   },
 
+  "recordedAtLabel": "Recorded at",
+  "recordedAtHelp": "The frame rate the film was shot at, often 16 or 18 for 8 mm. A film scanned at a higher frame rate plays too fast; this brings the picture and the sound back to the speed they were recorded at.",
+  "recordedAtRate": "{rate} frames per second",
+  "@recordedAtRate": {
+    "description": "A frame rate that a film was shot at, for example 18 frames per second.",
+    "placeholders": {"rate": {"type": "int"}}
+  },
+
   "heightLabel": "Height",
   "heightHelp": "The height of the exported movie. The width follows from the shape of the picture.",
   "learnedUpscalingLabel": "Learned upscaling",
@@ -149,6 +157,20 @@
   "blackBordersNone": "No borders found",
   "blackBordersFound": "Picture is {width} x {height}",
   "@blackBordersFound": {"placeholders": {"width": {"type": "int"}, "height": {"type": "int"}}},
+  "rotateLabel": "Rotate",
+  "rotateHelp": "Turns a picture that was filmed or scanned the wrong way round. Black borders and trims follow the turned picture.",
+  "rotateNone": "None",
+  "rotateClockwise": "90° clockwise",
+  "rotateUpsideDown": "180°",
+  "rotateCounterclockwise": "90° counterclockwise",
+  "mirrorLabel": "Mirror",
+  "mirrorHelp": "Flips the picture from left to right, for a film that was scanned from the wrong side.",
+  "mirrorDetail": "Flip left and right",
+  "aspectLabel": "Shape",
+  "aspectHelp": "The shape the whole frame is shown in. Change it when people look too thin or too wide, as on widescreen DV and DVD that is marked as 4:3.",
+  "@aspectHelp": {"description": "The shape of the picture as width to height, with the choices As stored, 4:3 and 16:9."},
+  "asStored": "As stored",
+  "@asStored": {"description": "Keeps the shape or the frame rate the movie is stored with."},
   "trimTopLabel": "Trim top",
   "trimBottomLabel": "Trim bottom",
   "trimBottomHelp": "Hides the flickering line at the bottom of a tape or the edge of the next film frame.",
@@ -175,6 +197,12 @@
   "lutChangeFile": "Change file",
 
   "soundNone": "This movie has no sound, so there is nothing to clean.",
+  "channelsLabel": "Channels",
+  "channelsHelp": "Uses one channel on both sides when the other is silent, hums or crackles, or mixes both into one.",
+  "channelsAsRecorded": "As recorded",
+  "channelsLeft": "Left only",
+  "channelsRight": "Right only",
+  "channelsMix": "Mix both",
   "rumbleLabel": "Rumble",
   "rumbleHelp": "Removes deep rumble from wind, handling and motors.",
   "rumbleDetail": "Remove rumble",

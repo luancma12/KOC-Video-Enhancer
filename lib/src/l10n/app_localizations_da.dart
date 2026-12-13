@@ -228,6 +228,18 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Optaget med';
+
+  @override
+  String get recordedAtHelp =>
+      'Den billedfrekvens filmen blev optaget med, ofte 16 eller 18 for 8 mm. En film, der er scannet med en højere billedfrekvens, spiller for hurtigt; dette bringer billede og lyd tilbage til den hastighed, de blev optaget med.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate billeder pr. sekund';
+  }
+
+  @override
   String get heightLabel => 'Højde';
 
   @override
@@ -329,6 +341,45 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Rotér';
+
+  @override
+  String get rotateHelp =>
+      'Drejer et billede, der er filmet eller scannet forkert vej. Sorte kanter og beskæring følger det drejede billede.';
+
+  @override
+  String get rotateNone => 'Ingen';
+
+  @override
+  String get rotateClockwise => '90° med uret';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° mod uret';
+
+  @override
+  String get mirrorLabel => 'Spejlvend';
+
+  @override
+  String get mirrorHelp =>
+      'Vender billedet fra venstre mod højre, til en film der er scannet fra den forkerte side.';
+
+  @override
+  String get mirrorDetail => 'Byt venstre og højre';
+
+  @override
+  String get aspectLabel => 'Form';
+
+  @override
+  String get aspectHelp =>
+      'Den form hele billedet vises i. Skift den, når folk ser for tynde eller for brede ud, som på widescreen-DV og -DVD, der er markeret som 4:3.';
+
+  @override
+  String get asStored => 'Som gemt';
+
+  @override
   String get trimTopLabel => 'Beskær top';
 
   @override
@@ -395,6 +446,25 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get soundNone =>
       'Denne video har ingen lyd, så der er intet at rense.';
+
+  @override
+  String get channelsLabel => 'Kanaler';
+
+  @override
+  String get channelsHelp =>
+      'Bruger én kanal i begge sider, når den anden er tavs, brummer eller knaser, eller blander begge til én.';
+
+  @override
+  String get channelsAsRecorded => 'Som optaget';
+
+  @override
+  String get channelsLeft => 'Kun venstre';
+
+  @override
+  String get channelsRight => 'Kun højre';
+
+  @override
+  String get channelsMix => 'Bland begge';
 
   @override
   String get rumbleLabel => 'Rumlen';

@@ -229,6 +229,18 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Filmat la';
+
+  @override
+  String get recordedAtHelp =>
+      'Frecvența de cadre la care a fost filmat filmul, adesea 16 sau 18 la 8 mm. Un film scanat la o frecvență mai mare rulează prea repede; aceasta readuce imaginea și sunetul la viteza la care au fost înregistrate.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate cadre/s';
+  }
+
+  @override
   String get heightLabel => 'Înălțime';
 
   @override
@@ -330,6 +342,45 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Rotire';
+
+  @override
+  String get rotateHelp =>
+      'Rotește o imagine filmată sau scanată invers. Marginile negre și tăierile urmează imaginea rotită.';
+
+  @override
+  String get rotateNone => 'Niciuna';
+
+  @override
+  String get rotateClockwise => '90° în sens orar';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° în sens antiorar';
+
+  @override
+  String get mirrorLabel => 'Oglindire';
+
+  @override
+  String get mirrorHelp =>
+      'Întoarce imaginea de la stânga la dreapta, pentru un film scanat pe partea greșită.';
+
+  @override
+  String get mirrorDetail => 'Inversează stânga și dreapta';
+
+  @override
+  String get aspectLabel => 'Formă';
+
+  @override
+  String get aspectHelp =>
+      'Forma în care este afișat întregul cadru. Schimbați-o când oamenii par prea subțiri sau prea lați, ca la DV și DVD panoramice marcate ca 4:3.';
+
+  @override
+  String get asStored => 'Așa cum este salvat';
+
+  @override
   String get trimTopLabel => 'Taie sus';
 
   @override
@@ -396,6 +447,25 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get soundNone =>
       'Acest videoclip nu are sunet, deci nu este nimic de curățat.';
+
+  @override
+  String get channelsLabel => 'Canale';
+
+  @override
+  String get channelsHelp =>
+      'Folosește un canal pe ambele părți când celălalt e mut, bâzâie sau pârâie, sau le amestecă pe amândouă într-unul.';
+
+  @override
+  String get channelsAsRecorded => 'Așa cum a fost înregistrat';
+
+  @override
+  String get channelsLeft => 'Doar stânga';
+
+  @override
+  String get channelsRight => 'Doar dreapta';
+
+  @override
+  String get channelsMix => 'Amestecă ambele';
 
   @override
   String get rumbleLabel => 'Huruit';

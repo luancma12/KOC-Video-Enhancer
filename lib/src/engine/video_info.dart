@@ -89,6 +89,7 @@ class VideoInfo {
     this.colorSpace,
     this.audioCodec,
     this.audioSampleRate,
+    this.audioChannels,
     this.extraAudioCodecs = const [],
     this.subtitleCodecs = const [],
   });
@@ -137,6 +138,7 @@ class VideoInfo {
       colorSpace: colorSpace == 'unknown' ? null : colorSpace,
       audioCodec: audio?['codec_name'] as String?,
       audioSampleRate: int.tryParse('${audio?['sample_rate']}'),
+      audioChannels: audio?['channels'] as int?,
       extraAudioCodecs: [
         for (final stream in audios.skip(1))
           stream['codec_name'] as String? ?? 'unknown',
@@ -161,6 +163,9 @@ class VideoInfo {
   final String? colorSpace;
   final String? audioCodec;
   final int? audioSampleRate;
+
+  /// The number of channels of the first audio track.
+  final int? audioChannels;
 
   /// The codecs of the audio tracks after the first, which are kept in the
   /// exported movie as they are.

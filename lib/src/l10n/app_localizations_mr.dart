@@ -225,6 +225,18 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'चित्रीकरणाचा वेग';
+
+  @override
+  String get recordedAtHelp =>
+      'फिल्म ज्या फ्रेम दराने चित्रित झाली तो, 8 mm साठी बहुधा 16 किंवा 18. जास्त फ्रेम दराने स्कॅन केलेली फिल्म खूप वेगाने चालते; हे चित्र आणि आवाज त्यांच्या रेकॉर्डिंगच्या वेगावर परत आणते.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate फ्रेम प्रति सेकंद';
+  }
+
+  @override
   String get heightLabel => 'उंची';
 
   @override
@@ -325,6 +337,45 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'फिरवा';
+
+  @override
+  String get rotateHelp =>
+      'उलट्या दिशेने चित्रित किंवा स्कॅन झालेले चित्र फिरवते. काळ्या कडा आणि कापणी फिरवलेल्या चित्रानुसार होतात.';
+
+  @override
+  String get rotateNone => 'काहीही नाही';
+
+  @override
+  String get rotateClockwise => 'घड्याळाच्या दिशेने 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => 'घड्याळाच्या उलट दिशेने 90°';
+
+  @override
+  String get mirrorLabel => 'आरसा';
+
+  @override
+  String get mirrorHelp =>
+      'चित्र डावीकडून उजवीकडे उलटवते, चुकीच्या बाजूने स्कॅन झालेल्या फिल्मसाठी.';
+
+  @override
+  String get mirrorDetail => 'डावी आणि उजवी बाजू बदला';
+
+  @override
+  String get aspectLabel => 'आकार';
+
+  @override
+  String get aspectHelp =>
+      'संपूर्ण फ्रेम ज्या आकारात दाखवली जाते तो. माणसे खूप बारीक किंवा खूप रुंद दिसतात तेव्हा बदला, जसे 4:3 म्हणून चिन्हांकित वाइडस्क्रीन DV आणि DVD मध्ये.';
+
+  @override
+  String get asStored => 'जसे जतन केले';
+
+  @override
   String get trimTopLabel => 'वरून कापा';
 
   @override
@@ -391,6 +442,25 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get soundNone =>
       'या व्हिडिओमध्ये आवाज नाही, त्यामुळे स्वच्छ करण्यासारखे काही नाही.';
+
+  @override
+  String get channelsLabel => 'चॅनेल';
+
+  @override
+  String get channelsHelp =>
+      'दुसरा चॅनेल शांत असेल, गुंजत किंवा तडतडत असेल तेव्हा एक चॅनेल दोन्ही बाजूंना वापरते, किंवा दोन्ही मिसळून एक करते.';
+
+  @override
+  String get channelsAsRecorded => 'जसे रेकॉर्ड केले';
+
+  @override
+  String get channelsLeft => 'फक्त डावा';
+
+  @override
+  String get channelsRight => 'फक्त उजवा';
+
+  @override
+  String get channelsMix => 'दोन्ही मिसळा';
 
   @override
   String get rumbleLabel => 'घरघर';

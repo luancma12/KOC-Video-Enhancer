@@ -36,6 +36,19 @@ const _film = VideoAnalysis(
   ),
 );
 
+const _film25 = VideoAnalysis(
+  info: VideoInfo(
+    path: 'scan.mp4',
+    duration: Duration(minutes: 3),
+    width: 1440,
+    height: 1080,
+    frameRateNumerator: 25,
+    frameRateDenominator: 1,
+    audioCodec: 'aac',
+    audioSampleRate: 48000,
+  ),
+);
+
 FfmpegCommandBuilder _builder(
   VideoAnalysis analysis,
   EnhanceSettings settings, {
@@ -68,6 +81,143 @@ void main() {
       expect((geometry.width, geometry.height), (1472, 1080));
       expect(geometry.frameRate, 25);
       expect(geometry.decimateCycle, 6);
+    });
+
+    test('turns the frame, the detected borders and the trims', () {
+      const phone = VideoAnalysis(
+        info: VideoInfo(
+          path: 'phone.mp4',
+          duration: Duration(minutes: 1),
+          width: 640,
+          height: 480,
+          frameRateNumerator: 25,
+          frameRateDenominator: 1,
+        ),
+        crop: CropRect(width: 600, height: 480, x: 40, y: 0),
+      );
+      FfmpegCommandBuilder turned(Rotation rotation, {bool mirror = false}) =>
+          _builder(
+            phone,
+            EnhanceSettings(rotation: rotation, mirror: mirror, trimTop: 10),
+          );
+
+      final clockwise = turned(Rotation.clockwise);
+      // The border on the left of the stored frame is at the top once it is
+      // turned clockwise, and the trim at the top cuts into the turned
+      // picture.
+      expect(
+        clockwise.geometry.crop,
+        const CropRect(width: 480, height: 540, x: 0, y: 100),
+      );
+      expect((clockwise.geometry.width, clockwise.geometry.height), (480, 540));
+      expect(clockwise.videoFilterGraph(), startsWith('transpose=clock,'));
+      expect(
+        turned(Rotation.counterclockwise).geometry.crop,
+        const CropRect(width: 480, height: 540, x: 0, y: 60),
+      );
+      expect(
+        turned(Rotation.upsideDown).geometry.crop,
+        const CropRect(width: 600, height: 432, x: 0, y: 48),
+      );
+      final mirrored = turned(Rotation.none, mirror: true);
+      expect(mirrored.geometry.crop!.x, 0);
+      expect(mirrored.videoFilterGraph(), startsWith('hflip,'));
+      expect(
+        turned(Rotation.upsideDown, mirror: true).videoFilterGraph(),
+        startsWith('vflip,'),
+      );
+      expect(
+        _builder(phone, const EnhanceSettings()).videoFilterGraph(),
+        startsWith('format=yuv420p'),
+      );
+    });
+
+    test('shows the whole frame in the shape that is asked for', () {
+      const dv = VideoAnalysis(
+        info: VideoInfo(
+          path: 'dv.avi',
+          duration: Duration(minutes: 1),
+          width: 720,
+          height: 576,
+          frameRateNumerator: 25,
+          frameRateDenominator: 1,
+          sampleAspectRatio: 16 / 15,
+        ),
+      );
+      int width(DisplayAspect aspect) => _builder(
+        dv,
+        EnhanceSettings(displayAspect: aspect, autoCrop: false),
+      ).geometry.width;
+      expect(width(DisplayAspect.original), 768);
+      expect(width(DisplayAspect.ratio4x3), 768);
+      expect(width(DisplayAspect.ratio16x9), 1024);
+    });
+
+    test('plays a film at the frame rate it was shot at', () {
+      final builder = _builder(
+        _film25,
+        const EnhanceSettings(recordedAt: FilmSpeed.fps18),
+        range: const TimeRange(end: Duration(seconds: 18)),
+      );
+      expect(builder.recordedFrameRate, 18);
+      expect(builder.sourceDuration, const Duration(seconds: 18));
+      expect(builder.outputDuration, const Duration(seconds: 25));
+      final plan = builder.exportPlan('out.mp4');
+      final arguments = plan.steps.single.arguments;
+      expect(
+        _valueAfter(arguments, '-filter_complex'),
+        endsWith(',settb=1/18,setpts=N,fps=18[vout]'),
+      );
+      expect(_valueAfter(arguments, '-t'), '18.000');
+      expect(plan.steps.single.duration, const Duration(seconds: 25));
+
+      final clip = builder.previewClipPlan(
+        position: const Duration(seconds: 10),
+        length: const Duration(seconds: 2),
+        outputPath: 'clip.mp4',
+      );
+      expect(
+        _valueAfter(clip.steps.last.arguments, '-filter_complex'),
+        endsWith('fps=18[vout]'),
+      );
+
+      // A film stored at the frame rate it was shot at stays as it is, and
+      // one stored at a lower frame rate is sped up.
+      const scan24 = VideoAnalysis(
+        info: VideoInfo(
+          path: 'scan24.mp4',
+          duration: Duration(minutes: 1),
+          width: 1440,
+          height: 1080,
+          frameRateNumerator: 24,
+          frameRateDenominator: 1,
+        ),
+      );
+      final stored = _builder(
+        scan24,
+        const EnhanceSettings(recordedAt: FilmSpeed.fps24),
+      );
+      expect(stored.recordedFrameRate, isNull);
+      expect(stored.speedFactor, 1);
+      final faster = _builder(
+        _film,
+        const EnhanceSettings(recordedAt: FilmSpeed.fps24),
+      );
+      expect(faster.outputDuration, const Duration(minutes: 4, seconds: 10));
+      expect(
+        _valueAfter(
+          faster.exportPlan('out.mp4').steps.single.arguments,
+          '-filter_complex',
+        ),
+        endsWith('fps=24[vout]'),
+      );
+      expect(
+        _builder(
+          _film25,
+          const EnhanceSettings(),
+        ).exportPlan('out.mp4').steps.single.arguments,
+        isNot(contains(matches('settb=1/'))),
+      );
     });
 
     test('keeps the frame as it is when nothing was detected', () {

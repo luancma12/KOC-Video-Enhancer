@@ -227,6 +227,18 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Kuvausnopeus';
+
+  @override
+  String get recordedAtHelp =>
+      'Kuvanopeus, jolla filmi kuvattiin, 8 mm:llä usein 16 tai 18. Suuremmalla kuvanopeudella skannattu filmi toistuu liian nopeasti; tämä palauttaa kuvan ja äänen siihen nopeuteen, jolla ne tallennettiin.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate kuvaa sekunnissa';
+  }
+
+  @override
   String get heightLabel => 'Korkeus';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Kierrä';
+
+  @override
+  String get rotateHelp =>
+      'Kääntää kuvan, joka on kuvattu tai skannattu väärin päin. Mustat reunat ja rajaukset seuraavat käännettyä kuvaa.';
+
+  @override
+  String get rotateNone => 'Ei mitään';
+
+  @override
+  String get rotateClockwise => '90° myötäpäivään';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° vastapäivään';
+
+  @override
+  String get mirrorLabel => 'Peilaa';
+
+  @override
+  String get mirrorHelp =>
+      'Kääntää kuvan vasemmalta oikealle, väärältä puolelta skannatulle filmille.';
+
+  @override
+  String get mirrorDetail => 'Vaihda vasen ja oikea';
+
+  @override
+  String get aspectLabel => 'Muoto';
+
+  @override
+  String get aspectHelp =>
+      'Muoto, jossa koko kuva näytetään. Vaihda se, kun ihmiset näyttävät liian kapeilta tai leveiltä, kuten 4:3-merkityssä laajakuva-DV:ssä ja -DVD:ssä.';
+
+  @override
+  String get asStored => 'Kuten tallennettu';
+
+  @override
   String get trimTopLabel => 'Rajaa ylhäältä';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get soundNone =>
       'Tässä videossa ei ole ääntä, joten puhdistettavaa ei ole.';
+
+  @override
+  String get channelsLabel => 'Kanavat';
+
+  @override
+  String get channelsHelp =>
+      'Käyttää yhtä kanavaa molemmilla puolilla, kun toinen on hiljaa, hurisee tai rätisee, tai sekoittaa molemmat yhdeksi.';
+
+  @override
+  String get channelsAsRecorded => 'Kuten tallennettu';
+
+  @override
+  String get channelsLeft => 'Vain vasen';
+
+  @override
+  String get channelsRight => 'Vain oikea';
+
+  @override
+  String get channelsMix => 'Sekoita molemmat';
 
   @override
   String get rumbleLabel => 'Jyrinä';

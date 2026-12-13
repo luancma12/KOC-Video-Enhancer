@@ -151,10 +151,38 @@ class FfmpegCommandBuilder {
     settings: settings,
     info: _info,
     sound: analysis.sound,
+    speed: speedFactor,
   );
 
-  /// The length of the exported movie.
-  Duration get outputDuration => range.lengthWithin(_info.duration);
+  /// The length of the part of the movie that is enhanced.
+  Duration get sourceDuration => range.lengthWithin(_info.duration);
+
+  /// The length of the exported movie, which differs from [sourceDuration]
+  /// when the film plays at the frame rate it was shot at.
+  Duration get outputDuration => sourceDuration * speedFactor;
+
+  /// The frame rate the film was shot at when it plays at another frame
+  /// rate than the one it is stored with, null when it does not.
+  int? get recordedFrameRate => switch (settings.recordedAt.framesPerSecond) {
+    final rate? when rate * geometry.frameRateDenominator !=
+        geometry.frameRateNumerator =>
+      rate,
+    _ => null,
+  };
+
+  /// How many times longer the exported movie plays than the part of the
+  /// source it is made from.
+  double get speedFactor => switch (recordedFrameRate) {
+    final rate? => geometry.frameRate / rate,
+    null => 1,
+  };
+
+  /// Gives the finished frames the timing of the frame rate the film was
+  /// shot at. Every frame is kept, only shown for longer or shorter.
+  String get _retime => switch (recordedFrameRate) {
+    final rate? => ',settb=1/$rate,setpts=N,fps=$rate',
+    null => '',
+  };
 
   /// Whether the plans of this builder measure the camera motion in a pass
   /// of their own.
@@ -190,7 +218,7 @@ class FfmpegCommandBuilder {
 
   /// The number of frames of the exported movie.
   int get outputFrames =>
-      (outputDuration.inMicroseconds / 1e6 * geometry.frameRate).round();
+      (sourceDuration.inMicroseconds / 1e6 * geometry.frameRate).round();
 
   /// The frames per second that learned upscaling is assumed to reach.
   double get learnedUpscaleFramesPerSecond =>
@@ -205,7 +233,69 @@ class FfmpegCommandBuilder {
       RealEsrgan.chunkSpace(_picture.width, _picture.height) + spaceReserve;
 
   /// The part of the source frame that is kept.
-  CropRect get _picture => geometry.crop ?? _info.fullFrame;
+  CropRect get _picture => geometry.crop ?? _frame;
+
+  /// The whole frame once it is turned.
+  CropRect get _frame => settings.rotation.turnsSideways
+      ? CropRect(width: _info.height, height: _info.width, x: 0, y: 0)
+      : _info.fullFrame;
+
+  /// The shape of the pixels of the turned frame: the stored one, or the one
+  /// that gives the whole frame the shape that is asked for.
+  double get _pixelAspect {
+    if (settings.displayAspect.ratio case final ratio?) {
+      return ratio * _frame.height / _frame.width;
+    }
+    final stored = _info.sampleAspectRatio;
+    return settings.rotation.turnsSideways ? 1 / stored : stored;
+  }
+
+  /// [rect] of the stored frame where it is once the frame is turned and
+  /// mirrored.
+  CropRect _turned(CropRect rect) {
+    final width = _info.width;
+    final height = _info.height;
+    final turned = switch (settings.rotation) {
+      .none => rect,
+      .clockwise => CropRect(
+        x: height - rect.bottom,
+        y: rect.x,
+        width: rect.height,
+        height: rect.width,
+      ),
+      .upsideDown => CropRect(
+        x: width - rect.right,
+        y: height - rect.bottom,
+        width: rect.width,
+        height: rect.height,
+      ),
+      .counterclockwise => CropRect(
+        x: rect.y,
+        y: width - rect.right,
+        width: rect.height,
+        height: rect.width,
+      ),
+    };
+    return settings.mirror
+        ? CropRect(
+            x: _frame.width - turned.right,
+            y: turned.y,
+            width: turned.width,
+            height: turned.height,
+          )
+        : turned;
+  }
+
+  /// Turns and mirrors the picture as asked.
+  List<String> get _turnFilters => [
+    ...switch (settings.rotation) {
+      .none => const <String>[],
+      .clockwise => const ['transpose=clock'],
+      .upsideDown => settings.mirror ? const ['vflip'] : const ['hflip', 'vflip'],
+      .counterclockwise => const ['transpose=cclock'],
+    },
+    if (settings.mirror && settings.rotation != .upsideDown) 'hflip',
+  ];
 
   /// How strongly the look of the filter is applied, from 0 to 1.
   double get _lookStrength => _unit(settings.lookStrength).clamp(0, 1);
@@ -236,7 +326,7 @@ class FfmpegCommandBuilder {
 
   /// The space the lossless frames of [length] of movie take at most.
   int intermediateBytes(Duration length) {
-    final picture = geometry.crop ?? _info.fullFrame;
+    final picture = _picture;
     final frames = length.inMicroseconds / 1e6 * geometry.frameRate;
     return (frames * picture.width * picture.height * intermediateBytesPerPixel)
             .round() +
@@ -260,12 +350,12 @@ class FfmpegCommandBuilder {
   FfmpegPlan exportPlan(String outputPath) {
     final input = _inputArguments(
       start: range.start,
-      length: range.isEmpty ? null : outputDuration,
+      length: range.isEmpty ? null : sourceDuration,
     );
     return _plan(
       input: input,
-      analyzedLength: outputDuration,
-      sound: (input: input, length: outputDuration),
+      analyzedLength: sourceDuration,
+      sound: (input: input, length: sourceDuration),
       label: enhancingLabel,
       duration: outputDuration,
       arguments: (passes, values) =>
@@ -282,7 +372,7 @@ class FfmpegCommandBuilder {
           '-vn',
           ...input,
           '-filter_complex',
-          '${_degrainedGraph(_finishingFilters(_outputFormat))}[vout]',
+          '${_degrainedGraph(_finishingFilters(_outputFormat))}$_retime[vout]',
           '-map',
           '[vout]',
           ..._videoEncoderArguments,
@@ -315,7 +405,7 @@ class FfmpegCommandBuilder {
           '-vn',
           ...input,
           '-filter_complex',
-          '[0:v]${[_renumber, _outputColors, ..._detailFilters(_outputFormat)].join(',')}[vout]',
+          '[0:v]${[_renumber, _outputColors, ..._detailFilters(_outputFormat)].join(',')}$_retime[vout]',
           '-map',
           '[vout]',
           ..._videoEncoderArguments,
@@ -344,7 +434,7 @@ class FfmpegCommandBuilder {
       ..._globalArguments,
       ...input,
       '-filter_complex',
-      '[0:v:0]${videoFilterGraph(passes.motion, passes.colors)}[vout]',
+      '[0:v:0]${videoFilterGraph(passes.motion, passes.colors)}$_retime[vout]',
       '-map',
       '[vout]',
       ..._videoEncoderArguments,
@@ -580,7 +670,7 @@ class FfmpegCommandBuilder {
       analyzedLength: length + leadIn,
       sound: (input: sound, length: length),
       label: previewLabel,
-      duration: length,
+      duration: length * speedFactor,
       arguments: (passes, values) => _previewClipArguments(
         input: input,
         leadIn: leadIn,
@@ -645,7 +735,7 @@ class FfmpegCommandBuilder {
       '-filter_complex',
       '[1:v:0]${before.join(',')}$cap[pv_l];'
           '[0:v]${after.join(',')}$cap[pv_r];'
-          '[pv_l][pv_r]hstack=inputs=2:shortest=1[vout]',
+          '[pv_l][pv_r]hstack=inputs=2:shortest=1$_retime[vout]',
       '-map',
       '[vout]',
       ..._clipEncoderArguments(disposable),
@@ -853,16 +943,16 @@ class FfmpegCommandBuilder {
         '[0:v:0]${_timingChain()},split[pv_b][pv_a];'
             '[pv_b]${_beforeChain()}$cap[pv_l];'
             '[pv_a]${_enhanceChain(_finishingFilters(_workingFormat), passes)}$cap[pv_r];'
-            '[pv_l][pv_r]hstack=inputs=2[vout]'
+            '[pv_l][pv_r]hstack=inputs=2$_retime[vout]'
       else
         '[$original:v:0]${_timingChain()},$_renumber,${_beforeChain()}$cap[pv_l];'
             '${_degrainedGraph(_finishingFilters(_workingFormat))}$cap[pv_r];'
-            '[pv_l][pv_r]hstack=inputs=2[vout]',
+            '[pv_l][pv_r]hstack=inputs=2$_retime[vout]',
       '-map',
       '[vout]',
       ..._clipEncoderArguments(disposable),
       ..._audioArguments(values, alwaysEncode: true, input: original),
-      if (leadIn > Duration.zero) ...['-ss', _seconds(leadIn)],
+      if (leadIn > Duration.zero) ...['-ss', _seconds(leadIn * speedFactor)],
       '-movflags',
       '+faststart',
       '-progress',
@@ -1312,8 +1402,11 @@ class FfmpegCommandBuilder {
   }
 
   OutputGeometry _computeGeometry() {
-    final detected = settings.autoCrop ? analysis.crop : null;
-    final base = detected ?? _info.fullFrame;
+    final detected = switch (analysis.crop) {
+      final crop? when settings.autoCrop => _turned(crop),
+      _ => null,
+    };
+    final base = detected ?? _frame;
     final left = _even(base.width * settings.trimLeft / 100);
     final top = _even(base.height * settings.trimTop / 100);
     final right = _even(base.width * settings.trimRight / 100);
@@ -1343,11 +1436,11 @@ class FfmpegCommandBuilder {
 
     final height = settings.outputHeight.pixels ?? picture.height;
     final width = _even(
-      picture.width * _info.sampleAspectRatio * height / picture.height,
+      picture.width * _pixelAspect * height / picture.height,
       round: true,
     );
     return OutputGeometry(
-      crop: picture == _info.fullFrame ? null : picture,
+      crop: picture == _frame ? null : picture,
       width: width,
       height: height,
       frameRateNumerator: numerator ~/ divisor,
@@ -1377,6 +1470,7 @@ class FfmpegCommandBuilder {
   String _timingChain() => [
     if (geometry.deinterlace) 'bwdif=mode=send_field:parity=auto:deint=all',
     if (geometry.decimateCycle case final cycle?) 'decimate=cycle=$cycle',
+    ..._turnFilters,
     'format=$_workingFormat',
   ].join(',');
 
@@ -1410,7 +1504,7 @@ class FfmpegCommandBuilder {
     _Passes passes = _noPasses,
     String? window,
   ]) {
-    final picture = geometry.crop ?? _info.fullFrame;
+    final picture = _picture;
     return [
       if (settings.deblock > 0) _deblockFilter(_unit(settings.deblock)),
       if (geometry.crop case final crop?) 'crop=$crop',

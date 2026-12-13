@@ -227,6 +227,18 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Τραβήχτηκε με';
+
+  @override
+  String get recordedAtHelp =>
+      'Ο ρυθμός καρέ με τον οποίο τραβήχτηκε το φιλμ, συχνά 16 ή 18 στα 8 mm. Ένα φιλμ σαρωμένο με υψηλότερο ρυθμό παίζει πολύ γρήγορα· αυτό επαναφέρει την εικόνα και τον ήχο στην ταχύτητα με την οποία εγγράφηκαν.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate καρέ ανά δευτερόλεπτο';
+  }
+
+  @override
   String get heightLabel => 'Ύψος';
 
   @override
@@ -330,6 +342,45 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Περιστροφή';
+
+  @override
+  String get rotateHelp =>
+      'Περιστρέφει μια εικόνα που τραβήχτηκε ή σαρώθηκε ανάποδα. Τα μαύρα περιθώρια και οι περικοπές ακολουθούν την περιστραμμένη εικόνα.';
+
+  @override
+  String get rotateNone => 'Καμία';
+
+  @override
+  String get rotateClockwise => '90° δεξιόστροφα';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° αριστερόστροφα';
+
+  @override
+  String get mirrorLabel => 'Κατοπτρισμός';
+
+  @override
+  String get mirrorHelp =>
+      'Αναποδογυρίζει την εικόνα από αριστερά προς τα δεξιά, για φιλμ που σαρώθηκε από τη λάθος πλευρά.';
+
+  @override
+  String get mirrorDetail => 'Αντιστροφή αριστερά-δεξιά';
+
+  @override
+  String get aspectLabel => 'Σχήμα';
+
+  @override
+  String get aspectHelp =>
+      'Το σχήμα με το οποίο εμφανίζεται ολόκληρο το καρέ. Αλλάξτε το όταν οι άνθρωποι φαίνονται πολύ λεπτοί ή πολύ φαρδιοί, όπως σε ευρείας οθόνης DV και DVD με σήμανση 4:3.';
+
+  @override
+  String get asStored => 'Όπως είναι αποθηκευμένο';
+
+  @override
   String get trimTopLabel => 'Περικοπή πάνω';
 
   @override
@@ -396,6 +447,25 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get soundNone =>
       'Αυτό το βίντεο δεν έχει ήχο, οπότε δεν υπάρχει κάτι για καθάρισμα.';
+
+  @override
+  String get channelsLabel => 'Κανάλια';
+
+  @override
+  String get channelsHelp =>
+      'Χρησιμοποιεί ένα κανάλι και στις δύο πλευρές όταν το άλλο είναι σιωπηλό, βουίζει ή τρίζει, ή αναμειγνύει και τα δύο σε ένα.';
+
+  @override
+  String get channelsAsRecorded => 'Όπως εγγράφηκε';
+
+  @override
+  String get channelsLeft => 'Μόνο αριστερό';
+
+  @override
+  String get channelsRight => 'Μόνο δεξί';
+
+  @override
+  String get channelsMix => 'Ανάμειξη και των δύο';
 
   @override
   String get rumbleLabel => 'Βουητό';

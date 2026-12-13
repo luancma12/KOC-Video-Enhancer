@@ -216,6 +216,18 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => '撮影速度';
+
+  @override
+  String get recordedAtHelp =>
+      'フィルムが撮影されたフレームレートで、8 mm では 16 や 18 が多いです。高いフレームレートでスキャンしたフィルムは速く再生されます。これで映像と音声を記録時の速さに戻します。';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '毎秒 $rate フレーム';
+  }
+
+  @override
   String get heightLabel => '高さ';
 
   @override
@@ -314,6 +326,43 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => '回転';
+
+  @override
+  String get rotateHelp => '逆向きに撮影またはスキャンされた映像を回転します。黒い縁とカットは回転後の映像に合わせます。';
+
+  @override
+  String get rotateNone => 'なし';
+
+  @override
+  String get rotateClockwise => '時計回りに 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '反時計回りに 90°';
+
+  @override
+  String get mirrorLabel => '左右反転';
+
+  @override
+  String get mirrorHelp => '裏側からスキャンされたフィルムのために、映像を左右に反転します。';
+
+  @override
+  String get mirrorDetail => '左右を入れ替える';
+
+  @override
+  String get aspectLabel => '形';
+
+  @override
+  String get aspectHelp =>
+      'フレーム全体を表示する形です。4:3 として記録されたワイド画面の DV や DVD のように、人が細すぎたり太すぎたりして見えるときに変更します。';
+
+  @override
+  String get asStored => '保存されたまま';
+
+  @override
   String get trimTopLabel => '上端をカット';
 
   @override
@@ -376,6 +425,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get soundNone => 'この動画には音声がないため、補正するものはありません。';
+
+  @override
+  String get channelsLabel => 'チャンネル';
+
+  @override
+  String get channelsHelp => '片方のチャンネルが無音、ハム、ノイズのときにもう片方を両側で使うか、両方を一つに混ぜます。';
+
+  @override
+  String get channelsAsRecorded => '録音されたまま';
+
+  @override
+  String get channelsLeft => '左のみ';
+
+  @override
+  String get channelsRight => '右のみ';
+
+  @override
+  String get channelsMix => '両方を混ぜる';
 
   @override
   String get rumbleLabel => '低域ノイズ';

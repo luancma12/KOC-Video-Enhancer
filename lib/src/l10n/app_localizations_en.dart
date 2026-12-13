@@ -227,6 +227,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Recorded at';
+
+  @override
+  String get recordedAtHelp =>
+      'The frame rate the film was shot at, often 16 or 18 for 8 mm. A film scanned at a higher frame rate plays too fast; this brings the picture and the sound back to the speed they were recorded at.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate frames per second';
+  }
+
+  @override
   String get heightLabel => 'Height';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Rotate';
+
+  @override
+  String get rotateHelp =>
+      'Turns a picture that was filmed or scanned the wrong way round. Black borders and trims follow the turned picture.';
+
+  @override
+  String get rotateNone => 'None';
+
+  @override
+  String get rotateClockwise => '90° clockwise';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° counterclockwise';
+
+  @override
+  String get mirrorLabel => 'Mirror';
+
+  @override
+  String get mirrorHelp =>
+      'Flips the picture from left to right, for a film that was scanned from the wrong side.';
+
+  @override
+  String get mirrorDetail => 'Flip left and right';
+
+  @override
+  String get aspectLabel => 'Shape';
+
+  @override
+  String get aspectHelp =>
+      'The shape the whole frame is shown in. Change it when people look too thin or too wide, as on widescreen DV and DVD that is marked as 4:3.';
+
+  @override
+  String get asStored => 'As stored';
+
+  @override
   String get trimTopLabel => 'Trim top';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get soundNone =>
       'This movie has no sound, so there is nothing to clean.';
+
+  @override
+  String get channelsLabel => 'Channels';
+
+  @override
+  String get channelsHelp =>
+      'Uses one channel on both sides when the other is silent, hums or crackles, or mixes both into one.';
+
+  @override
+  String get channelsAsRecorded => 'As recorded';
+
+  @override
+  String get channelsLeft => 'Left only';
+
+  @override
+  String get channelsRight => 'Right only';
+
+  @override
+  String get channelsMix => 'Mix both';
 
   @override
   String get rumbleLabel => 'Rumble';

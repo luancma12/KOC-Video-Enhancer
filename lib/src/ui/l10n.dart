@@ -271,6 +271,36 @@ extension DeinterlaceModeLabel on DeinterlaceMode {
   };
 }
 
+extension RotationLabel on Rotation {
+  String localized(AppLocalizations l10n) => switch (this) {
+    .none => l10n.rotateNone,
+    .clockwise => l10n.rotateClockwise,
+    .upsideDown => l10n.rotateUpsideDown,
+    .counterclockwise => l10n.rotateCounterclockwise,
+  };
+}
+
+extension DisplayAspectLabel on DisplayAspect {
+  String localized(AppLocalizations l10n) =>
+      this == .original ? l10n.asStored : label;
+}
+
+extension FilmSpeedLabel on FilmSpeed {
+  String localized(AppLocalizations l10n) => switch (framesPerSecond) {
+    final rate? => l10n.recordedAtRate(rate),
+    null => l10n.asStored,
+  };
+}
+
+extension SoundChannelsLabel on SoundChannels {
+  String localized(AppLocalizations l10n) => switch (this) {
+    .asRecorded => l10n.channelsAsRecorded,
+    .left => l10n.channelsLeft,
+    .right => l10n.channelsRight,
+    .mix => l10n.channelsMix,
+  };
+}
+
 extension StabilizeEdgesLabel on StabilizeEdges {
   String localized(AppLocalizations l10n) => switch (this) {
     .zoom => l10n.edgesZoom,

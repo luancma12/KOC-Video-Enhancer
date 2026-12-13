@@ -227,6 +227,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Filmado a';
+
+  @override
+  String get recordedAtHelp =>
+      'La velocidad de fotogramas con la que se filmó la película, a menudo 16 o 18 en 8 mm. Una película escaneada a más fotogramas por segundo va demasiado rápida; esto devuelve la imagen y el sonido a la velocidad con que se grabaron.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate fotogramas por segundo';
+  }
+
+  @override
   String get heightLabel => 'Altura';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Girar';
+
+  @override
+  String get rotateHelp =>
+      'Gira una imagen filmada o escaneada del revés. Los bordes negros y los recortes siguen a la imagen girada.';
+
+  @override
+  String get rotateNone => 'Ninguno';
+
+  @override
+  String get rotateClockwise => '90° en sentido horario';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° en sentido antihorario';
+
+  @override
+  String get mirrorLabel => 'Reflejar';
+
+  @override
+  String get mirrorHelp =>
+      'Invierte la imagen de izquierda a derecha, para una película escaneada por el lado equivocado.';
+
+  @override
+  String get mirrorDetail => 'Invertir izquierda y derecha';
+
+  @override
+  String get aspectLabel => 'Forma';
+
+  @override
+  String get aspectHelp =>
+      'La forma en que se muestra el fotograma completo. Cámbiala cuando las personas se vean demasiado delgadas o anchas, como en DV y DVD panorámicos marcados como 4:3.';
+
+  @override
+  String get asStored => 'Tal como está guardado';
+
+  @override
   String get trimTopLabel => 'Recortar arriba';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get soundNone =>
       'Este video no tiene sonido, así que no hay nada que limpiar.';
+
+  @override
+  String get channelsLabel => 'Canales';
+
+  @override
+  String get channelsHelp =>
+      'Usa un canal en ambos lados cuando el otro está en silencio, zumba o cruje, o mezcla los dos en uno.';
+
+  @override
+  String get channelsAsRecorded => 'Tal como se grabó';
+
+  @override
+  String get channelsLeft => 'Solo izquierdo';
+
+  @override
+  String get channelsRight => 'Solo derecho';
+
+  @override
+  String get channelsMix => 'Mezclar ambos';
 
   @override
   String get rumbleLabel => 'Retumbo';

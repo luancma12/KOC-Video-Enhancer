@@ -18,6 +18,22 @@ void main() {
       }
     });
 
+    test('keeps the frame, speed and channel settings through JSON', () {
+      const settings = EnhanceSettings(
+        rotation: Rotation.counterclockwise,
+        mirror: true,
+        displayAspect: DisplayAspect.ratio16x9,
+        recordedAt: FilmSpeed.fps18,
+        channels: SoundChannels.right,
+      );
+      expect(settings.toJson(), containsPair('rotation', 'counterclockwise'));
+      expect(settings.toJson(), containsPair('recordedAt', 'fps18'));
+      expect(EnhanceSettings.fromJson(settings.toJson()), settings);
+      expect(settings, isNot(settings.copyWith(mirror: false)));
+      expect(const EnhanceSettings().rotation, Rotation.none);
+      expect(const EnhanceSettings().recordedAt, FilmSpeed.asStored);
+    });
+
     test('keeps the motion compensated noise method through JSON', () {
       const settings = EnhanceSettings(
         denoise: 55,

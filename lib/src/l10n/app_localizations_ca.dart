@@ -228,6 +228,18 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Filmat a';
+
+  @override
+  String get recordedAtHelp =>
+      'La velocitat de fotogrames amb què es va filmar la pel·lícula, sovint 16 o 18 en 8 mm. Una pel·lícula escanejada a més fotogrames per segon va massa ràpida; això torna la imatge i el so a la velocitat amb què es van enregistrar.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate fotogrames per segon';
+  }
+
+  @override
   String get heightLabel => 'Alçada';
 
   @override
@@ -329,6 +341,45 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Gira';
+
+  @override
+  String get rotateHelp =>
+      'Gira una imatge filmada o escanejada del revés. Les vores negres i els retalls segueixen la imatge girada.';
+
+  @override
+  String get rotateNone => 'Cap';
+
+  @override
+  String get rotateClockwise => '90° en sentit horari';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° en sentit antihorari';
+
+  @override
+  String get mirrorLabel => 'Mirall';
+
+  @override
+  String get mirrorHelp =>
+      'Inverteix la imatge d\'esquerra a dreta, per a una pel·lícula escanejada pel costat equivocat.';
+
+  @override
+  String get mirrorDetail => 'Inverteix esquerra i dreta';
+
+  @override
+  String get aspectLabel => 'Forma';
+
+  @override
+  String get aspectHelp =>
+      'La forma amb què es mostra tot el fotograma. Canvia-la quan la gent sembla massa prima o massa ampla, com en DV i DVD panoràmics marcats com a 4:3.';
+
+  @override
+  String get asStored => 'Tal com està desat';
+
+  @override
   String get trimTopLabel => 'Retalla a dalt';
 
   @override
@@ -395,6 +446,25 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get soundNone =>
       'Aquest vídeo no té so, així que no hi ha res a netejar.';
+
+  @override
+  String get channelsLabel => 'Canals';
+
+  @override
+  String get channelsHelp =>
+      'Fa servir un canal als dos costats quan l\'altre és mut, brunzeix o espetega, o barreja els dos en un.';
+
+  @override
+  String get channelsAsRecorded => 'Tal com es va enregistrar';
+
+  @override
+  String get channelsLeft => 'Només esquerre';
+
+  @override
+  String get channelsRight => 'Només dret';
+
+  @override
+  String get channelsMix => 'Barreja tots dos';
 
   @override
   String get rumbleLabel => 'Retruny';

@@ -144,6 +144,7 @@ and trims are percentages of the picture from 0 to 15:
 | `keepTexture`                                        | Character › Keep texture                   | amount                                                      |
 | `grain`                                              | Character › Add grain                      | amount                                                      |
 | `removeDuplicateFrames`                              | Character › Original cadence               | `true`, `false`                                             |
+| `recordedAt`                                         | Character › Recorded at                    | `asStored`, `fps16`, `fps18`, `fps24`                       |
 | `outputHeight`                                       | Detail › Height                            | `original`, `h720`, `h1080`, `h1440`, `h2160`               |
 | `learnedUpscale`                                     | Detail › Learned upscaling                 | amount                                                      |
 | `clarity`, `sharpen`                                 | Detail › Clarity, Sharpen                  | amount                                                      |
@@ -153,6 +154,10 @@ and trims are percentages of the picture from 0 to 15:
 | `autoCrop`                                           | Frame › Black borders                      | `true`, `false`                                             |
 | `trimTop`, `trimBottom`, `trimLeft`, `trimRight`     | Frame › Trim top, bottom, left, right      | trim                                                        |
 | `deinterlace`                                        | Frame › Deinterlace                        | `auto`, `on`, `off`                                         |
+| `rotation`                                           | Frame › Rotate                             | `none`, `clockwise`, `upsideDown`, `counterclockwise`       |
+| `mirror`                                             | Frame › Mirror                             | `true`, `false`                                             |
+| `displayAspect`                                      | Frame › Shape                              | `original`, `ratio4x3`, `ratio16x9`                         |
+| `channels`                                           | Sound › Channels                           | `asRecorded`, `left`, `right`, `mix`                        |
 | `removeRumble`                                       | Sound › Rumble                             | `true`, `false`                                             |
 | `mainsHum`                                           | Sound › Mains hum                          | `off`, `automatic`, `hz50`, `hz60`                          |
 | `hissReduction`                                      | Sound › Hiss                               | amount                                                      |
@@ -207,6 +212,7 @@ for example). The settings are then applied in this order:
 | Step      | Settings                             | Done by                                         |
 | --------- | ------------------------------------ | ----------------------------------------------- |
 | Cadence   | Deinterlace, original cadence        | `bwdif`, `decimate`                             |
+| Frame     | Rotate, mirror                       | `transpose`, `hflip`, `vflip`                   |
 | Cleanup   | Compression blocks                   | `deblock`                                       |
 | Frame     | Black borders, trim edges            | `cropdetect`, `crop`                            |
 | Color     | Restore colors, measured per shot    | `scdet`, `colorcorrect`, `eq`, `sendcmd`        |
@@ -223,9 +229,11 @@ for example). The settings are then applied in this order:
 | Detail    | Sharpen                              | `cas`                                           |
 | Filter    | Filter and its strength              | `lut3d`, `vignette`, `crop`                     |
 | Character | Add grain                            | `noise`, `gblur`, `blend`                       |
+| Sound     | Channels                             | `pan`                                           |
 | Sound     | Rumble, mains hum, line whistle      | `highpass`, `bandreject`                        |
 | Sound     | Hiss, quiet the pauses               | `afftdn` with a measured noise profile, `agate` |
 | Sound     | Loudness                             | `dynaudnorm`, two pass `loudnorm`               |
+| Speed     | Recorded at                          | `setpts`, `fps`, `asetrate`                     |
 
 The camera motion is analyzed in a first pass and smoothed in a second one.
 Stabilizing before the temporal filters also helps noise removal, because more
@@ -317,6 +325,18 @@ preset of their own.
 
 A film scan often shows the frame line at the top or bottom. It differs per
 scan, so trim it with the "Frame" settings.
+
+Film is often scanned at another frame rate than it was shot at, 8 mm at 16
+or 18 frames per second scanned at 24 or 25, which makes everything move too
+fast. "Recorded at" in the "Character" settings plays it back at the speed it
+was shot at, keeping every frame and showing it for longer. Sound that was
+recorded together with the film is slowed down with it, pitch included. The
+presets leave it as stored, because the speed can not be measured from the
+scan.
+
+Rotating turns the picture right after deinterlacing, so the black borders,
+the trims and the shape are those of the turned picture. A phone movie that
+is marked as filmed upright is already shown upright and needs no rotating.
 
 ## Languages
 

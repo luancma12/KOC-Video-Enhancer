@@ -228,6 +228,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Aufgenommen mit';
+
+  @override
+  String get recordedAtHelp =>
+      'Die Bildrate, mit der der Film gedreht wurde, bei 8 mm oft 16 oder 18. Ein mit höherer Bildrate gescannter Film läuft zu schnell; dies bringt Bild und Ton auf die Geschwindigkeit zurück, mit der sie aufgenommen wurden.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate Bilder pro Sekunde';
+  }
+
+  @override
   String get heightLabel => 'Höhe';
 
   @override
@@ -332,6 +344,45 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Drehen';
+
+  @override
+  String get rotateHelp =>
+      'Dreht ein Bild, das falsch herum gefilmt oder gescannt wurde. Schwarze Ränder und Beschnitt richten sich nach dem gedrehten Bild.';
+
+  @override
+  String get rotateNone => 'Keine';
+
+  @override
+  String get rotateClockwise => '90° im Uhrzeigersinn';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° gegen den Uhrzeigersinn';
+
+  @override
+  String get mirrorLabel => 'Spiegeln';
+
+  @override
+  String get mirrorHelp =>
+      'Spiegelt das Bild von links nach rechts, für einen Film, der von der falschen Seite gescannt wurde.';
+
+  @override
+  String get mirrorDetail => 'Links und rechts tauschen';
+
+  @override
+  String get aspectLabel => 'Form';
+
+  @override
+  String get aspectHelp =>
+      'Die Form, in der das ganze Bild gezeigt wird. Ändern Sie sie, wenn Personen zu schmal oder zu breit aussehen, wie bei Breitbild-DV und -DVD, die als 4:3 gekennzeichnet sind.';
+
+  @override
+  String get asStored => 'Wie gespeichert';
+
+  @override
   String get trimTopLabel => 'Oben abschneiden';
 
   @override
@@ -398,6 +449,25 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get soundNone =>
       'Dieses Video hat keinen Ton, daher gibt es nichts zu bereinigen.';
+
+  @override
+  String get channelsLabel => 'Kanäle';
+
+  @override
+  String get channelsHelp =>
+      'Verwendet einen Kanal auf beiden Seiten, wenn der andere stumm ist, brummt oder knistert, oder mischt beide zu einem.';
+
+  @override
+  String get channelsAsRecorded => 'Wie aufgenommen';
+
+  @override
+  String get channelsLeft => 'Nur links';
+
+  @override
+  String get channelsRight => 'Nur rechts';
+
+  @override
+  String get channelsMix => 'Beide mischen';
 
   @override
   String get rumbleLabel => 'Rumpeln';

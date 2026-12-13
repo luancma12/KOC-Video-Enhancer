@@ -228,6 +228,18 @@ class AppLocalizationsHa extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'An ɗauka a';
+
+  @override
+  String get recordedAtHelp =>
+      'Yawan firam ɗin da aka ɗauki fim ɗin da shi, sau da yawa 16 ko 18 ga fim na 8 mm. Fim ɗin da aka sikana da yawan firam mafi girma yana gudu da sauri; wannan yana mayar da hoto da sauti zuwa saurin da aka naɗa su.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return 'firam $rate a sakan ɗaya';
+  }
+
+  @override
   String get heightLabel => 'Tsayi';
 
   @override
@@ -329,6 +341,45 @@ class AppLocalizationsHa extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Juya';
+
+  @override
+  String get rotateHelp =>
+      'Yana juya hoton da aka ɗauka ko aka sikana a juye. Baƙaƙen gefuna da yanke-yanke suna bin hoton da aka juya.';
+
+  @override
+  String get rotateNone => 'Babu';
+
+  @override
+  String get rotateClockwise => '90° bisa agogo';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° saɓanin agogo';
+
+  @override
+  String get mirrorLabel => 'Madubi';
+
+  @override
+  String get mirrorHelp =>
+      'Yana jujjuya hoton daga hagu zuwa dama, don fim ɗin da aka sikana daga gefen da ba daidai ba.';
+
+  @override
+  String get mirrorDetail => 'Musanya hagu da dama';
+
+  @override
+  String get aspectLabel => 'Sifa';
+
+  @override
+  String get aspectHelp =>
+      'Sifar da ake nuna dukan firam ɗin da ita. Canza ta idan mutane sun yi siriri ko faɗi fiye da kima, kamar a DV da DVD mai faɗi da aka yi wa alama 4:3.';
+
+  @override
+  String get asStored => 'Kamar yadda aka adana';
+
+  @override
   String get trimTopLabel => 'Yanke sama';
 
   @override
@@ -395,6 +446,25 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get soundNone =>
       'Wannan bidiyon ba shi da sauti, don haka babu abin da za a tsabtace.';
+
+  @override
+  String get channelsLabel => 'Tashoshi';
+
+  @override
+  String get channelsHelp =>
+      'Yana amfani da tasha ɗaya a ɓangarorin biyu idan ɗayar tana shiru, tana amo ko tana karkaɗa, ko yana haɗa su biyu su zama ɗaya.';
+
+  @override
+  String get channelsAsRecorded => 'Kamar yadda aka naɗa';
+
+  @override
+  String get channelsLeft => 'Hagu kawai';
+
+  @override
+  String get channelsRight => 'Dama kawai';
+
+  @override
+  String get channelsMix => 'Haɗa duka biyu';
 
   @override
   String get rumbleLabel => 'Rugugi';

@@ -8,18 +8,32 @@ import 'package:open_video_enhancer/src/engine/video_info.dart';
 /// Translates the sound settings into ffmpeg filters that fit what was
 /// measured in the sound of the movie.
 ///
-/// The filters run in this order: remove rumble, notch out mains hum, reduce
+/// The filters run in this order: keep the chosen channels, remove rumble,
+/// notch out mains hum, reduce
 /// hiss with a noise profile sampled from the quietest stretch, notch out the
 /// line whistle, quiet the pauses, optionally even out the volume and finally
 /// shift the loudness by one fixed gain. The gain is measured in a pass of
 /// its own, because a loudness filter that adapts while it plays boosts hum
-/// at the start and raises the pauses again.
+/// at the start and raises the pauses again. When the film plays at the
+/// frame rate it was shot at, the sound is slowed down or sped up last, with
+/// its pitch, the way it was recorded together with the film.
 class SoundCleanup {
-  const SoundCleanup({required this.settings, required this.info, this.sound});
+  const SoundCleanup({
+    required this.settings,
+    required this.info,
+    this.sound,
+    this.speed = 1,
+  });
 
   final EnhanceSettings settings;
   final VideoInfo info;
   final SoundAnalysis? sound;
+
+  /// How many times longer the sound plays than it is stored.
+  final double speed;
+
+  /// The sample rate the sound is changed in speed at and written with.
+  static const _sampleRate = 48000;
 
   static const rumbleFilter = 'highpass=f=80:poles=2';
   static const evenOutFilter = 'dynaudnorm=f=500:g=31:p=0.9:m=4:t=0.01';
@@ -62,7 +76,25 @@ class SoundCleanup {
   /// encoded again.
   bool get isActive =>
       info.hasAudio &&
-      (_cleaningFilters(null).isNotEmpty || settings.loudness != .off);
+      (_cleaningFilters(null).isNotEmpty ||
+          settings.loudness != .off ||
+          _changesSpeed);
+
+  bool get _changesSpeed => speed != 1;
+
+  /// Keeps the chosen channels of a sound with two or more, on both sides.
+  /// Null when every channel is kept.
+  String? get channelFilter {
+    if ((info.audioChannels ?? 1) < 2) {
+      return null;
+    }
+    return switch (settings.channels) {
+      .asRecorded => null,
+      .left => 'pan=stereo|c0=c0|c1=c0',
+      .right => 'pan=stereo|c0=c1|c1=c1',
+      .mix => 'pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1',
+    };
+  }
 
   /// The frequency of the mains hum that is notched out, null when none is.
   int? get humFrequency => switch (settings.mainsHum) {
@@ -104,6 +136,11 @@ class SoundCleanup {
     final filters = [
       ..._cleaningFilters(profileOf(values)),
       if (settings.loudness != .off) ?linearLoudnessFilter(values),
+      if (_changesSpeed) ...[
+        'aresample=$_sampleRate',
+        'asetrate=${(_sampleRate / speed).round()}',
+        'aresample=$_sampleRate',
+      ],
     ];
     return filters.isEmpty ? null : filters.join(',');
   }
@@ -257,6 +294,7 @@ class SoundCleanup {
   }
 
   List<String> get _beforeHiss => [
+    ?channelFilter,
     if (settings.removeRumble) rumbleFilter,
     if (humFrequency case final frequency?) ...humFilters(frequency),
   ];

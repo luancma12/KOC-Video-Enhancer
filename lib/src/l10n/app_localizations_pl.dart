@@ -228,6 +228,18 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'Nagrany z prędkością';
+
+  @override
+  String get recordedAtHelp =>
+      'Liczba klatek na sekundę, z jaką nakręcono film, w 8 mm często 16 lub 18. Film zeskanowany z większą liczbą klatek odtwarza się za szybko; to przywraca obrazowi i dźwiękowi prędkość nagrania.';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate kl./s';
+  }
+
+  @override
   String get heightLabel => 'Wysokość';
 
   @override
@@ -328,6 +340,45 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'Obróć';
+
+  @override
+  String get rotateHelp =>
+      'Obraca obraz nagrany lub zeskanowany odwrotnie. Czarne pasy i przycięcia odnoszą się do obróconego obrazu.';
+
+  @override
+  String get rotateNone => 'Brak';
+
+  @override
+  String get rotateClockwise => '90° w prawo';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => '90° w lewo';
+
+  @override
+  String get mirrorLabel => 'Odbicie lustrzane';
+
+  @override
+  String get mirrorHelp =>
+      'Odwraca obraz z lewej na prawą, dla filmu zeskanowanego od złej strony.';
+
+  @override
+  String get mirrorDetail => 'Zamień lewą i prawą stronę';
+
+  @override
+  String get aspectLabel => 'Kształt';
+
+  @override
+  String get aspectHelp =>
+      'Kształt, w jakim wyświetlany jest cały kadr. Zmień go, gdy ludzie wyglądają na zbyt wąskich lub zbyt szerokich, jak w panoramicznym DV i DVD oznaczonym jako 4:3.';
+
+  @override
+  String get asStored => 'Jak zapisano';
+
+  @override
   String get trimTopLabel => 'Przytnij górę';
 
   @override
@@ -394,6 +445,25 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get soundNone =>
       'To wideo nie ma dźwięku, więc nie ma czego oczyszczać.';
+
+  @override
+  String get channelsLabel => 'Kanały';
+
+  @override
+  String get channelsHelp =>
+      'Używa jednego kanału po obu stronach, gdy drugi jest cichy, buczy lub trzeszczy, albo miesza oba w jeden.';
+
+  @override
+  String get channelsAsRecorded => 'Jak nagrano';
+
+  @override
+  String get channelsLeft => 'Tylko lewy';
+
+  @override
+  String get channelsRight => 'Tylko prawy';
+
+  @override
+  String get channelsMix => 'Zmieszaj oba';
 
   @override
   String get rumbleLabel => 'Dudnienie';

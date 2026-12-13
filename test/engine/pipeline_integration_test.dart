@@ -73,7 +73,14 @@ void main() {
       (info.width, info.height),
       (builder.geometry.width, builder.geometry.height),
     );
-    expect(info.frameRate, closeTo(builder.geometry.frameRate, 0.01));
+    expect(
+      info.frameRate,
+      closeTo(builder.recordedFrameRate ?? builder.geometry.frameRate, 0.01),
+    );
+    expect(
+      info.duration.inMilliseconds,
+      closeTo(builder.outputDuration.inMilliseconds, 120),
+    );
     return info;
   }
 
@@ -392,6 +399,23 @@ void main() {
       },
     );
   }
+
+  test('turns, mirrors and plays at the frame rate it was shot at', () async {
+    final info = await export(
+      tapeAnalysis,
+      const EnhanceSettings(
+        rotation: Rotation.clockwise,
+        mirror: true,
+        recordedAt: FilmSpeed.fps18,
+        stabilize: 30,
+        hissReduction: 30,
+      ),
+    );
+    // The 320 x 240 picture is upright, and the four seconds at 25 frames
+    // per second play for 25 / 18 times as long.
+    expect((info.width, info.height), (240, 320));
+    expect(info.frameRate, 18);
+  });
 
   test('dust removal repairs a speck on the frame it is on', () async {
     // Ten frames that brighten step by step, with a flash on the sixth.

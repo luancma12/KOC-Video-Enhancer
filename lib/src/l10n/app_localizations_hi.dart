@@ -227,6 +227,18 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get recordedAtLabel => 'किस गति पर फ़िल्माया';
+
+  @override
+  String get recordedAtHelp =>
+      'वह फ़्रेम दर जिस पर फ़िल्म शूट हुई थी, 8 mm के लिए अक्सर 16 या 18। ज़्यादा फ़्रेम दर पर स्कैन की गई फ़िल्म बहुत तेज़ चलती है; यह तस्वीर और आवाज़ को उनकी रिकॉर्डिंग की गति पर लौटाता है।';
+
+  @override
+  String recordedAtRate(int rate) {
+    return '$rate फ़्रेम प्रति सेकंड';
+  }
+
+  @override
   String get heightLabel => 'ऊँचाई';
 
   @override
@@ -327,6 +339,45 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get rotateLabel => 'घुमाएँ';
+
+  @override
+  String get rotateHelp =>
+      'उल्टी दिशा में फ़िल्माई या स्कैन की गई तस्वीर को घुमाता है। काली पट्टियाँ और कटाई घुमाई गई तस्वीर के हिसाब से होती हैं।';
+
+  @override
+  String get rotateNone => 'कोई नहीं';
+
+  @override
+  String get rotateClockwise => 'घड़ी की दिशा में 90°';
+
+  @override
+  String get rotateUpsideDown => '180°';
+
+  @override
+  String get rotateCounterclockwise => 'घड़ी की उल्टी दिशा में 90°';
+
+  @override
+  String get mirrorLabel => 'दर्पण';
+
+  @override
+  String get mirrorHelp =>
+      'तस्वीर को बाएँ से दाएँ पलटता है, उस फ़िल्म के लिए जो ग़लत तरफ़ से स्कैन हुई हो।';
+
+  @override
+  String get mirrorDetail => 'बायाँ और दायाँ पलटें';
+
+  @override
+  String get aspectLabel => 'आकार';
+
+  @override
+  String get aspectHelp =>
+      'जिस आकार में पूरा फ़्रेम दिखाया जाता है। जब लोग बहुत पतले या बहुत चौड़े दिखें तब इसे बदलें, जैसे 4:3 चिह्नित वाइडस्क्रीन DV और DVD में।';
+
+  @override
+  String get asStored => 'जैसा सहेजा गया';
+
+  @override
   String get trimTopLabel => 'ऊपर से काटें';
 
   @override
@@ -393,6 +444,25 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get soundNone =>
       'इस वीडियो में आवाज़ नहीं है, इसलिए साफ़ करने को कुछ नहीं है।';
+
+  @override
+  String get channelsLabel => 'चैनल';
+
+  @override
+  String get channelsHelp =>
+      'जब दूसरा चैनल चुप हो, भनभनाए या चटचटाए, तो एक चैनल दोनों तरफ़ इस्तेमाल करता है, या दोनों को मिलाकर एक करता है।';
+
+  @override
+  String get channelsAsRecorded => 'जैसा रिकॉर्ड हुआ';
+
+  @override
+  String get channelsLeft => 'सिर्फ़ बायाँ';
+
+  @override
+  String get channelsRight => 'सिर्फ़ दायाँ';
+
+  @override
+  String get channelsMix => 'दोनों मिलाएँ';
 
   @override
   String get rumbleLabel => 'गड़गड़ाहट';

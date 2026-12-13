@@ -373,6 +373,70 @@ lavfi.astats.Overall.RMS_level=-12.5
   });
 
   group('the sound cleanup', () {
+    test('keeps the chosen channel on both sides, first', () {
+      const stereo = VideoInfo(
+        path: 'tape.mov',
+        duration: Duration(minutes: 10),
+        width: 852,
+        height: 480,
+        frameRateNumerator: 25,
+        frameRateDenominator: 1,
+        audioCodec: 'aac',
+        audioSampleRate: 48000,
+        audioChannels: 2,
+      );
+      final left = _cleanup(
+        const EnhanceSettings(channels: SoundChannels.left, removeRumble: true),
+        info: stereo,
+      );
+      expect(left.isActive, isTrue);
+      expect(
+        left.chain(const {}),
+        'pan=stereo|c0=c0|c1=c0,${SoundCleanup.rumbleFilter}',
+      );
+      expect(
+        _cleanup(
+          const EnhanceSettings(channels: SoundChannels.mix),
+          info: stereo,
+        ).chain(const {}),
+        'pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1',
+      );
+      final sampled = _cleanup(
+        const EnhanceSettings(channels: SoundChannels.right, hissReduction: 50),
+        info: stereo,
+      ).profileStep().arguments;
+      expect(
+        _valueAfter(sampled, '-af'),
+        startsWith('pan=stereo|c0=c1|c1=c1,'),
+      );
+      // A sound with one channel, or an unknown number, is left alone.
+      final mono = _cleanup(
+        const EnhanceSettings(channels: SoundChannels.left),
+      );
+      expect(mono.isActive, isFalse);
+    });
+
+    test('changes the speed and the pitch last', () {
+      final slower = SoundCleanup(
+        settings: const EnhanceSettings(removeRumble: true),
+        info: _info,
+        speed: 25 / 18,
+      );
+      expect(
+        slower.chain(const {}),
+        '${SoundCleanup.rumbleFilter},'
+        'aresample=48000,asetrate=34560,aresample=48000',
+      );
+      expect(
+        SoundCleanup(
+          settings: const EnhanceSettings(),
+          info: _info,
+          speed: 25 / 18,
+        ).isActive,
+        isTrue,
+      );
+    });
+
     test('reproduces the approved chain for the VHS balanced preset', () {
       expect(
         _cleanup(EnhanceSettings.preset(.vhs, .balanced))
