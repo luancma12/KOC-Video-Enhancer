@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import time
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageStat, ImageDraw
 from desktop import Desktop, Halt
 from vision import ask, PLAN, ACTION, REVIEW
 
@@ -54,6 +54,19 @@ def changed(a,b):
         return True
     diff = ImageChops.difference(a,b).convert("L")
     return ImageStat.Stat(diff).mean[0] > 0.8 or sum(diff.histogram()[45:]) > 240
+
+
+def mark(frame, step):
+    pic = frame.copy()
+    draw = ImageDraw.Draw(pic)
+    if step["kind"] != "split":
+        x = round(step["x"] * pic.width / 1000)
+        y = round(step["y"] * pic.height / 1000)
+        if step["kind"] == "drag":
+            end = round(step["end_x"]*pic.width/1000), round(step["end_y"]*pic.height/1000)
+            draw.line((x,y,*end), fill="cyan", width=2)
+        draw.ellipse((x-12,y-12,x+12,y+12), outline="magenta", width=3)
+    return pic
 
 
 def samples(video):
@@ -121,6 +134,20 @@ Set unused coordinates to zero. Confidence 0..100. Describe expected visible cha
         if step["kind"] in ("stop","done"):
             return
         allowed(step,mem["blocked"])
+        marked = mark(frame,step)
+        marked.save(folder/f"{n:02}_target.png")
+        preflight = model(args.engine,[marked],
+            "Independently check this proposed CapCut edit. For click or drag the center of the "
+            "magenta ring MUST be on the named control, cyan is drag path. Only allow edit tabs, "
+            "clip selection, ruler, adjustment sliders. For split check selected clip and playhead. "
+            "Reject any ambiguity, dialogs, unrelated controls, deletion or publishing. Action: "
+            +json.dumps(step,ensure_ascii=False),REVIEW)
+        save(folder/f"{n:02}_check.json",preflight)
+        if preflight["status"] != "pass":
+            mem["blocked"].append(fingerprint(step))
+            mem["feedback"].append("Sai vị trí: "+step["target"]+" — "+preflight["reason"])
+            save(db,mem)
+            raise Halt("Không xác nhận được vị trí. "+preflight["reason"])
         if changed(frame,ui.grab()):
             raise Halt("Hình ảnh thay đổi trước khi thao tác.")
         key = fingerprint(step)

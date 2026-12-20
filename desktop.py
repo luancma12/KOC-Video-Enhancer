@@ -20,8 +20,11 @@ class Desktop:
         time.sleep(6)
         self.handle = gui.GetForegroundWindow()
         self.pid = processes.GetWindowThreadProcessId(self.handle)[1]
-        with api.OpenProcess(0x410, False, self.pid) as proc:
+        proc = api.OpenProcess(0x410, False, self.pid)
+        try:
             exe = processes.GetModuleFileNameEx(proc, 0)
+        finally:
+            proc.Close()
         if Path(exe).name.lower() != "capcut.exe":
             raise Halt("Cửa sổ đang mở không thuộc CapCut.exe.")
         self.rect = self.bounds()

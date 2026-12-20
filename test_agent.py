@@ -34,6 +34,8 @@ class Tests(unittest.TestCase):
 
     def model(self,engine,images,request,schema):
         result = {id(a.PLAN):self.plan,id(a.ACTION):self.action,id(a.REVIEW):self.check}[id(schema)]
+        if "Independently" in request and self.check["status"]=="uncertain":
+            result=dict(status="pass",reason="correct target")
         vision.validate(result,schema)
         return result
 
@@ -65,6 +67,14 @@ class Tests(unittest.TestCase):
         self.check["status"]="uncertain"
         with self.assertRaises(a.Halt):
             self.run_ui(MockUI())
+        self.assertTrue(a.memory(self.db)["blocked"])
+
+    def test_bad_target(self):
+        self.check["status"]="fail"
+        ui = MockUI()
+        with self.assertRaises(a.Halt):
+            self.run_ui(ui)
+        self.assertEqual(ui.edits,0)
         self.assertTrue(a.memory(self.db)["blocked"])
 
     def test_wrong_focus_or_changed(self):
