@@ -9,12 +9,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.24.x'
-          cache: false
-      - run: go build -trimpath -ldflags="-s -w" -o KOC.exe koc/main.go
+      - uses: actions/checkout@v7
       - name: Test with a portrait video and audio
         shell: pwsh
         run: |
@@ -23,11 +18,16 @@ jobs:
           Start-Process .\setup.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' -Wait
           $tools = "$env:LOCALAPPDATA\Programs\Open Video Enhancer\helpers"
           & "$tools\ffmpeg.exe" -v error -f lavfi -i testsrc2=size=360x640:rate=30 -f lavfi -i sine -t 2 -c:v libx264 -c:a aac clip.mp4
-          .\KOC.exe clip.mp4
+          Set-Content clip_KOC.mp4 'existing'
+          powershell.exe -NoProfile -File .\koc\KOC.ps1 -Video clip.mp4
           if ($LASTEXITCODE) { throw 'Export failed' }
-          $info = & "$tools\ffprobe.exe" -v error -show_streams -of json clip_KOC.mp4 | ConvertFrom-Json
+          if ((Get-Content clip_KOC.mp4) -ne 'existing') { throw 'Overwrote output' }
+          $info = & "$tools\ffprobe.exe" -v error -show_streams -of json clip_KOC_2.mp4 | ConvertFrom-Json
           if ('audio' -notin $info.streams.codec_type -or 360 -notin $info.streams.width -or 640 -notin $info.streams.height) { throw 'Unexpected streams' }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: KOC-Windows
-          path: KOC.exe
+          path: |
+            koc/KOC.ps1
+            koc/Natural.json
+            KOC.md
