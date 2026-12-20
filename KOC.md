@@ -1,3 +1,5 @@
+**Chế độ AI** · [Hướng dẫn cài đặt và chạy AI chọn màu](koc/AI.md)
+
 # KOC cho Windows 10/11 x64
 
 Cài [Open Video Enhancer 1.11.0](https://github.com/spydon/open_video_enhancer/releases/download/v1.11.0%2B17/Open-Video-Enhancer-1.11.0-windows-x64-setup.exe) vào thư mục mặc định một lần. Nếu đã cài, dùng luôn bản hiện có.
