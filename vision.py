@@ -31,7 +31,7 @@ Do not invent timing, audio, hidden controls or features. Respect all feedback a
 """
 
 def ask(engine, pictures, request, schema):
-    prompt = RULES + request
+    prompt = RULES + request + "\nChỉ viết nội dung giải thích bằng tiếng Việt. Giữ nguyên tên khóa JSON và giá trị enum."
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         files = []
@@ -44,7 +44,7 @@ def ask(engine, pictures, request, schema):
             files.append(path)
         if engine == "ollama":
             body = {"model":"qwen3-vl:2b-instruct", "stream":False, "format":schema,
-                    "options":{"temperature":0,"num_ctx":6144,"num_predict":1400},
+                    "options":{"temperature":0,"num_ctx":10240 if len(files) > 2 else 6144,"num_predict":1400},
                     "messages":[{"role":"user","content":prompt,
                                  "images":[base64.b64encode(p.read_bytes()).decode() for p in files]}]}
             req = urllib.request.Request("http://127.0.0.1:11434/api/chat",
