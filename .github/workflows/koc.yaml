@@ -33,12 +33,15 @@ jobs:
         run: |
           python -m pip install Pillow
           python koc/test_director.py
+          python koc/test_watch.py
       - uses: actions/upload-artifact@v7
         with:
           name: KOC-Windows
           path: |
             koc/director.py
+            koc/watch.py
             koc/editor.py
             koc/KOC.ps1
             koc/Natural.json
             KOC.md
+            Start-KOC.cmd

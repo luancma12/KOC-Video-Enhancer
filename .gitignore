@@ -56,3 +56,10 @@ app.*.map.json
 /.tools-cache/
 
 /website/dist/
+
+# Private local video queue and sampled frames
+/input/
+/output/
+/processing/
+/preview/
+/logs/
