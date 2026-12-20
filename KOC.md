@@ -1,10 +1,35 @@
-# KOC • Chỉnh một video trên Windows 10/11 x64
+# KOC cho Windows 10/11 x64
 
-1. Cài [Open Video Enhancer 1.11.0](https://github.com/spydon/open_video_enhancer/releases/download/v1.11.0%2B17/Open-Video-Enhancer-1.11.0-windows-x64-setup.exe) vào thư mục mặc định. Nếu đã cài bản này, bỏ qua bước này.
-2. Vào [Actions](https://github.com/luancma12/KOC-Video-Enhancer/actions/workflows/koc.yaml), chọn lần chạy thành công, tải **KOC-Windows** trong Artifacts và giải nén.
-3. Mở KOC.exe rồi chọn một clip, hoặc kéo thả clip lên biểu tượng KOC.exe. Giữ cửa sổ mở đến khi thấy thông báo đã lưu.
-4. Xem file có đuôi `_KOC.mp4` bên cạnh bản gốc. Nếu trùng tên, tiện ích thêm số thứ tự. Kiểm tra giọng nói, chữ trên nhãn và màu sản phẩm trước khi đăng.
+Cài [Open Video Enhancer 1.11.0](https://github.com/spydon/open_video_enhancer/releases/download/v1.11.0%2B17/Open-Video-Enhancer-1.11.0-windows-x64-setup.exe) vào thư mục mặc định một lần. Nếu đã cài, dùng luôn bản hiện có.
 
-Tiện ích dùng bộ lọc của Open Video Enhancer trên máy, không tải video lên mạng. Cấu hình [Natural](koc/Natural.json) chỉnh nhẹ cân bằng trắng và mức sáng, giảm nhiễu, tăng nét. Không dùng AI tạo chi tiết, không tăng độ phân giải, tắt lọc tiếng. Âm thanh có thể được mã hóa lại tùy định dạng. Ưu tiên H.264 phần cứng, tự chuyển sang CPU nếu ứng dụng không tìm thấy bộ mã hóa phù hợp.
+## Chạy trực tiếp
 
-Nếu không mở được hộp thoại, thử kéo clip vào KOC.exe. Chọn thư mục có quyền ghi và đủ dung lượng. Nếu màu bị lệch, mở bản gốc trong Open Video Enhancer và giảm White balance.
+Giải nén toàn bộ gói. Mở thư mục koc chứa KOC.ps1 và Natural.json. Gõ powershell vào thanh địa chỉ của File Explorer rồi nhấn Enter. Chạy một trong hai lệnh sau để chọn video hoặc nhập đường dẫn trực tiếp.
+
+```powershell
+.\KOC.ps1
+.\KOC.ps1 -Video "D:\Video\Mỹ phẩm.mp4"
+```
+
+Nếu Windows chặn script đã tải, kiểm tra mã trong Notepad trước. Nếu tin tưởng mã và máy cá nhân cho phép, dùng hai lệnh sau để gỡ đánh dấu tải xuống của riêng file này và chạy với chính sách RemoteSigned chỉ trong tiến trình mới.
+
+```powershell
+Unblock-File -LiteralPath .\KOC.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\KOC.ps1
+```
+
+Nếu cài ở nơi khác, thêm tham số `-App "D:\Open Video Enhancer\open_video_enhancer.exe"`. Kết quả nằm cạnh clip gốc với hậu tố _KOC.mp4, _KOC_2.mp4… Hãy kiểm tra màu sản phẩm và giọng nói trước khi đăng.
+
+## Tùy chỉnh
+
+Mở Natural.json trong Notepad, sửa số, giữ nguyên dấu phẩy và lưu. Mỗi lần chạy script đọc lại file. Để thử nhiều kiểu, sao chép thành Review.json rồi chạy `.\KOC.ps1 -Preset .\Review.json`.
+
+| Thông số | Mặc định | Gợi ý |
+|---|---:|---|
+| sharpen | 20 | Thử 25 nếu chữ hơi mềm. Giảm nếu có viền sáng |
+| autoWhiteBalance | 8 | Đặt 0 nếu màu sản phẩm bị lệch |
+| autoLevels | 15 | Thử 20 nếu ánh sáng chưa cân bằng |
+| saturation | 0 | Số dương làm màu đậm hơn, số âm làm nhạt hơn |
+| denoise | 8 | Giảm nếu ảnh bị mất chi tiết |
+
+Các mức trên từ 0 đến 100, riêng saturation từ -100 đến 100. Script không tải clip lên mạng. Bộ lọc và mã hóa chạy qua Open Video Enhancer. Cấu hình giữ kích thước, tắt lọc tiếng và ưu tiên H.264 phần cứng. Âm thanh có thể được mã hóa lại. Không cần Go, Flutter hoặc KOC.exe.
