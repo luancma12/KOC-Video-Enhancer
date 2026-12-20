@@ -82,7 +82,10 @@ shooting_tip góp ý cụ thể về bố cục hoặc ánh sáng khi quay lại
     req = urllib.request.Request("http://127.0.0.1:11434/api/chat",
                                  json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=900) as response:
-        result = json.loads(json.load(response)["message"]["content"])
+        reply = json.load(response)
+        if not reply["message"]["content"] or reply.get("done_reason") == "length":
+            raise ValueError("AI chưa trả lời đầy đủ. Hãy kiểm tra bản 2b-instruct.")
+        result = json.loads(reply["message"]["content"])
     if result["choice"] not in LOOKS or not all(result[k] for k in schema["required"]):
         raise ValueError("AI chưa chọn được bản chỉnh hợp lệ.")
     return result
@@ -107,7 +110,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("video", nargs="?", type=Path)
     parser.add_argument("--style", default="Sáng tự nhiên, màu trung thực, sản phẩm nổi bật")
-    parser.set_defaults(model="qwen3-vl:2b")
+    parser.set_defaults(model="qwen3-vl:2b-instruct")
     args = parser.parse_args()
     if not args.video:
         from tkinter.filedialog import askopenfilename

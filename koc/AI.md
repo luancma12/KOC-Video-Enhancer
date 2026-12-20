@@ -4,7 +4,7 @@ Cài [Python 3.11 hoặc 3.12](https://www.python.org/downloads/windows/) có Py
 
 ```powershell
 py -m pip install Pillow
-ollama pull qwen3-vl:2b
+ollama pull qwen3-vl:2b-instruct
 py editor.py
 ```
 
