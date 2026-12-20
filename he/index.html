@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Video Enhancer, שיפור ושחזור של כל סרטון במחשב שלכם</title>
+  <meta name="description" content="אפליקציה חינמית, ללא פרסומות ובקוד פתוח ל-macOS, ל-Windows ול-Linux שמנקה ומשחזרת את התמונה ואת השמע של כל סרטון, מהעברות של פילם 8 מ״מ, VHS ו-DV ועד הקלטות מטלפון חדש, עם הגדרות מוכנות לפורמטים ישנים רבים, בלי לפגוע במראה של המדיה שבה הם צולמו.">
+  <meta name="theme-color" content="#17110c">
+  <link rel="icon" type="image/png" href="/icon.png?v=520611215">
+  <link rel="apple-touch-icon" href="/icon.png?v=520611215">
+  <link rel="canonical" href="https://openvideoenhancer.org/he/">
+  <link rel="alternate" hreflang="ar" href="https://openvideoenhancer.org/ar/">
+  <link rel="alternate" hreflang="bn" href="https://openvideoenhancer.org/bn/">
+  <link rel="alternate" hreflang="ca" href="https://openvideoenhancer.org/ca/">
+  <link rel="alternate" hreflang="cs" href="https://openvideoenhancer.org/cs/">
+  <link rel="alternate" hreflang="da" href="https://openvideoenhancer.org/da/">
+  <link rel="alternate" hreflang="de" href="https://openvideoenhancer.org/de/">
+  <link rel="alternate" hreflang="el" href="https://openvideoenhancer.org/el/">
+  <link rel="alternate" hreflang="en" href="https://openvideoenhancer.org/">
+  <link rel="alternate" hreflang="es" href="https://openvideoenhancer.org/es/">
+  <link rel="alternate" hreflang="fa" href="https://openvideoenhancer.org/fa/">
+  <link rel="alternate" hreflang="fi" href="https://openvideoenhancer.org/fi/">
+  <link rel="alternate" hreflang="fr" href="https://openvideoenhancer.org/fr/">
+  <link rel="alternate" hreflang="ha" href="https://openvideoenhancer.org/ha/">
+  <link rel="alternate" hreflang="he" href="https://openvideoenhancer.org/he/">
+  <link rel="alternate" hreflang="hi" href="https://openvideoenhancer.org/hi/">
+  <link rel="alternate" hreflang="hu" href="https://openvideoenhancer.org/hu/">
+  <link rel="alternate" hreflang="id" href="https://openvideoenhancer.org/id/">
+  <link rel="alternate" hreflang="it" href="https://openvideoenhancer.org/it/">
+  <link rel="alternate" hreflang="ja" href="https://openvideoenhancer.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://openvideoenhancer.org/ko/">
+  <link rel="alternate" hreflang="mr" href="https://openvideoenhancer.org/mr/">
+  <link rel="alternate" hreflang="ms" href="https://openvideoenhancer.org/ms/">
+  <link rel="alternate" hreflang="nb" href="https://openvideoenhancer.org/nb/">
+  <link rel="alternate" hreflang="nl" href="https://openvideoenhancer.org/nl/">
+  <link rel="alternate" hreflang="pl" href="https://openvideoenhancer.org/pl/">
+  <link rel="alternate" hreflang="pt" href="https://openvideoenhancer.org/pt/">
+  <link rel="alternate" hreflang="ro" href="https://openvideoenhancer.org/ro/">
+  <link rel="alternate" hreflang="ru" href="https://openvideoenhancer.org/ru/">
+  <link rel="alternate" hreflang="sv" href="https://openvideoenhancer.org/sv/">
+  <link rel="alternate" hreflang="te" href="https://openvideoenhancer.org/te/">
+  <link rel="alternate" hreflang="th" href="https://openvideoenhancer.org/th/">
+  <link rel="alternate" hreflang="tr" href="https://openvideoenhancer.org/tr/">
+  <link rel="alternate" hreflang="uk" href="https://openvideoenhancer.org/uk/">
+  <link rel="alternate" hreflang="ur" href="https://openvideoenhancer.org/ur/">
+  <link rel="alternate" hreflang="vi" href="https://openvideoenhancer.org/vi/">
+  <link rel="alternate" hreflang="zh" href="https://openvideoenhancer.org/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://openvideoenhancer.org/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://openvideoenhancer.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open Video Enhancer">
+  <meta property="og:description" content="ניקוי התמונה והשמע של כל סרטון ב-macOS, ב-Windows וב-Linux. חינמי, ללא פרסומות ובקוד פתוח.">
+  <meta property="og:url" content="https://openvideoenhancer.org/he/">
+  <meta property="og:image" content="https://openvideoenhancer.org/screenshot.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="languages" content="ar bn ca cs da de el es fa fi fr ha he hi hu id it ja ko mr ms nb nl pl pt ro ru sv te th tr uk ur vi zh zh-hant">
+  <link rel="stylesheet" href="/style.css?v=1878973926">
+  <script src="/language.js?v=2510958934"></script>
+  <script src="/compare.js?v=3317565998" defer></script>
+</head>
+<body>
+  <svg class="filters" aria-hidden="true" focusable="false">
+    <filter id="worn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="/he/">
+      <img src="/icon.png?v=520611215" width="32" height="32" alt="">
+      <span>Open Video Enhancer</span>
+    </a>
+    <nav aria-label="ראשי">
+      <a href="#application"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h6v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H4V5h16z"/></svg>האפליקציה</a>
+      <a href="#download"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>הורדה</a>
+      <a href="#command-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16zM6.4 16.6 9 14l-2.6-2.6L7.8 10l4 4-4 4zM12 16h6v2h-6z"/></svg>שורת הפקודה</a>
+      <a href="https://github.com/luancma12/KOC-Video-Enhancer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>קוד מקור</a>
+    </nav>
+    <details class="language">
+      <summary aria-label="שפה"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span>עברית</span></summary>
+      <ul>
+        <li><a href="/ar/" hreflang="ar" lang="ar" dir="rtl" data-language="ar">العربية</a></li>
+        <li><a href="/bn/" hreflang="bn" lang="bn" data-language="bn">বাংলা</a></li>
+        <li><a href="/ca/" hreflang="ca" lang="ca" data-language="ca">Català</a></li>
+        <li><a href="/cs/" hreflang="cs" lang="cs" data-language="cs">Čeština</a></li>
+        <li><a href="/da/" hreflang="da" lang="da" data-language="da">Dansk</a></li>
+        <li><a href="/de/" hreflang="de" lang="de" data-language="de">Deutsch</a></li>
+        <li><a href="/el/" hreflang="el" lang="el" data-language="el">Ελληνικά</a></li>
+        <li><a href="/" hreflang="en" lang="en" data-language="en">English</a></li>
+        <li><a href="/es/" hreflang="es" lang="es" data-language="es">Español</a></li>
+        <li><a href="/fa/" hreflang="fa" lang="fa" dir="rtl" data-language="fa">فارسی</a></li>
+        <li><a href="/fi/" hreflang="fi" lang="fi" data-language="fi">Suomi</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr" data-language="fr">Français</a></li>
+        <li><a href="/ha/" hreflang="ha" lang="ha" data-language="ha">Hausa</a></li>
+        <li><a href="/he/" hreflang="he" lang="he" dir="rtl" data-language="he" aria-current="page">עברית</a></li>
+        <li><a href="/hi/" hreflang="hi" lang="hi" data-language="hi">हिन्दी</a></li>
+        <li><a href="/hu/" hreflang="hu" lang="hu" data-language="hu">Magyar</a></li>
+        <li><a href="/id/" hreflang="id" lang="id" data-language="id">Bahasa Indonesia</a></li>
+        <li><a href="/it/" hreflang="it" lang="it" data-language="it">Italiano</a></li>
+        <li><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></li>
+        <li><a href="/ko/" hreflang="ko" lang="ko" data-language="ko">한국어</a></li>
+        <li><a href="/mr/" hreflang="mr" lang="mr" data-language="mr">मराठी</a></li>
+        <li><a href="/ms/" hreflang="ms" lang="ms" data-language="ms">Bahasa Melayu</a></li>
+        <li><a href="/nb/" hreflang="nb" lang="nb" data-language="nb">Norsk bokmål</a></li>
+        <li><a href="/nl/" hreflang="nl" lang="nl" data-language="nl">Nederlands</a></li>
+        <li><a href="/pl/" hreflang="pl" lang="pl" data-language="pl">Polski</a></li>
+        <li><a href="/pt/" hreflang="pt" lang="pt" data-language="pt">Português</a></li>
+        <li><a href="/ro/" hreflang="ro" lang="ro" data-language="ro">Română</a></li>
+        <li><a href="/ru/" hreflang="ru" lang="ru" data-language="ru">Русский</a></li>
+        <li><a href="/sv/" hreflang="sv" lang="sv" data-language="sv">Svenska</a></li>
+        <li><a href="/te/" hreflang="te" lang="te" data-language="te">తెలుగు</a></li>
+        <li><a href="/th/" hreflang="th" lang="th" data-language="th">ไทย</a></li>
+        <li><a href="/tr/" hreflang="tr" lang="tr" data-language="tr">Türkçe</a></li>
+        <li><a href="/uk/" hreflang="uk" lang="uk" data-language="uk">Українська</a></li>
+        <li><a href="/ur/" hreflang="ur" lang="ur" dir="rtl" data-language="ur">اردو</a></li>
+        <li><a href="/vi/" hreflang="vi" lang="vi" data-language="vi">Tiếng Việt</a></li>
+        <li><a href="/zh/" hreflang="zh" lang="zh" data-language="zh">简体中文</a></li>
+        <li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-language="zh-hant">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <main>
+    <section class="film" aria-labelledby="title">
+      <div class="film__frame">
+        <p class="kicker">00:00:00 &nbsp;מה זה</p>
+
+        <div class="compare" dir="ltr">
+          <h1 class="compare__title" id="title">
+            <span class="compare__layer compare__layer--original" aria-hidden="true" dir="rtl">הסרטונים שלכם,<br> משוחזרים בעדינות.</span>
+            <span class="compare__layer compare__layer--enhanced" dir="rtl">הסרטונים שלכם,<br> משוחזרים בעדינות.</span>
+          </h1>
+          <span class="compare__line" aria-hidden="true">
+            <span class="compare__handle">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7 4 12l5 5zM15 7l5 5-5 5z" fill="currentColor"/></svg>
+            </span>
+          </span>
+          <input class="compare__range" type="range" min="0" max="100" value="44" aria-label="מחיצה בין הכותרת המקורית למשופרת">
+          <span class="badge badge--left" aria-hidden="true">מקור</span>
+          <span class="badge badge--right" aria-hidden="true">משופר</span>
+        </div>
+
+        <p class="lead">Open Video Enhancer היא אפליקציה ל-macOS, ל-Windows ול-Linux שמנקה כל סרטון, ישן או חדש, גם את התמונה וגם את השמע. היא מייצבת את הרעידות, מרגיעה רעש והבהוב, מחזירה צבעים דהויים ומסירה זמזום ורחש מהשמע, בין אם הסרטון צולם בטלפון בשבוע שעבר ובין אם הגיע מסליל פילם, ושומרת על הגרעיניות והמרקם שגורמים לסרט ביתי ישן להיראות כמו השנה שבה צולם.</p>
+
+        <div class="recorded-on">
+          <span class="recorded-on__label">כולל הגדרות מוכנות עבור</span>
+          <ul class="segments">
+            <li>פילם 8 מ״מ</li>
+            <li>פילם 16 מ״מ</li>
+            <li>VHS</li>
+            <li>Video8 ו-Hi8</li>
+            <li>DV</li>
+            <li>DVD</li>
+            <li>מצלמות דיגיטליות ישנות</li>
+            <li>טלפונים ומצלמות חדשים</li>
+          </ul>
+          <span class="recorded-on__label">ועובד גם על כל סרטון אחר</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="promises" aria-label="חינמי, ללא פרסומות ובקוד פתוח">
+      <div class="promise">
+        <h2>חינמי.</h2>
+        <p>בלי מחיר, בלי תקופת ניסיון, בלי מנוי. לא עכשיו ולא בעתיד.</p>
+      </div>
+      <div class="promise">
+        <h2>בלי פרסומות.</h2>
+        <p>גם בלי חשבונות ובלי מעקב. הכול רץ במחשב שלכם.</p>
+      </div>
+      <div class="promise">
+        <h2>קוד פתוח.</h2>
+        <p>מופץ ברישיון MIT. אפשר לקרוא, לשנות ולבנות כל שורה ב-<a href="https://github.com/luancma12/KOC-Video-Enhancer">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="application" aria-labelledby="application-title">
+      <p class="kicker">00:00:42 &nbsp;האפליקציה</p>
+      <h2 class="section__title" id="application-title">רואים את ההבדל לפני הייצוא</h2>
+      <p class="section__intro">גררו את המחיצה לרוחב התמונה כדי להשוות בין המקור לגרסה המשופרת. האפליקציה עובדת באותה דרך, כך שאפשר לשנות כל הגדרה תוך כדי צפייה. הקובץ המקורי לעולם לא משתנה.</p>
+      <figure class="clip app">
+        <div class="app__titlebar" aria-hidden="true">
+          <span class="app__lights"><span></span><span></span><span></span></span>
+          <span>Open Video Enhancer</span>
+        </div>
+        <div class="app__topbar" aria-hidden="true">
+          <span class="app__button app__button--outlined"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16z" fill="currentColor"/></svg>פתיחת סרטון</span>
+          <span class="app__file">
+            <span class="app__file-name"><bdi dir="ltr"><bdi>חג המולד 1973</bdi>.mp4</bdi></span>
+            <span class="app__file-info">1440 × 1080, 20 פריימים לשנייה, 11:26 &nbsp;←&nbsp; 1440 × 1022, 20 פריימים לשנייה</span>
+          </span>
+          <span class="app__button app__button--filled"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4zm2 14H4V10h16z" fill="currentColor"/></svg>ייצוא הסרטון המשופר</span>
+        </div>
+        <div class="app__body">
+          <div class="app__viewer">
+            <div class="compare compare--clip" dir="ltr">
+              <img class="clip__poster" src="/comparison.jpg?v=3312653658" width="1120" height="794"
+                   alt="בתי ג׳ינג׳ר שצולמו בפילם 8 מ״מ ב-1973, פתוחים ב-Open Video Enhancer. החצי השמאלי מציג את המקור הדהוי, הגרעיני והכחלחל, והחצי הימני את התמונה המשופרת והיציבה יותר עם צבעים נקיים וחמים יותר.">
+              <canvas class="clip__canvas" width="1120" height="794" aria-hidden="true"></canvas>
+              <video class="clip__video" src="/comparison.mp4?v=3951977717" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              <span class="compare__line" aria-hidden="true">
+                <span class="compare__handle">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7 4 12l5 5zM15 7l5 5-5 5z" fill="currentColor"/></svg>
+                </span>
+              </span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="מחיצה בין התמונה המקורית למשופרת">
+              <span class="badge badge--left" aria-hidden="true">מקור</span>
+              <span class="badge badge--right" aria-hidden="true">משופר</span>
+            </div>
+            <div class="app__transport">
+              <div class="app__timeline" aria-hidden="true">
+                <span class="clip__time">5:25</span>
+                <span class="app__track"><span class="clip__progress"></span></span>
+                <span>11:26</span>
+              </div>
+              <div class="app__controls">
+                <button class="clip__toggle app__play" type="button" data-play="הפעלת התצוגה המקדימה" data-pause="השהיית התצוגה המקדימה" hidden>
+                  <svg class="app__icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z" fill="currentColor"/></svg>
+                  <svg class="app__icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  <span class="clip__toggle-label">השהיית התצוגה המקדימה</span>
+                </button>
+                <span class="app__range-info" aria-hidden="true">ייצוא הסרטון כולו</span>
+                <span class="app__button app__button--outlined app__range-button" aria-hidden="true">התחלה כאן</span>
+                <span class="app__button app__button--outlined app__range-button" aria-hidden="true">סיום כאן</span>
+              </div>
+            </div>
+          </div>
+          <div class="app__panel" aria-hidden="true">
+            <span class="app__label">הגדרות מוכנות</span>
+            <span class="app__preset">פילם 8 מ״מ<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span>
+            <span class="app__label">עוצמת השיפור</span>
+            <span class="app__segments"><span>עדין</span><span class="is-selected">מאוזן</span><span>חזק</span></span>
+              <div class="app__card">
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a1 1 0 0 0-1.41 0L1.29 18.96a1 1 0 0 0 0 1.41l2.34 2.34a1 1 0 0 0 1.41 0L16.7 11.05a1 1 0 0 0 0-1.41z" fill="currentColor"/></svg>ניקוי<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>רעש</span><span class="app__slider app__slider--55"></span><span class="app__value">55</span></div>
+                <div class="app__row"><span>שיטת ניקוי רעש</span><span class="app__select">פיצוי תנועה<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
+                <div class="app__row"><span>רעש צבע</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
+                <div class="app__row"><span>הבהוב</span><span class="app__note">איזון הבהירות</span><span class="app__switch"></span></div>
+              </div>
+              <div class="app__card">
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z" fill="currentColor"/></svg>ייצוב<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>יציבות</span><span class="app__slider app__slider--40"></span><span class="app__value">40</span></div>
+                <div class="app__row"><span>קצוות זזים</span><span class="app__select">זום פנימה<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
+              </div>
+              <div class="app__card">
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4zm2 14H4V10h16z" fill="currentColor"/></svg>אופי<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>שמירת מרקם</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
+                <div class="app__row"><span>הוספת גרעיניות</span><span class="app__slider app__slider--3"></span><span class="app__value">3</span></div>
+              </div>
+              <div class="app__card">
+                <div class="app__card-title"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM2 13h2v-2H2zm18 0h2v-2h-2zM11 2v2h2V2zm0 18v2h2v-2z" fill="currentColor"/></svg>פרטים<svg class="app__chevron" viewBox="0 0 24 24" width="18" height="18"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg></div>
+                <div class="app__row"><span>גובה</span><span class="app__select">מקורי<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></span></div>
+                <div class="app__row"><span>צלילות</span><span class="app__slider app__slider--0"></span><span class="app__value">0</span></div>
+                <div class="app__row"><span>חידוד</span><span class="app__slider app__slider--10"></span><span class="app__value">10</span></div>
+              </div>
+          </div>
+        </div>
+      </figure>
+      <ol class="steps">
+        <li>
+          <h3>בוחרים את המדיה</h3>
+          <p>מתחילים מהגדרה מוכנה לפילם, VHS, DV, DVD, טלפון או אחת המדיות האחרות, ובוחרים את עוצמת השיפור.</p>
+        </li>
+        <li>
+          <h3>משווים תוך כדי עבודה</h3>
+          <p>שוליים, שזירה ופריימים חוזרים מזוהים בשבילכם. עדיין אפשר לכוונן ידנית כל הגדרה של התמונה והשמע.</p>
+        </li>
+        <li>
+          <h3>מייצאים</h3>
+          <p>מייצאים את הסרטון כולו, או רק את הקטע שבין נקודת התחלה לנקודת סיום.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <p class="kicker">00:01:15 &nbsp;הורדה</p>
+      <h2 class="section__title" id="download-title">הורדה ל-macOS, ל-Windows ול-Linux</h2>
+      <div class="download">
+        <img class="download__icon" src="/icon.png?v=520611215" width="80" height="80" alt="">
+        <div class="download__text">
+          <p class="download__name">Open Video Enhancer <span class="download__version">בקרוב</span></p>
+          <p class="download__meta">הגרסה הראשונה בדרך. FFmpeg וכל שאר הכלים שהאפליקציה משתמשת בהם כלולים.</p>
+        </div>
+        <a class="download__all" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">כל הגרסאות והשינויים</a>
+      </div>
+
+      <div class="platforms">
+        <article class="platform" aria-labelledby="platform-macos">
+          <h3 class="platform__name" id="platform-macos">macOS</h3>
+          <p class="platform__requirements">12 ואילך, ב-Apple silicon או ב-Intel</p>
+          <div class="platform__actions">
+            <a class="button button--filled" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
+              <span class="button__label">תמונת דיסק</span>
+              <span class="button__size"></span>
+            </a>
+          </div>
+          <p class="platform__note">פותחים את תמונת הדיסק וגוררים את האפליקציה לתיקייה Applications. האפליקציה חתומה ומאומתת (notarized) על ידי Apple.</p>
+          <details class="platform__note platform__details">
+            <summary>התקנה עם Homebrew</summary>
+            <dl class="platform__commands">
+              <dt>Homebrew</dt>
+              <dd><code>brew install --cask spydon/tap/open-video-enhancer</code></dd>
+              <dd>כך נוספת גם הפקודה <code>open-video-enhancer</code>, ו-<code>brew upgrade</code> מעדכן אותה.</dd>
+            </dl>
+          </details>
+        </article>
+
+        <article class="platform" aria-labelledby="platform-windows">
+          <h3 class="platform__name" id="platform-windows">Windows</h3>
+          <p class="platform__requirements">10 או 11, 64 סיביות</p>
+          <div class="platform__actions">
+            <a class="button button--filled" href="https://apps.microsoft.com/detail/9n6g5t27pnx4">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 6V5a4 4 0 0 0-8 0v1H4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6zm-6-1a2 2 0 0 1 4 0v1h-4zm8 15H6V8h2v2h2V8h4v2h2V8h2z" fill="currentColor"/></svg>
+              <span class="button__label">Microsoft Store</span>
+              <span class="button__size">מתעדכנת מעצמה</span>
+            </a>
+            <a class="button button--file" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
+              <span class="button__label">תוכנית התקנה</span>
+              <span class="button__format">.exe</span>
+              <span class="button__size"></span>
+            </a>
+          </div>
+          <p class="platform__note">תוכנית ההתקנה מתקינה את האפליקציה למשתמש שלכם בלי הרשאות מנהל. היא אינה חתומה, ולכן Windows עשוי להציג אזהרה: בחרו "מידע נוסף" ואחר כך "הפעל בכל זאת".</p>
+        </article>
+
+        <article class="platform" aria-labelledby="platform-linux">
+          <h3 class="platform__name" id="platform-linux">Linux</h3>
+          <p class="platform__requirements">x86_64 עם GTK 3 ו-glibc 2.35 ואילך</p>
+          <div class="platform__actions">
+            <a class="button button--filled" href="https://snapcraft.io/open-video-enhancer">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 6V5a4 4 0 0 0-8 0v1H4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6zm-6-1a2 2 0 0 1 4 0v1h-4zm8 15H6V8h2v2h2V8h4v2h2V8h2z" fill="currentColor"/></svg>
+              <span class="button__label">Snap Store</span>
+              <span class="button__size">מתעדכנת מעצמה</span>
+            </a>
+            <a class="button button--file" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
+              <span class="button__label">Debian/Ubuntu</span>
+              <span class="button__format">.deb</span>
+              <span class="button__size"></span>
+            </a>
+            <a class="button button--file" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
+              <span class="button__label">Flatpak</span>
+              <span class="button__format">.flatpak</span>
+              <span class="button__size"></span>
+            </a>
+            <a class="button button--file" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
+              <span class="button__label">AppImage</span>
+              <span class="button__format">.AppImage</span>
+              <span class="button__size"></span>
+            </a>
+            <a class="button button--file" href="https://github.com/luancma12/KOC-Video-Enhancer/releases">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z" fill="currentColor"/></svg>
+              <span class="button__label">ארכיון</span>
+              <span class="button__format">.tar.gz</span>
+              <span class="button__size"></span>
+            </a>
+          </div>
+          <details class="platform__note platform__details">
+            <summary>איך מתקינים</summary>
+            <dl class="platform__commands">
+              <dt>Snap</dt>
+              <dd><code>sudo snap install open-video-enhancer</code></dd>
+              <dd>כדי לגשת לכוננים נשלפים, יש להריץ גם:<code>sudo snap connect open-video-enhancer:removable-media</code></dd>
+              <dt>Arch Linux</dt>
+              <dd><code>yay -S open-video-enhancer-bin</code></dd>
+              <dt>Debian/Ubuntu</dt>
+              <dd><code>sudo apt install ./Open-Video-Enhancer-*.deb</code></dd>
+              <dt>Flatpak</dt>
+              <dd><code>flatpak install --user ./Open-Video-Enhancer-*.flatpak</code></dd>
+              <dt>AppImage</dt>
+              <dd>הופכים את הקובץ להרצה, ואז מפעילים אותו:<code>chmod +x Open_Video_Enhancer-*.AppImage</code></dd>
+              <dt>ארכיון</dt>
+              <dd>מחלצים אותו, ואז מפעילים:<code>open-video-enhancer/open_video_enhancer</code></dd>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="command-line" aria-labelledby="command-line-title">
+      <p class="kicker">00:01:58 &nbsp;בינה מלאכותית או חנונים?</p>
+      <h2 class="section__title" id="command-line-title">שימוש באפליקציה ככלי שורת פקודה</h2>
+      <p class="section__intro">מעבירים לאפליקציה סרטון כשמפעילים אותה, והיא משפרת אותו בלי לפתוח חלון. שימושי לסקריפטים, לתיקייה שלמה של קלטות, או לסוכן בינה מלאכותית שעושה את העבודה בשבילכם.</p>
+
+      <div class="cli">
+        <div class="cli__examples">
+          <h3 class="cli__heading">דוגמאות</h3>
+<pre class="terminal" aria-label="פקודות לדוגמה"><code><span class="terminal__comment"># בוחר את התבנית שמתאימה לסרטון, כמו שהאפליקציה עושה</span>
+<span class="terminal__prompt">$</span> open-video-enhancer tape.mov
+
+<span class="terminal__comment"># תבנית מובנית, או הגדרה מוכנה ששמרתם באפליקציה</span>
+<span class="terminal__prompt">$</span> open-video-enhancer -t vhs tape.mov
+<span class="terminal__prompt">$</span> open-video-enhancer -t film --strength strong reel.mp4
+
+<span class="terminal__comment"># ההגדרות שלכם, נכתבות לשם שתבחרו</span>
+<span class="terminal__prompt">$</span> open-video-enhancer -s settings.json -o clean.mp4 tape.mov
+
+<span class="terminal__comment"># כל הקלטות בתיקייה</span>
+<span class="terminal__prompt">$</span> for tape in *.avi; do open-video-enhancer -t vhs "$tape"; done</code></pre>
+        </div>
+
+        <div class="cli__options">
+          <h3 class="cli__heading">אפשרויות</h3>
+          <dl class="cli__list">
+            <dt><code>-t</code>, <code>--template &lt;name&gt;</code></dt>
+            <dd>תבנית מובנית: <code>film</code>, <code>film16</code>, <code>vhs</code>, <code>video8</code>, <code>dv</code>, <code>dvd</code>, <code>digitalCamera</code> או <code>recent</code>. או שם של הגדרה מוכנה ששמרתם באפליקציה.</dd>
+            <dt><code>-s</code>, <code>--settings &lt;file&gt;</code></dt>
+            <dd>קובץ JSON עם ההגדרות, למשל <code>{"denoise": 40, "sharpen": 20}</code>. הגדרות שלא מציינים שומרות על ברירת המחדל שלהן. <a href="https://github.com/luancma12/KOC-Video-Enhancer/blob/main/docs/settings.json">דוגמה עם כל ההגדרות</a> ו<a href="https://github.com/luancma12/KOC-Video-Enhancer#from-the-command-line">מה כל אחת עושה</a>. בלי <code>-t</code> או <code>-s</code>, נבחרת התבנית שמתאימה לסרטון יותר מכל.</dd>
+            <dt><code>-o</code>, <code>--output &lt;file&gt;</code></dt>
+            <dd>לאן לכתוב את התוצאה. כברירת מחדל ליד הסרטון, עם <code>_enhanced</code> לפני הסיומת שלו: <code>tape.mov</code> הופך ל-<code>tape_enhanced.mov</code>.</dd>
+            <dt><code>--strength &lt;gentle|balanced|strong&gt;</code></dt>
+            <dd>כמה חזק מוחלת תבנית מובנית. כברירת מחדל "מאוזן".</dd>
+            <dt><code>--set &lt;name=value&gt;</code></dt>
+            <dd>משנה הגדרה אחת מעל התבנית או הקובץ, למשל <code>--set grain=10</code>. אפשר לציין כמה פעמים.</dd>
+            <dt><code>--start</code>, <code>--end &lt;seconds&gt;</code></dt>
+            <dd>משפר רק חלק מהסרטון.</dd>
+            <dt><code>--compare</code></dt>
+            <dd>כותב את התמונה המקורית ואת המשופרת זו לצד זו.</dd>
+            <dt><code>--print-command</code></dt>
+            <dd>מדפיס את פקודות FFmpeg במקום להריץ אותן.</dd>
+            <dt><code>-h</code>, <code>--help</code></dt>
+            <dd>מציג את כל האפשרויות.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="cli__where">
+        <h3 class="cli__heading">איפה נמצאת הפקודה</h3>
+        <dl class="cli__list cli__list--platforms">
+          <dt>Linux, Snap או Debian/Ubuntu</dt>
+          <dd><code>open-video-enhancer</code></dd>
+          <dt>Linux, Flatpak</dt>
+          <dd><code>flatpak run org.openvideoenhancer.OpenVideoEnhancer</code></dd>
+          <dt>Linux, AppImage</dt>
+          <dd><code>./Open_Video_Enhancer-*.AppImage</code></dd>
+          <dt>Linux, ארכיון</dt>
+          <dd><code>open-video-enhancer/open_video_enhancer</code></dd>
+          <dt>macOS</dt>
+          <dd>
+            <code>open-video-enhancer</code>
+            <span class="cli__note">אם התקנתם עם Homebrew, היא כבר שם. אחרת, בחרו קודם Install Command Line Tool… בתפריט Open Video Enhancer. בלי זה, הריצו <code>"/Applications/Open Video Enhancer.app/Contents/MacOS/open_video_enhancer"</code>.</span>
+          </dd>
+          <dt>Windows</dt>
+          <dd>
+            <code>open-video-enhancer</code>
+            <span class="cli__note">גם Microsoft Store וגם תוכנית ההתקנה מוסיפים את הפקודה. אחרי ההתקנה פתחו חלון מסוף חדש כדי שהיא תימצא.</span>
+          </dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__author">
+      נבנה על ידי <a href="https://github.com/spydon">Lukas Klingsbo (spydon)</a>.
+    </p>
+    <p>Open Video Enhancer רק מארגנת את העבודה. העבודה עצמה נעשית על ידי FFmpeg, vid.stab, Real-ESRGAN, VapourSynth ושאר פרויקטי הקוד הפתוח <a href="https://github.com/luancma12/KOC-Video-Enhancer#credits">שמוזכרים בקובץ ה-readme</a>. תודה לכל מי שבונה אותם.</p>
+    <p class="site-footer__small">
+      <a href="https://github.com/luancma12/KOC-Video-Enhancer/blob/main/LICENSE">רישיון MIT</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/luancma12/KOC-Video-Enhancer">קוד מקור</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/luancma12/KOC-Video-Enhancer/issues">דיווח על בעיה</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy.txt">מדיניות פרטיות</a>
+    </p>
+  </footer>
+</body>
+</html>

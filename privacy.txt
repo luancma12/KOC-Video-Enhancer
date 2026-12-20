@@ -1,0 +1,36 @@
+Open Video Enhancer - Privacy policy
+
+We do not collect, store, sell or share any information about you.
+
+The application
+---------------
+Open Video Enhancer works on your computer only. Your movies, settings and
+anything about you never leave it. There are no accounts, no analytics, no
+telemetry, no crash reports and no advertising.
+
+The one connection the application makes on its own is the check for a newer
+version when it opens. It asks GitHub for the latest release of Open Video
+Enhancer and sends nothing else. The version from the Microsoft Store makes no
+connections at all, the Store updates it.
+
+This website
+------------
+This website sets no cookies and uses no analytics, trackers, advertising or
+third-party scripts, fonts or embeds. Everything on it is served from this
+site itself.
+
+Downloads
+---------
+Downloading the application from GitHub is subject to the GitHub privacy
+statement:
+https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+
+Downloading it from the Microsoft Store is subject to the Microsoft privacy
+statement:
+https://privacy.microsoft.com/privacystatement
+
+Questions
+---------
+The application is open source under the MIT license, so all of the above can
+be checked in the source code. Ask anything at:
+https://github.com/spydon/open_video_enhancer/issues
