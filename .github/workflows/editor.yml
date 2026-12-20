@@ -1,0 +1,22 @@
+name: CapCut Agent Windows
+on:
+  push:
+    branches: [capcut-editor-agent]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - name: Check Win32 bindings without controlling desktop
+        run: |
+          python -c "import win32api as a,win32gui as g,win32process as p,os; proc=a.OpenProcess(0x410,False,os.getpid()); print(p.GetModuleFileNameEx(proc,0)); proc.Close(); print(g.GetClientRect,g.ClientToScreen,a.GetAsyncKeyState,a.mouse_event,a.SetCursorPos,a.keybd_event,g.WindowFromPoint,g.IsWindowEnabled)"

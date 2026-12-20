@@ -1,0 +1,10 @@
+local/
+.venv/
+__pycache__/
+*.log
+.env*
+*.mp4
+*.mov
+*.mkv
+*.jpg
+*.png
