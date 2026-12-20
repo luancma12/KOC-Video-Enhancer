@@ -1,0 +1,33 @@
+name: KOC Windows
+on:
+  push:
+    paths: ['koc/**', '.github/workflows/koc.yaml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - run: go build -trimpath -ldflags="-s -w" -o KOC.exe koc/main.go
+      - name: Test with a portrait video and audio
+        shell: pwsh
+        run: |
+          Invoke-WebRequest 'https://github.com/spydon/open_video_enhancer/releases/download/v1.11.0%2B17/Open-Video-Enhancer-1.11.0-windows-x64-setup.exe' -OutFile setup.exe
+          if ((Get-FileHash setup.exe).Hash -ne 'b9d84160bfb064db7639fa26f2d023cc7f82836d3af3a473e8b334c0c9527646') { throw 'Checksum mismatch' }
+          Start-Process .\setup.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' -Wait
+          $tools = "$env:LOCALAPPDATA\Programs\Open Video Enhancer\helpers"
+          & "$tools\ffmpeg.exe" -v error -f lavfi -i testsrc2=size=360x640:rate=30 -f lavfi -i sine -t 2 -c:v libx264 -c:a aac clip.mp4
+          .\KOC.exe clip.mp4
+          if ($LASTEXITCODE) { throw 'Export failed' }
+          $info = & "$tools\ffprobe.exe" -v error -show_streams -of json clip_KOC.mp4 | ConvertFrom-Json
+          if ('audio' -notin $info.streams.codec_type -or 360 -notin $info.streams.width -or 640 -notin $info.streams.height) { throw 'Unexpected streams' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KOC-Windows
+          path: KOC.exe
